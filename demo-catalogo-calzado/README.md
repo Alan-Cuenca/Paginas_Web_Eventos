@@ -12,6 +12,10 @@ npm run dev
 
 La página abre en `http://localhost:5176`. `npm run build` genera la carpeta `dist/`.
 
+## Compartir un filtro
+
+Los filtros se guardan en la dirección, así puedes enviar un enlace ya filtrado, por ejemplo `/?categoria=mujer&talla=36`. Las categorías o tallas que no existen se ignoran.
+
 ## Personalizar para un cliente nuevo
 
 ### 1. Productos
@@ -30,14 +34,29 @@ Se lee de la variable de entorno `VITE_WHATSAPP_NUMBER`: código de país y núm
 
 El número de `.env.example` es de ejemplo. Si la variable está vacía, en lugar de los botones de pedido aparece un aviso.
 
-### 3. Colores
+### 3. Colores y letra
 
-Cambia el bloque `@theme` de [`src/index.css`](src/index.css) y revisa que el texto se siga leyendo bien sobre cada fondo. El color del navegador (`theme-color` en `index.html`) y el ícono `public/favicon.svg` se cambian aparte. El verde del botón de WhatsApp son las variables `--color-whatsapp` y `--color-whatsapp-oscuro`.
+Cambia el bloque `@theme` de [`src/index.css`](src/index.css) y revisa que el texto se siga leyendo bien sobre cada fondo.
+
+| Variable | Uso |
+|---|---|
+| `--color-tinta` y `--color-tinta-suave` | Texto, botones y selección |
+| `--color-niebla` | Fondo de los dibujos y de algunas secciones |
+| `--color-cinta` | La regla de tallas de la portada |
+| `--color-borde` | Bordes de controles |
+| `--color-whatsapp` y `--color-whatsapp-oscuro` | Botones de WhatsApp |
+| `--font-display` | Letra de títulos, tallas y precios |
+
+La letra es Barlow Condensed (licencia OFL-1.1), incluida con el paquete `@fontsource/barlow-condensed` y servida desde tu propio sitio. Para cambiarla, reemplaza las dos importaciones de `src/main.jsx` y `--font-display`.
+
+El color del navegador (`theme-color` en `index.html`) debe coincidir con el encabezado. El ícono `public/favicon.svg` se cambia aparte.
+
+Antes de usar este diseño con un cliente, dale su propia identidad: la regla de tallas tiene sentido para calzado, no para cualquier negocio.
 
 ### 4. Textos y datos del negocio
 
 - Nombre, lema, dirección, horario, correo y mapa: [`src/data/negocio.js`](src/data/negocio.js).
 - Título y descripción de la página: `index.html`.
 - "Sobre nosotros": `src/components/Nosotros.jsx`.
-- Ventajas e ilustración de la portada: `src/components/Inicio.jsx`.
+- Título de la portada: `src/components/Inicio.jsx`. La regla muestra sola las tallas que hay en `productos.js`.
 - Aviso de demostración del pie de página: `src/App.jsx`. Quítalo cuando el sitio sea de un cliente real.
