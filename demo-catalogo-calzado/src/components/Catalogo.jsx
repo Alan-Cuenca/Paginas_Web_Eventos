@@ -1,25 +1,11 @@
-import { useState } from 'react';
-import { categorias, productos } from '../data/productos';
+import { categorias } from '../data/productos';
+import { deCategoria, filtrar, tallasDe } from '../utils/useFiltros';
 import Opcion from './Opcion';
 import TarjetaProducto from './TarjetaProducto';
 
-const deCategoria = (categoria) =>
-  categoria === 'todos' ? productos : productos.filter((p) => p.categoria === categoria);
-
-const tallasDe = (lista) => [...new Set(lista.flatMap((p) => p.tallas))].sort((a, b) => a - b);
-
-export default function Catalogo() {
-  const [categoria, setCategoria] = useState('todos');
-  const [talla, setTalla] = useState(null);
-
+export default function Catalogo({ categoria, talla, cambiarCategoria, cambiarTalla }) {
   const enCategoria = deCategoria(categoria);
-  const visibles = talla ? enCategoria.filter((p) => p.tallas.includes(talla)) : enCategoria;
-
-  function cambiarCategoria(nueva) {
-    setCategoria(nueva);
-    // Si la talla elegida no existe en la nueva categoría, se quita el filtro.
-    if (talla && !tallasDe(deCategoria(nueva)).includes(talla)) setTalla(null);
-  }
+  const visibles = filtrar(categoria, talla);
 
   return (
     <section id="catalogo" aria-labelledby="titulo-catalogo" className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-20">
@@ -52,7 +38,7 @@ export default function Catalogo() {
           <select
             id="filtro-talla"
             value={talla ?? ''}
-            onChange={(e) => setTalla(e.target.value ? Number(e.target.value) : null)}
+            onChange={(e) => cambiarTalla(e.target.value ? Number(e.target.value) : null)}
             className="min-h-11 w-full rounded-xl border border-stone-500 bg-white px-3 text-base md:w-56"
           >
             <option value="">Todas las tallas</option>

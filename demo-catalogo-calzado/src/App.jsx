@@ -4,8 +4,11 @@ import Encabezado from './components/Encabezado';
 import Inicio from './components/Inicio';
 import Nosotros from './components/Nosotros';
 import { negocio } from './data/negocio';
+import { useFiltros } from './utils/useFiltros';
 
 export default function App() {
+  const filtros = useFiltros();
+
   return (
     <>
       <a
@@ -17,7 +20,7 @@ export default function App() {
       <Encabezado />
       <main id="contenido" tabIndex={-1} className="scroll-mt-28 md:scroll-mt-16">
         <Inicio />
-        <Catalogo />
+        <Catalogo {...filtros} />
         <Nosotros />
         <Contacto />
       </main>
