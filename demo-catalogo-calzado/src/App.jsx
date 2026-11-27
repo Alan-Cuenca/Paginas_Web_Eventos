@@ -8,8 +8,14 @@ import { negocio } from './data/negocio';
 export default function App() {
   return (
     <>
+      <a
+        href="#contenido"
+        className="sr-only rounded-xl bg-white font-bold text-marca-oscuro shadow-lg focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-3"
+      >
+        Saltar al contenido
+      </a>
       <Encabezado />
-      <main>
+      <main id="contenido" tabIndex={-1} className="scroll-mt-28 md:scroll-mt-16">
         <Inicio />
         <Catalogo />
         <Nosotros />

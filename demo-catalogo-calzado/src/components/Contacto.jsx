@@ -10,8 +10,8 @@ export default function Contacto() {
   ];
 
   return (
-    <section id="contacto" aria-labelledby="titulo-contacto" className="mx-auto max-w-6xl px-4 py-12">
-      <h2 id="titulo-contacto" className="text-3xl font-extrabold">
+    <section id="contacto" aria-labelledby="titulo-contacto" className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-20">
+      <h2 id="titulo-contacto" className="text-3xl font-extrabold text-balance">
         Contacto
       </h2>
       <div className="mt-6 grid gap-6 md:grid-cols-2">
@@ -29,7 +29,7 @@ export default function Contacto() {
               href={enlaceWhatsApp(`Hola ${negocio.nombre}, tengo una consulta.`)}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 flex min-h-13 items-center justify-center rounded-xl bg-[#0b6b3a] px-6 font-bold text-white hover:bg-[#08522c] sm:inline-flex"
+              className="mt-6 flex min-h-13 items-center justify-center rounded-xl bg-whatsapp px-6 font-bold text-white hover:bg-whatsapp-oscuro active:bg-whatsapp-oscuro sm:inline-flex"
             >
               Escríbenos por WhatsApp
             </a>
@@ -49,7 +49,7 @@ export default function Contacto() {
               href={`https://www.google.com/maps/search/?api=1&query=${busqueda}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block py-3 font-semibold text-marca underline"
+              className="inline-block py-3 font-semibold text-marca underline active:text-marca-oscuro hover:text-marca-oscuro"
             >
               Abrir en Google Maps
             </a>

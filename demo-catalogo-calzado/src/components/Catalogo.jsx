@@ -22,8 +22,8 @@ export default function Catalogo() {
   }
 
   return (
-    <section id="catalogo" aria-labelledby="titulo-catalogo" className="mx-auto max-w-6xl px-4 py-12">
-      <h2 id="titulo-catalogo" className="text-3xl font-extrabold">
+    <section id="catalogo" aria-labelledby="titulo-catalogo" className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-20">
+      <h2 id="titulo-catalogo" className="text-3xl font-extrabold text-balance">
         Catálogo
       </h2>
 
@@ -53,7 +53,7 @@ export default function Catalogo() {
             id="filtro-talla"
             value={talla ?? ''}
             onChange={(e) => setTalla(e.target.value ? Number(e.target.value) : null)}
-            className="min-h-11 w-full rounded-lg border border-stone-500 bg-white px-3 text-base md:w-56"
+            className="min-h-11 w-full rounded-xl border border-stone-500 bg-white px-3 text-base md:w-56"
           >
             <option value="">Todas las tallas</option>
             {tallasDe(enCategoria).map((t) => (

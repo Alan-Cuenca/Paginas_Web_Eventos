@@ -6,7 +6,7 @@ import Ilustracion from './Ilustracion';
 import Opcion from './Opcion';
 
 const estiloBoton =
-  'flex min-h-13 w-full items-center justify-center rounded-xl bg-[#0b6b3a] px-4 text-base font-bold text-white hover:bg-[#08522c]';
+  'flex min-h-13 w-full items-center justify-center rounded-xl bg-whatsapp px-4 text-base font-bold text-white hover:bg-whatsapp-oscuro active:bg-whatsapp-oscuro';
 
 export default function TarjetaProducto({ producto, tallaFiltrada }) {
   // Si hay un filtro de talla activo, la tarjeta empieza con esa talla elegida.

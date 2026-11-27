@@ -32,7 +32,7 @@ El número de `.env.example` es de ejemplo. Si la variable está vacía, en luga
 
 ### 3. Colores
 
-Cambia el bloque `@theme` de [`src/index.css`](src/index.css) y revisa que el texto se siga leyendo bien sobre cada fondo. El color del navegador (`theme-color` en `index.html`) y el ícono `public/favicon.svg` se cambian aparte. El verde del botón de WhatsApp está en `TarjetaProducto.jsx` y `Contacto.jsx`.
+Cambia el bloque `@theme` de [`src/index.css`](src/index.css) y revisa que el texto se siga leyendo bien sobre cada fondo. El color del navegador (`theme-color` en `index.html`) y el ícono `public/favicon.svg` se cambian aparte. El verde del botón de WhatsApp son las variables `--color-whatsapp` y `--color-whatsapp-oscuro`.
 
 ### 4. Textos y datos del negocio
 

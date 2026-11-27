@@ -10,6 +10,8 @@
   --color-fondo: #faf8f4;
   --color-tinta: #1c1917;
   --color-tinta-suave: #57534e;
+  --color-whatsapp: #0b6b3a;
+  --color-whatsapp-oscuro: #08522c;
 
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
@@ -35,6 +37,13 @@
     section[id] {
       scroll-margin-top: 4.5rem;
     }
+  }
+
+  a,
+  button,
+  label,
+  select {
+    touch-action: manipulation;
   }
 
   :focus-visible {
