@@ -1,5 +1,3 @@
-import { useId } from 'react';
-
 // Dibujos propios en SVG que sirven de imagen mientras no haya fotos reales.
 const siluetas = {
   deportivo: {
@@ -26,23 +24,15 @@ const siluetas = {
 };
 
 export default function Ilustracion({ tipo, color, descripcion, className = '' }) {
-  const id = useId();
   const forma = siluetas[tipo] ?? siluetas.deportivo;
 
   return (
     <svg viewBox="0 0 290 232" role="img" aria-label={descripcion} className={className}>
-      <defs>
-        <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#ffffff" />
-          <stop offset="100%" stopColor={color} stopOpacity="0.28" />
-        </linearGradient>
-      </defs>
-      <rect width="290" height="232" fill="#ece8e1" />
-      <rect width="290" height="232" fill={`url(#${id})`} />
-      <ellipse cx="147" cy="197" rx="112" ry="9" fill="#000000" opacity="0.1" />
-      <path d={forma.cuerpo} fill={color} stroke="#1c1917" strokeWidth="2.5" strokeLinejoin="round" />
-      <path d={forma.suela} fill="#fdfcfa" stroke="#1c1917" strokeWidth="2.5" strokeLinejoin="round" />
-      <path d={forma.detalle} fill="none" stroke="#a8a29e" strokeWidth="3.5" strokeLinecap="round" />
+      <rect width="290" height="232" fill="var(--color-niebla)" />
+      <ellipse cx="147" cy="197" rx="112" ry="9" fill="var(--color-tinta)" opacity="0.12" />
+      <path d={forma.cuerpo} fill={color} stroke="var(--color-tinta)" strokeWidth="2.5" strokeLinejoin="round" />
+      <path d={forma.suela} fill="var(--color-dibujo-suela)" stroke="var(--color-tinta)" strokeWidth="2.5" strokeLinejoin="round" />
+      <path d={forma.detalle} fill="none" stroke="var(--color-dibujo-detalle)" strokeWidth="3.5" strokeLinecap="round" />
     </svg>
   );
 }

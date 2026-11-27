@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#0f5e57"/>
-  <text x="32" y="43" font-family="system-ui, sans-serif" font-size="30" font-weight="700" text-anchor="middle" fill="#ffffff">CD</text>
+  <rect width="64" height="64" rx="14" fill="#14213d"/>
+  <rect y="22" width="64" height="20" fill="#ffd23f"/>
+  <path d="M12 42v-12M22 42v-6M32 42v-12M42 42v-6M52 42v-12" stroke="#14213d" stroke-width="3"/>
 </svg>

@@ -11,7 +11,7 @@ export default function Contacto() {
 
   return (
     <section id="contacto" aria-labelledby="titulo-contacto" className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-20">
-      <h2 id="titulo-contacto" className="text-3xl font-extrabold text-balance">
+      <h2 id="titulo-contacto" className="font-display text-5xl font-bold text-balance">
         Contacto
       </h2>
       <div className="mt-6 grid gap-6 md:grid-cols-2">
@@ -41,7 +41,7 @@ export default function Contacto() {
             src={`https://www.google.com/maps?q=${busqueda}&z=14&output=embed`}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-            className="h-72 w-full rounded-2xl border border-stone-300 md:h-96"
+            className="h-72 w-full rounded-2xl border border-niebla md:h-96"
           />
           <p className="mt-2 text-sm text-tinta-suave">
             Ubicación de ejemplo.{' '}
@@ -49,7 +49,7 @@ export default function Contacto() {
               href={`https://www.google.com/maps/search/?api=1&query=${busqueda}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block py-3 font-semibold text-marca underline active:text-marca-oscuro hover:text-marca-oscuro"
+              className="inline-block py-3 font-semibold text-tinta underline active:text-tinta-suave hover:text-tinta-suave"
             >
               Abrir en Google Maps
             </a>

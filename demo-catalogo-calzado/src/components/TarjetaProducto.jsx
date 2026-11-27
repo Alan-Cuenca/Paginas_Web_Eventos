@@ -32,22 +32,22 @@ export default function TarjetaProducto({ producto, tallaFiltrada }) {
   );
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
+    <article className="flex flex-col gap-4">
       {producto.foto ? (
-        <img src={producto.foto} alt={descripcion} loading="lazy" className="aspect-5/4 w-full object-cover" />
+        <img src={producto.foto} alt={descripcion} width="500" height="400" loading="lazy" className="aspect-5/4 w-full rounded-2xl object-cover" />
       ) : (
         <Ilustracion
           tipo={producto.tipo}
           color={color.hex}
           descripcion={`Ilustración: ${descripcion}`}
-          className="w-full"
+          className="w-full rounded-2xl"
         />
       )}
 
-      <div className="flex flex-1 flex-col gap-4 p-4">
-        <div>
-          <h3 className="text-lg font-bold">{producto.nombre}</h3>
-          <p className="text-2xl font-extrabold text-marca">{formatoPrecio(producto.precio)}</p>
+      <div className="flex flex-1 flex-col gap-4">
+        <div className="flex items-baseline justify-between gap-4">
+          <h3 className="min-w-0 text-balance font-display text-2xl leading-tight font-semibold">{producto.nombre}</h3>
+          <p className="font-display text-3xl leading-tight font-bold tabular-nums">{formatoPrecio(producto.precio)}</p>
         </div>
 
         <fieldset>
@@ -83,7 +83,7 @@ export default function TarjetaProducto({ producto, tallaFiltrada }) {
               >
                 <span
                   aria-hidden="true"
-                  className="size-4 rounded-full border border-stone-400"
+                  className="size-4 rounded-full border border-borde"
                   style={{ backgroundColor: c.hex }}
                 />
                 {c.nombre}
@@ -93,11 +93,11 @@ export default function TarjetaProducto({ producto, tallaFiltrada }) {
         </fieldset>
 
         <div className="mt-auto space-y-2">
-          <p role="alert" className="text-sm font-semibold text-red-700 empty:hidden">
+          <p role="alert" className="text-sm font-semibold text-error empty:hidden">
             {faltaTalla ? 'Elige tu talla para hacer el pedido.' : ''}
           </p>
           {!numeroWhatsApp ? (
-            <p className="rounded-xl bg-stone-100 p-3 text-center text-sm text-tinta-suave">
+            <p className="rounded-xl bg-niebla p-3 text-center text-sm text-tinta-suave">
               Los pedidos por WhatsApp aún no están configurados.
             </p>
           ) : talla ? (

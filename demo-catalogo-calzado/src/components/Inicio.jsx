@@ -1,41 +1,63 @@
+import { categorias } from '../data/productos';
 import { negocio } from '../data/negocio';
-import Ilustracion from './Ilustracion';
+import { deCategoria, filtrar, tallasDe } from '../utils/useFiltros';
+import Opcion from './Opcion';
+import ReglaTallas from './ReglaTallas';
 
-const ventajas = [
-  { titulo: 'Pide por WhatsApp', texto: 'El mensaje sale listo con tu modelo, talla y color.' },
-  { titulo: 'Para toda la familia', texto: 'Modelos para hombre, mujer y niño.' },
-  { titulo: 'Atención cercana', texto: 'Te ayudamos a escoger la talla correcta.' },
-];
+function textoBoton(cantidad, talla) {
+  if (!talla) return `Ver los ${cantidad} modelos`;
+  return `Ver ${cantidad} ${cantidad === 1 ? 'modelo' : 'modelos'} en talla ${talla}`;
+}
 
-export default function Inicio() {
+export default function Inicio({ categoria, talla, cambiarCategoria, cambiarTalla }) {
+  const cantidad = filtrar(categoria, talla).length;
+
   return (
-    <section id="inicio" className="bg-marca text-white">
-      <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-10 sm:px-6 md:grid-cols-2 md:py-14">
-        <div>
-          <h1 className="text-4xl leading-tight font-extrabold text-balance md:text-5xl">{negocio.lema}</h1>
-          <p className="mt-4 max-w-md text-lg text-white/90">{negocio.descripcion}</p>
+    <section id="inicio" aria-labelledby="titulo-inicio" className="py-8 md:py-12">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <h1 id="titulo-inicio" className="font-display text-6xl leading-none font-bold text-balance md:text-7xl">
+          ¿Qué talla calzas?
+        </h1>
+        <fieldset className="mt-6">
+          <legend className="sr-only">¿Para quién es?</legend>
+          <div className="flex flex-wrap gap-2">
+            {categorias.map((c) => (
+              <Opcion
+                key={c.id}
+                name="regla-categoria"
+                value={c.id}
+                checked={categoria === c.id}
+                onChange={() => cambiarCategoria(c.id)}
+              >
+                {c.nombre}
+              </Opcion>
+            ))}
+          </div>
+        </fieldset>
+      </div>
+
+      <ReglaTallas tallas={tallasDe(deCategoria(categoria))} talla={talla} onChange={cambiarTalla} />
+
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
           <a
             href="#catalogo"
-            className="mt-6 flex min-h-13 items-center justify-center rounded-xl bg-acento px-6 text-lg font-bold text-tinta hover:brightness-105 active:brightness-95 focus-visible:outline-white sm:inline-flex"
+            className="flex min-h-12 items-center justify-center rounded-xl bg-tinta px-6 text-lg font-bold text-white tabular-nums hover:bg-tinta-suave active:bg-tinta-suave"
           >
-            Ver el catálogo
+            {textoBoton(cantidad, talla)}
           </a>
+          {talla && (
+            <button
+              type="button"
+              onClick={() => cambiarTalla(null)}
+              className="min-h-11 cursor-pointer rounded-xl px-4 font-semibold underline hover:bg-niebla active:bg-niebla"
+            >
+              Ver todas las tallas
+            </button>
+          )}
         </div>
-        <Ilustracion
-          tipo="deportivo"
-          color="var(--color-acento)"
-          descripcion="Ilustración de un zapato deportivo amarillo"
-          className="mx-auto w-full max-w-md rounded-2xl shadow-xl"
-        />
+        <p className="mt-4 max-w-prose text-tinta-suave">{negocio.descripcion}</p>
       </div>
-      <ul className="mx-auto grid max-w-6xl gap-4 px-4 pb-10 sm:px-6 sm:grid-cols-3">
-        {ventajas.map((v) => (
-          <li key={v.titulo} className="rounded-2xl bg-marca-oscuro p-4">
-            <h2 className="font-bold">{v.titulo}</h2>
-            <p className="mt-1 text-sm text-white/90">{v.texto}</p>
-          </li>
-        ))}
-      </ul>
     </section>
   );
 }

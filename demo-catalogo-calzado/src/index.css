@@ -1,19 +1,24 @@
 @import "tailwindcss";
 
-/* Colores de la marca: cámbialos aquí para personalizar el sitio.
-   Mantén buen contraste entre el texto y el fondo. */
-@theme {
-  --color-marca: #0f5e57;
-  --color-marca-oscuro: #0a423d;
-  --color-marca-suave: #e3f0ee;
-  --color-acento: #f2b441;
-  --color-fondo: #faf8f4;
-  --color-tinta: #1c1917;
-  --color-tinta-suave: #57534e;
+/* Colores y fuentes de la marca: cámbialos aquí para personalizar el sitio.
+   Mantén buen contraste entre el texto y el fondo.
+   "static" genera todas las variables, también las que solo usan los dibujos. */
+@theme static {
+  --color-fondo: #ffffff;
+  --color-niebla: #edf1f6;
+  --color-tinta: #14213d;
+  --color-tinta-suave: #4b5870;
+  --color-cinta: #ffd23f;
+  --color-borde: #6b7a90;
+  --color-error: #b42318;
   --color-whatsapp: #0b6b3a;
   --color-whatsapp-oscuro: #08522c;
+  --color-dibujo-suela: #fdfcfa;
+  --color-dibujo-detalle: #a8b1bf;
 
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Títulos, tallas y precios. */
+  --font-display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
 }
 
 @layer base {
@@ -47,7 +52,7 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-marca);
+    outline: 3px solid var(--color-tinta);
     outline-offset: 2px;
   }
 
@@ -56,4 +61,17 @@
       scroll-behavior: auto;
     }
   }
+}
+
+/* Marcas de la regla: una larga bajo cada talla y cortas entre ellas. */
+@utility marcas-regla {
+  background-image:
+    linear-gradient(to right, transparent calc(50% - 1px), var(--color-tinta) 0 calc(50% + 1px), transparent 0),
+    linear-gradient(to right, var(--color-tinta) 1px, transparent 1px);
+  /* Ocho divisiones por talla, para que las marcas calcen a cualquier ancho. */
+  background-size:
+    100% 100%,
+    12.5% 50%;
+  background-position: bottom left;
+  background-repeat: no-repeat, repeat-x;
 }

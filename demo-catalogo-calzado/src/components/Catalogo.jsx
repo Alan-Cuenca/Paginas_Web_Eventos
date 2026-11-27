@@ -9,11 +9,11 @@ export default function Catalogo({ categoria, talla, cambiarCategoria, cambiarTa
 
   return (
     <section id="catalogo" aria-labelledby="titulo-catalogo" className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-20">
-      <h2 id="titulo-catalogo" className="text-3xl font-extrabold text-balance">
+      <h2 id="titulo-catalogo" className="font-display text-5xl font-bold text-balance">
         Catálogo
       </h2>
 
-      <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-stone-200 bg-white p-4 md:flex-row md:items-end md:justify-between">
+      <div className="mt-6 flex flex-col gap-4 rounded-2xl bg-niebla p-4 md:flex-row md:items-end md:justify-between">
         <fieldset>
           <legend className="mb-2 font-semibold">Categoría</legend>
           <div className="flex flex-wrap gap-2">
@@ -37,9 +37,10 @@ export default function Catalogo({ categoria, talla, cambiarCategoria, cambiarTa
           </label>
           <select
             id="filtro-talla"
+            name="talla"
             value={talla ?? ''}
             onChange={(e) => cambiarTalla(e.target.value ? Number(e.target.value) : null)}
-            className="min-h-11 w-full rounded-xl border border-stone-500 bg-white px-3 text-base md:w-56"
+            className="min-h-11 w-full rounded-xl border border-borde bg-white px-3 text-base text-tinta md:w-56"
           >
             <option value="">Todas las tallas</option>
             {tallasDe(enCategoria).map((t) => (
@@ -56,7 +57,7 @@ export default function Catalogo({ categoria, talla, cambiarCategoria, cambiarTa
       </p>
 
       {visibles.length > 0 ? (
-        <ul className="mt-3 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-4 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {visibles.map((p) => (
             // La clave incluye la talla filtrada para reiniciar la selección al cambiar el filtro.
             <li key={`${p.id}-${talla}`} className="flex *:w-full">
@@ -65,7 +66,7 @@ export default function Catalogo({ categoria, talla, cambiarCategoria, cambiarTa
           ))}
         </ul>
       ) : (
-        <p className="mt-3 rounded-2xl bg-white p-6 text-center">No hay modelos con ese filtro.</p>
+        <p className="mt-4 rounded-2xl bg-niebla p-6 text-center">No hay modelos con ese filtro.</p>
       )}
     </section>
   );

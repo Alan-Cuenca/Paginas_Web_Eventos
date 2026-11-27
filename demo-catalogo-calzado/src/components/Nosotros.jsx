@@ -2,13 +2,13 @@ import { negocio } from '../data/negocio';
 
 export default function Nosotros() {
   return (
-    <section id="nosotros" aria-labelledby="titulo-nosotros" className="bg-marca-suave">
+    <section id="nosotros" aria-labelledby="titulo-nosotros" className="bg-niebla">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-20">
-        <h2 id="titulo-nosotros" className="text-3xl font-extrabold text-balance">
+        <h2 id="titulo-nosotros" className="font-display text-5xl font-bold text-balance">
           Sobre nosotros
         </h2>
         <p className="mt-4 max-w-prose text-lg">
-          En {negocio.nombre} creemos que un buen par de zapatos te acompaña todo el día: al trabajo, a la
+          En <span translate="no">{negocio.nombre}</span> creemos que un buen par de zapatos te acompaña todo el día: al trabajo, a la
           escuela o al paseo del fin de semana. Por eso escogemos modelos cómodos, resistentes y a un precio
           justo.
         </p>
