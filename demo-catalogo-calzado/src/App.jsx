@@ -1,30 +1,31 @@
-import Catalogo from './components/Catalogo';
-import Contacto from './components/Contacto';
-import Encabezado from './components/Encabezado';
+import { useState } from 'react';
 import BuscadorTalla from './components/BuscadorTalla';
+import Catalogo from './components/Catalogo';
 import Categorias from './components/Categorias';
+import Contacto from './components/Contacto';
 import Destacados from './components/Destacados';
-import Portada from './components/Portada';
+import DetalleProducto from './components/DetalleProducto';
+import Dialogo from './components/Dialogo';
+import Encabezado from './components/Encabezado';
 import Nosotros from './components/Nosotros';
+import Portada from './components/Portada';
 import { negocio } from './data/negocio';
 import { useFiltros } from './utils/useFiltros';
 
 export default function App() {
   const filtros = useFiltros();
-
-  function irA(id) {
-    // Espera a que se pinte el filtro antes de desplazar.
-    requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
-  }
+  const [producto, setProducto] = useState(null);
 
   function elegirCategoria(id) {
-    filtros.cambiarCategoria(id);
-    irA('catalogo');
+    filtros.verCategoria(id);
+    // Espera a que se pinte el filtro antes de desplazar.
+    requestAnimationFrame(() => document.getElementById('catalogo').scrollIntoView());
   }
 
-  function verProducto(producto) {
-    filtros.limpiar();
-    irA(`producto-${producto.id}`);
+  function buscar() {
+    const campo = document.getElementById('buscar');
+    campo.scrollIntoView({ block: 'start' });
+    campo.focus({ preventScroll: true });
   }
 
   return (
@@ -36,13 +37,13 @@ export default function App() {
         Saltar al contenido
       </a>
       <p className="bg-cinta px-4 py-2 text-center text-sm font-semibold">{negocio.aviso}</p>
-      <Encabezado />
+      <Encabezado onBuscar={buscar} />
       <main id="contenido" tabIndex={-1} className="scroll-mt-28 md:scroll-mt-16">
         <Portada />
-        <BuscadorTalla {...filtros} />
+        <BuscadorTalla filtros={filtros} />
         <Categorias onElegir={elegirCategoria} />
-        <Destacados onAbrir={verProducto} />
-        <Catalogo {...filtros} />
+        <Destacados onAbrir={setProducto} />
+        <Catalogo filtros={filtros} onAbrir={setProducto} />
         <Nosotros />
         <Contacto />
       </main>
@@ -55,6 +56,10 @@ export default function App() {
           <p className="mt-1">Sitio de demostración: la marca, los productos y los precios son ficticios.</p>
         </div>
       </footer>
+
+      <Dialogo abierto={producto !== null} titulo={producto?.nombre ?? ''} onCerrar={() => setProducto(null)}>
+        {producto && <DetalleProducto key={producto.id} producto={producto} tallaInicial={filtros.talla} />}
+      </Dialogo>
     </>
   );
 }

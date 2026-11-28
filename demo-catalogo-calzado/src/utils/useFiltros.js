@@ -1,50 +1,80 @@
 import { useEffect, useState } from 'react';
-import { categorias, productos } from '../data/productos';
+import { categorias, productos, tipos } from '../data/productos';
 
 export const deCategoria = (categoria) =>
   categoria === 'todos' ? productos : productos.filter((p) => p.categoria === categoria);
 
 export const tallasDe = (lista) => [...new Set(lista.flatMap((p) => p.tallas))].sort((a, b) => a - b);
 
-export const filtrar = (categoria, talla) =>
-  deCategoria(categoria).filter((p) => !talla || p.tallas.includes(talla));
+const normalizar = (texto) => texto.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 
-// Lee ?categoria=mujer&talla=36. Los valores que no existen en el catálogo se ignoran.
-function leerFiltros(busqueda) {
-  const parametros = new URLSearchParams(busqueda);
-  const pedida = parametros.get('categoria');
-  const categoria = categorias.some((c) => c.id === pedida) ? pedida : 'todos';
+export function filtrar({ categoria, talla, tipo, busqueda }) {
+  const palabras = normalizar(busqueda).split(/\s+/).filter(Boolean);
+  return deCategoria(categoria).filter((p) => {
+    const texto = normalizar(`${p.nombre} ${p.colores.map((c) => c.nombre).join(' ')}`);
+    return (
+      (!talla || p.tallas.includes(talla)) &&
+      (tipo === 'todos' || p.tipo === tipo) &&
+      palabras.every((palabra) => texto.includes(palabra))
+    );
+  });
+}
+
+export const sinFiltros = { categoria: 'todos', talla: null, tipo: 'todos', busqueda: '' };
+
+// Lee ?categoria=mujer&talla=36&tipo=bota&q=cafe. Los valores que no existen se ignoran.
+function leerFiltros(consulta) {
+  const parametros = new URLSearchParams(consulta);
+  const valido = (lista, valor) => (lista.some((x) => x.id === valor) ? valor : 'todos');
+  const categoria = valido(categorias, parametros.get('categoria'));
   const numero = Number(parametros.get('talla'));
-  const talla = tallasDe(deCategoria(categoria)).includes(numero) ? numero : null;
-  return { categoria, talla };
+  return {
+    categoria,
+    talla: tallasDe(deCategoria(categoria)).includes(numero) ? numero : null,
+    tipo: valido(tipos, parametros.get('tipo')),
+    busqueda: (parametros.get('q') ?? '').slice(0, 60),
+  };
 }
 
 export function useFiltros() {
-  const [{ categoria, talla }, setFiltros] = useState(() => leerFiltros(window.location.search));
+  const [filtros, setFiltros] = useState(() => leerFiltros(window.location.search));
+  const { categoria, talla, tipo, busqueda } = filtros;
 
   // Guarda los filtros en la URL para poder compartirla, sin llenar el historial.
   useEffect(() => {
     const url = new URL(window.location.href);
-    if (categoria === 'todos') url.searchParams.delete('categoria');
-    else url.searchParams.set('categoria', categoria);
-    if (talla) url.searchParams.set('talla', talla);
-    else url.searchParams.delete('talla');
+    const valores = {
+      categoria: categoria === 'todos' ? '' : categoria,
+      talla: talla ?? '',
+      tipo: tipo === 'todos' ? '' : tipo,
+      q: busqueda.trim(),
+    };
+    for (const [clave, valor] of Object.entries(valores)) {
+      if (valor) url.searchParams.set(clave, valor);
+      else url.searchParams.delete(clave);
+    }
     window.history.replaceState(window.history.state, '', url);
-  }, [categoria, talla]);
+  }, [categoria, talla, tipo, busqueda]);
+
+  const cambiar = (cambios) => setFiltros((f) => ({ ...f, ...cambios }));
 
   function cambiarCategoria(nueva) {
-    // Si la talla elegida no existe en la nueva categoría, se quita el filtro.
+    // Si la talla elegida no existe en la nueva categoría, se quita ese filtro.
     setFiltros((f) => ({
+      ...f,
       categoria: nueva,
       talla: tallasDe(deCategoria(nueva)).includes(f.talla) ? f.talla : null,
     }));
   }
 
-  function cambiarTalla(nueva) {
-    setFiltros((f) => ({ ...f, talla: nueva }));
-  }
-
-  const limpiar = () => setFiltros({ categoria: 'todos', talla: null });
-
-  return { categoria, talla, cambiarCategoria, cambiarTalla, limpiar };
+  return {
+    ...filtros,
+    cambiarCategoria,
+    cambiarTalla: (nueva) => cambiar({ talla: nueva }),
+    cambiarTipo: (nuevo) => cambiar({ tipo: nuevo }),
+    cambiarBusqueda: (texto) => cambiar({ busqueda: texto }),
+    // Para las tarjetas de categoría: muestra todo lo de esa categoría.
+    verCategoria: (id) => setFiltros({ ...sinFiltros, categoria: id }),
+    limpiar: () => setFiltros(sinFiltros),
+  };
 }

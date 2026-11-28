@@ -5,12 +5,13 @@ import Opcion from './Opcion';
 import ReglaTallas from './ReglaTallas';
 
 function textoBoton(cantidad, talla) {
-  if (!talla) return `Ver los ${cantidad} modelos`;
-  return `Ver ${cantidad} ${cantidad === 1 ? 'modelo' : 'modelos'} en talla ${talla}`;
+  const modelos = cantidad === 1 ? 'modelo' : 'modelos';
+  return talla ? `Ver ${cantidad} ${modelos} en talla ${talla}` : `Ver ${cantidad} ${modelos}`;
 }
 
-export default function BuscadorTalla({ categoria, talla, cambiarCategoria, cambiarTalla }) {
-  const cantidad = filtrar(categoria, talla).length;
+export default function BuscadorTalla({ filtros }) {
+  const { categoria, talla, cambiarCategoria, cambiarTalla } = filtros;
+  const cantidad = filtrar(filtros).length;
 
   return (
     <section id="tallas" aria-labelledby="titulo-tallas" className="py-8 md:py-12">

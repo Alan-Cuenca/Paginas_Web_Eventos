@@ -16,6 +16,15 @@
 // (por ejemplo trote-andino.webp). Para otro color: trote-andino-negro.webp.
 // Mientras no exista, se muestra un dibujo. Ver docs/guia-fotos.md.
 
+// Tipos de calzado para el filtro del catálogo.
+export const tipos = [
+  { id: 'todos', nombre: 'Todos' },
+  { id: 'deportivo', nombre: 'Deportivos' },
+  { id: 'formal', nombre: 'Formales' },
+  { id: 'bota', nombre: 'Botas' },
+  { id: 'sandalia', nombre: 'Sandalias' },
+];
+
 export const categorias = [
   { id: 'todos', nombre: 'Todos' },
   { id: 'hombre', nombre: 'Hombre' },

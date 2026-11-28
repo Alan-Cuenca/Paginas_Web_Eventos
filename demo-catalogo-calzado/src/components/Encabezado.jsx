@@ -1,4 +1,5 @@
 import { negocio } from '../data/negocio';
+import Icono from './Icono';
 
 const enlaces = [
   { href: '#catalogo', texto: 'Catálogo' },
@@ -6,15 +7,22 @@ const enlaces = [
   { href: '#contacto', texto: 'Contacto' },
 ];
 
-export default function Encabezado() {
+const estiloAccion =
+  'relative flex size-11 cursor-pointer items-center justify-center rounded-xl hover:bg-niebla active:bg-niebla';
+
+export default function Encabezado({ onBuscar }) {
   return (
     <header className="sticky top-0 z-20 border-b border-niebla bg-fondo">
-      <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-2 sm:px-6 md:flex-row md:items-center md:justify-between">
-        <a href="#inicio" className="flex min-h-11 items-center gap-2 rounded-xl font-display text-2xl font-bold active:text-tinta-suave">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2 sm:px-6">
+        <a
+          href="#inicio"
+          className="mr-auto flex min-h-11 items-center gap-2 rounded-xl font-display text-2xl font-bold active:text-tinta-suave"
+        >
           <img src="/favicon.svg" alt="" width="32" height="32" />
           <span translate="no">{negocio.nombre}</span>
         </a>
-        <nav aria-label="Secciones">
+
+        <nav aria-label="Secciones" className="order-last w-full md:order-none md:w-auto">
           <ul className="flex gap-1">
             {enlaces.map((enlace) => (
               <li key={enlace.href} className="flex-1 md:flex-none">
@@ -28,6 +36,12 @@ export default function Encabezado() {
             ))}
           </ul>
         </nav>
+
+        <div className="flex gap-1">
+          <button type="button" onClick={onBuscar} aria-label="Buscar en el catálogo" className={estiloAccion}>
+            <Icono nombre="buscar" />
+          </button>
+        </div>
       </div>
     </header>
   );
