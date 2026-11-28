@@ -1,28 +1,25 @@
 import { useState } from 'react';
-import { negocio } from '../data/negocio';
 import { formatoPrecio } from '../utils/formato';
 import { fotoProducto } from '../utils/fotos';
-import { enlaceWhatsApp, numeroWhatsApp } from '../utils/whatsapp';
 import ImagenProducto from './ImagenProducto';
 import Opcion from './Opcion';
 
-const estiloBoton =
-  'flex min-h-13 w-full items-center justify-center rounded-xl bg-whatsapp px-4 text-base font-bold text-white hover:bg-whatsapp-oscuro active:bg-whatsapp-oscuro';
-
-export default function DetalleProducto({ producto, tallaInicial }) {
+export default function DetalleProducto({ producto, tallaInicial, onAgregar, onVerBolsa }) {
   const [talla, setTalla] = useState(producto.tallas.includes(tallaInicial) ? tallaInicial : null);
   const [color, setColor] = useState(producto.colores[0]);
   const [faltaTalla, setFaltaTalla] = useState(false);
+  const [agregado, setAgregado] = useState('');
 
   const foto = fotoProducto(producto, color);
-  const mensaje = [
-    `Hola ${negocio.nombre}, quiero pedir:`,
-    `• Producto: ${producto.nombre}`,
-    `• Talla: ${talla}`,
-    `• Color: ${color.nombre}`,
-    `• Precio: ${formatoPrecio(producto.precio)}`,
-    '¿Está disponible?',
-  ].join('\n');
+
+  function agregar() {
+    if (!talla) {
+      setFaltaTalla(true);
+      return;
+    }
+    onAgregar(producto.id, talla, color.nombre);
+    setAgregado(`Agregado: talla ${talla}, color ${color.nombre.toLowerCase()}.`);
+  }
 
   return (
     <div className="space-y-4">
@@ -48,6 +45,7 @@ export default function DetalleProducto({ producto, tallaInicial }) {
               onChange={() => {
                 setTalla(t);
                 setFaltaTalla(false);
+                setAgregado('');
               }}
             >
               {t}
@@ -65,7 +63,10 @@ export default function DetalleProducto({ producto, tallaInicial }) {
               name="detalle-color"
               value={c.nombre}
               checked={color.nombre === c.nombre}
-              onChange={() => setColor(c)}
+              onChange={() => {
+                setColor(c);
+                setAgregado('');
+              }}
             >
               <span
                 aria-hidden="true"
@@ -79,21 +80,31 @@ export default function DetalleProducto({ producto, tallaInicial }) {
       </fieldset>
 
       <p role="alert" className="font-semibold text-error empty:hidden">
-        {faltaTalla ? 'Elige tu talla para hacer el pedido.' : ''}
+        {faltaTalla ? 'Elige tu talla para agregarlo a la bolsa.' : ''}
       </p>
-      {!numeroWhatsApp ? (
-        <p className="rounded-xl bg-niebla p-3 text-center text-sm text-tinta-suave">
-          Los pedidos por WhatsApp aún no están configurados.
-        </p>
-      ) : talla ? (
-        <a href={enlaceWhatsApp(mensaje)} target="_blank" rel="noopener noreferrer" className={estiloBoton}>
-          Pedir por WhatsApp
-        </a>
-      ) : (
-        <button type="button" onClick={() => setFaltaTalla(true)} className={`${estiloBoton} cursor-pointer`}>
-          Pedir por WhatsApp
-        </button>
-      )}
+
+      <button
+        type="button"
+        onClick={agregar}
+        className="flex min-h-13 w-full cursor-pointer items-center justify-center rounded-xl bg-tinta px-4 font-bold text-white hover:bg-tinta-suave active:bg-tinta-suave"
+      >
+        Agregar a la bolsa
+      </button>
+
+      <div role="status" className="empty:hidden">
+        {agregado && (
+          <div className="rounded-xl bg-niebla p-4">
+            <p className="font-semibold">{agregado}</p>
+            <button
+              type="button"
+              onClick={onVerBolsa}
+              className="mt-2 flex min-h-12 w-full cursor-pointer items-center justify-center rounded-xl border border-tinta bg-white px-4 font-bold hover:bg-niebla active:bg-niebla"
+            >
+              Ver mi bolsa
+            </button>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
