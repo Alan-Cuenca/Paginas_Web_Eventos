@@ -2,14 +2,19 @@ import { useState } from 'react';
 import Bolsa from './components/Bolsa';
 import BuscadorTalla from './components/BuscadorTalla';
 import Catalogo from './components/Catalogo';
+import ComoPedir from './components/ComoPedir';
 import Categorias from './components/Categorias';
 import Contacto from './components/Contacto';
 import Destacados from './components/Destacados';
 import DetalleProducto from './components/DetalleProducto';
 import Dialogo from './components/Dialogo';
 import Encabezado from './components/Encabezado';
+import GuiaTallas from './components/GuiaTallas';
 import Nosotros from './components/Nosotros';
+import Pie from './components/Pie';
 import Portada from './components/Portada';
+import Preguntas from './components/Preguntas';
+import WhatsAppFlotante from './components/WhatsAppFlotante';
 import { negocio } from './data/negocio';
 import { useBolsa } from './utils/useBolsa';
 import { useFiltros } from './utils/useFiltros';
@@ -60,20 +65,21 @@ export default function App() {
         <Categorias onElegir={elegirCategoria} />
         <Destacados onAbrir={setProducto} />
         <Catalogo filtros={filtros} onAbrir={setProducto} />
+        <ComoPedir />
+        <GuiaTallas />
+        <Preguntas />
         <Nosotros />
         <Contacto />
       </main>
-      <footer className="bg-tinta py-8 text-sm text-white/80">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <p className="font-display text-2xl font-semibold text-white">{negocio.lema}</p>
-          <p className="mt-2">
-            © {new Date().getFullYear()} <span translate="no">{negocio.nombre}</span>
-          </p>
-          <p className="mt-1">Sitio de demostración: la marca, los productos y los precios son ficticios.</p>
-        </div>
-      </footer>
+      <Pie />
+      <WhatsAppFlotante />
 
-      <Dialogo abierto={producto !== null} titulo={producto?.nombre ?? ''} onCerrar={() => setProducto(null)}>
+      <Dialogo
+        abierto={producto !== null}
+        titulo={producto?.nombre ?? ''}
+        ancho="md:max-w-3xl"
+        onCerrar={() => setProducto(null)}
+      >
         {producto && (
           <DetalleProducto
             key={producto.id}

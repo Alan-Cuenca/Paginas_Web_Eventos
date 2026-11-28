@@ -24,6 +24,8 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* Lo que recibe el foco no queda bajo el botón flotante. */
+    scroll-padding-bottom: 5rem;
   }
 
   body {

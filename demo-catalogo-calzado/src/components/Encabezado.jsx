@@ -3,7 +3,8 @@ import Icono from './Icono';
 
 const enlaces = [
   { href: '#catalogo', texto: 'Catálogo' },
-  { href: '#nosotros', texto: 'Nosotros' },
+  { href: '#como-pedir', texto: 'Cómo pedir' },
+  { href: '#guia-tallas', texto: 'Tallas' },
   { href: '#contacto', texto: 'Contacto' },
 ];
 

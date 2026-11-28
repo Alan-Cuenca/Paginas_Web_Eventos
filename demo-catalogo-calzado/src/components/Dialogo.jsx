@@ -2,7 +2,7 @@ import { useEffect, useId, useRef } from 'react';
 
 // Ventana basada en <dialog>: atrapa el foco, se cierra con Escape y devuelve el foco al cerrar.
 // En celular sube desde abajo; en escritorio aparece al centro.
-export default function Dialogo({ abierto, titulo, onCerrar, children }) {
+export default function Dialogo({ abierto, titulo, onCerrar, ancho = 'md:max-w-lg', children }) {
   const ref = useRef(null);
   const idTitulo = useId();
 
@@ -19,7 +19,7 @@ export default function Dialogo({ abierto, titulo, onCerrar, children }) {
       onClose={onCerrar}
       // Un toque en el fondo oscuro también cierra.
       onClick={(e) => e.target === ref.current && ref.current.close()}
-      className="fixed inset-x-0 top-auto bottom-0 m-0 max-h-[90dvh] w-full max-w-full overflow-y-auto overscroll-contain rounded-t-2xl bg-fondo text-tinta backdrop:bg-tinta/70 md:inset-0 md:m-auto md:h-fit md:max-w-lg md:rounded-2xl"
+      className={`${ancho} fixed inset-x-0 top-auto bottom-0 m-0 max-h-[90dvh] w-full max-w-full overflow-y-auto overscroll-contain rounded-t-2xl bg-fondo text-tinta backdrop:bg-tinta/70 md:inset-0 md:m-auto md:h-fit md:rounded-2xl`}
     >
       {abierto && (
         <>
