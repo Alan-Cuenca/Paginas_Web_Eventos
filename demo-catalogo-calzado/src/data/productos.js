@@ -8,7 +8,13 @@
 //   tallas     lista de tallas disponibles (números)
 //   colores    lista de colores; el primero se muestra por defecto
 //   tipo       dibujo: 'deportivo', 'bota', 'sandalia' o 'formal'
-//   foto       (opcional) foto propia dentro de public/, ej. '/fotos/modelo.webp'
+//   descripcion una frase para el detalle del producto
+//   nuevo      (opcional) true muestra la etiqueta "Nuevo" y lo pone en destacados
+//   destacado  (opcional) true lo pone en destacados
+//
+// FOTOS: no se escriben aquí. Guarda la foto en public/fotos/ con el id del producto
+// (por ejemplo trote-andino.webp). Para otro color: trote-andino-negro.webp.
+// Mientras no exista, se muestra un dibujo. Ver docs/guia-fotos.md.
 
 export const categorias = [
   { id: 'todos', nombre: 'Todos' },
@@ -28,9 +34,26 @@ const rosado = { nombre: 'Rosado', hex: '#d9668f' };
 const verde = { nombre: 'Verde', hex: '#3f6b46' };
 const beige = { nombre: 'Beige', hex: '#cdb494' };
 
+// Categorías de la portada. "dibujo" se usa mientras no exista fotos/categoria-<id>.webp
+export const vitrinas = [
+  { id: 'mujer', nombre: 'Mujer', dibujo: { tipo: 'sandalia', color: rojo.hex } },
+  { id: 'hombre', nombre: 'Hombre', dibujo: { tipo: 'bota', color: miel.hex } },
+  { id: 'nino', nombre: 'Niño', dibujo: { tipo: 'deportivo', color: azul.hex } },
+];
+
+// Dibujos de la portada mientras no exista fotos/portada.webp
+export const dibujosPortada = [
+  { tipo: 'deportivo', color: rosado.hex },
+  { tipo: 'bota', color: miel.hex },
+  { tipo: 'sandalia', color: rojo.hex },
+  { tipo: 'formal', color: negro.hex },
+];
+
 export const productos = [
   {
     id: 'trote-andino',
+    descripcion: 'Deportivo ligero con suela amplia para caminar todo el día.',
+    nuevo: true,
     nombre: 'Deportivo Trote Andino',
     categoria: 'hombre',
     precio: 42.5,
@@ -40,6 +63,7 @@ export const productos = [
   },
   {
     id: 'formal-clasico',
+    descripcion: 'Corte limpio para la oficina y las ocasiones especiales.',
     nombre: 'Zapato Formal Clásico',
     categoria: 'hombre',
     precio: 54.9,
@@ -49,6 +73,8 @@ export const productos = [
   },
   {
     id: 'bota-paramo',
+    descripcion: 'Bota de caña media con suela de buen agarre para días fríos.',
+    destacado: true,
     nombre: 'Bota Páramo',
     categoria: 'hombre',
     precio: 68,
@@ -58,6 +84,8 @@ export const productos = [
   },
   {
     id: 'sandalia-brisa',
+    descripcion: 'Sandalia abierta y fresca, fácil de combinar.',
+    destacado: true,
     nombre: 'Sandalia Brisa',
     categoria: 'mujer',
     precio: 24.9,
@@ -67,6 +95,8 @@ export const productos = [
   },
   {
     id: 'deportivo-nube',
+    descripcion: 'Deportivo suave y liviano para el día a día.',
+    nuevo: true,
     nombre: 'Deportivo Nube',
     categoria: 'mujer',
     precio: 39.9,
@@ -76,6 +106,8 @@ export const productos = [
   },
   {
     id: 'botin-niebla',
+    descripcion: 'Botín sobrio que va bien con jean o vestido.',
+    nuevo: true,
     nombre: 'Botín Niebla',
     categoria: 'mujer',
     precio: 58.5,
@@ -85,6 +117,7 @@ export const productos = [
   },
   {
     id: 'mocasin-sereno',
+    descripcion: 'Mocasín sin cordones, cómodo para jornadas largas.',
     nombre: 'Mocasín Sereno',
     categoria: 'mujer',
     precio: 36,
@@ -94,6 +127,8 @@ export const productos = [
   },
   {
     id: 'deportivo-saltarin',
+    descripcion: 'Deportivo resistente para jugar y correr.',
+    destacado: true,
     nombre: 'Deportivo Saltarín',
     categoria: 'nino',
     precio: 27.5,
@@ -103,6 +138,8 @@ export const productos = [
   },
   {
     id: 'escolar-recreo',
+    descripcion: 'Zapato escolar sencillo y fácil de limpiar.',
+    destacado: true,
     nombre: 'Zapato Escolar Recreo',
     categoria: 'nino',
     precio: 31.9,
@@ -112,6 +149,7 @@ export const productos = [
   },
   {
     id: 'sandalia-chapoteo',
+    descripcion: 'Sandalia liviana para el calor y las vacaciones.',
     nombre: 'Sandalia Chapoteo',
     categoria: 'nino',
     precio: 16.9,

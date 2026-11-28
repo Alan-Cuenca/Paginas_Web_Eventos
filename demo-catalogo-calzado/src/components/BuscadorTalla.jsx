@@ -9,15 +9,15 @@ function textoBoton(cantidad, talla) {
   return `Ver ${cantidad} ${cantidad === 1 ? 'modelo' : 'modelos'} en talla ${talla}`;
 }
 
-export default function Inicio({ categoria, talla, cambiarCategoria, cambiarTalla }) {
+export default function BuscadorTalla({ categoria, talla, cambiarCategoria, cambiarTalla }) {
   const cantidad = filtrar(categoria, talla).length;
 
   return (
-    <section id="inicio" aria-labelledby="titulo-inicio" className="py-8 md:py-12">
+    <section id="tallas" aria-labelledby="titulo-tallas" className="py-8 md:py-12">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <h1 id="titulo-inicio" className="font-display text-6xl leading-none font-bold text-balance md:text-7xl">
+        <h2 id="titulo-tallas" className="font-display text-5xl leading-none font-bold text-balance md:text-6xl">
           ¿Qué talla calzas?
-        </h1>
+        </h2>
         <fieldset className="mt-6">
           <legend className="sr-only">¿Para quién es?</legend>
           <div className="flex flex-wrap gap-2">

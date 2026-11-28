@@ -27,7 +27,14 @@ export default function Ilustracion({ tipo, color, descripcion, className = '' }
   const forma = siluetas[tipo] ?? siluetas.deportivo;
 
   return (
-    <svg viewBox="0 0 290 232" role="img" aria-label={descripcion} className={className}>
+    <svg
+      viewBox="0 0 290 232"
+      role={descripcion ? 'img' : undefined}
+      aria-label={descripcion || undefined}
+      aria-hidden={descripcion ? undefined : true}
+      // Si la caja es más alta que el dibujo, el fondo rellena el resto.
+      className={`bg-niebla ${className}`}
+    >
       <rect width="290" height="232" fill="var(--color-niebla)" />
       <ellipse cx="147" cy="197" rx="112" ry="9" fill="var(--color-tinta)" opacity="0.12" />
       <path d={forma.cuerpo} fill={color} stroke="var(--color-tinta)" strokeWidth="2.5" strokeLinejoin="round" />

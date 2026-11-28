@@ -44,5 +44,7 @@ export function useFiltros() {
     setFiltros((f) => ({ ...f, talla: nueva }));
   }
 
-  return { categoria, talla, cambiarCategoria, cambiarTalla };
+  const limpiar = () => setFiltros({ categoria: 'todos', talla: null });
+
+  return { categoria, talla, cambiarCategoria, cambiarTalla, limpiar };
 }

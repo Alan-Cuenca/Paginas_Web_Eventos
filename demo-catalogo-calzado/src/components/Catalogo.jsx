@@ -60,7 +60,7 @@ export default function Catalogo({ categoria, talla, cambiarCategoria, cambiarTa
         <ul className="mt-4 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {visibles.map((p) => (
             // La clave incluye la talla filtrada para reiniciar la selección al cambiar el filtro.
-            <li key={`${p.id}-${talla}`} className="flex *:w-full">
+            <li key={`${p.id}-${talla}`} id={`producto-${p.id}`} className="flex scroll-mt-32 *:w-full md:scroll-mt-20">
               <TarjetaProducto producto={p} tallaFiltrada={talla} />
             </li>
           ))}
