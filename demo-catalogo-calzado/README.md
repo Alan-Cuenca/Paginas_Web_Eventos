@@ -12,9 +12,15 @@ npm run dev
 
 La página abre en `http://localhost:5176`. `npm run build` genera la carpeta `dist/`.
 
+## Qué incluye
+
+Portada de campaña, regla de tallas, categorías, destacados, catálogo con buscador y filtros, detalle de producto, bolsa de pedido, guía de tallas, preguntas frecuentes y contacto. Los pedidos se envían por WhatsApp; no hay pagos en línea.
+
+La bolsa se guarda en el navegador de cada persona (`localStorage`) y no se vacía sola al enviar el pedido.
+
 ## Compartir un filtro
 
-Los filtros se guardan en la dirección, así puedes enviar un enlace ya filtrado, por ejemplo `/?categoria=mujer&talla=36`. Las categorías o tallas que no existen se ignoran.
+Los filtros se guardan en la dirección, así puedes enviar un enlace ya filtrado, por ejemplo `/?categoria=mujer&talla=36&tipo=bota&q=cafe`. Los valores que no existen se ignoran.
 
 ## Personalizar para un cliente nuevo
 
@@ -22,7 +28,8 @@ Los filtros se guardan en la dirección, así puedes enviar un enlace ya filtrad
 
 Edita [`src/data/productos.js`](src/data/productos.js). Al inicio del archivo se explica cada campo.
 
-- Para usar fotos reales (propias o con permiso del cliente), cópialas en `public/fotos/` y agrega `foto: '/fotos/nombre.webp'` al producto. Sin `foto` se muestra un dibujo según `tipo` y color. Con `foto`, la imagen no cambia al elegir otro color.
+- Fotos: guárdalas en `public/fotos/` con el `id` del producto (por ejemplo `trote-andino.webp`). No hace falta tocar el código: mientras falte una, se ve un dibujo. Nombres, medidas y peso en [`docs/guia-fotos.md`](docs/guia-fotos.md). Usa solo fotos propias o que tengas derecho a usar.
+- `nuevo: true` o `destacado: true` ponen el producto en la franja de destacados. Los filtros por tipo salen de la lista `tipos`.
 - Si cambias las categorías, edita la lista `categorias` del mismo archivo y usa esos mismos `id` en los productos.
 
 ### 2. Número de WhatsApp
@@ -58,5 +65,6 @@ Antes de usar este diseño con un cliente, dale su propia identidad: la regla de
 - Nombre, lema, dirección, horario, correo y mapa: [`src/data/negocio.js`](src/data/negocio.js).
 - Título y descripción de la página: `index.html`.
 - "Sobre nosotros": `src/components/Nosotros.jsx`.
-- Título de la portada: `src/components/Inicio.jsx`. La regla muestra sola las tallas que hay en `productos.js`.
-- Aviso de demostración del pie de página: `src/App.jsx`. Quítalo cuando el sitio sea de un cliente real.
+- Franja de aviso y textos de la portada: `aviso` y `campana` en `negocio.js`. La regla muestra sola las tallas que hay en `productos.js`.
+- **Pasos para pedir, guía de tallas y preguntas:** [`src/data/ayuda.js`](src/data/ayuda.js). Son textos y medidas **de ejemplo**: antes de publicar para un cliente, reemplázalos por sus condiciones y medidas reales.
+- Aviso de demostración del pie de página: `src/components/Pie.jsx`. Quítalo cuando el sitio sea de un cliente real.
