@@ -9,3 +9,9 @@ const formato = new Intl.DateTimeFormat('es-EC', { weekday: 'long', day: 'numeri
 
 // Al mediodía para que la zona horaria no cambie el día.
 export const fechaLarga = (texto) => formato.format(new Date(`${texto}T12:00`));
+
+// Día de la semana de una fecha "AAAA-MM-DD". 0 es domingo.
+export const diaDeFecha = (fecha) => new Date(`${fecha}T12:00`).getDay();
+
+// Con "semana" (franjas por día), dice si ese día no se atiende.
+export const estaCerrado = (semana, fecha) => Boolean(semana && fecha) && !semana[diaDeFecha(fecha)]?.length;

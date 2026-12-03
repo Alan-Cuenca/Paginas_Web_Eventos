@@ -1,6 +1,8 @@
 // DATOS DE LA DEMO DE BARBERÍA Y GIMNASIO: negocio, precios, planes, clases y reservas.
 // Los textos están en textos.js. Todo es ficticio: reemplázalo por los datos del cliente.
 
+import { diaDeFecha } from '../../plantilla/utils/fechas';
+
 export const negocio = {
   nombre: 'Hierro y Navaja',
   logo: '/barberia-gimnasio/favicon.svg',
@@ -61,6 +63,12 @@ export const barberos = [
 
 const horas = ['09:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00', '18:00', '19:00'];
 
+// Solo las horas dentro de la atención del día elegido. Sin fecha, se muestran todas.
+function horasDe(fecha) {
+  const franjas = fecha ? (negocio.semana[diaDeFecha(fecha)] ?? []) : [['00:00', '24:00']];
+  return horas.filter((h) => franjas.some(([abre, cierra]) => h >= abre && h < cierra)).map((h) => ({ id: h, nombre: h }));
+}
+
 export const camposTurno = [
   {
     id: 'servicio',
@@ -78,8 +86,8 @@ export const camposTurno = [
     porDefecto: 'cualquiera',
     opciones: [{ id: 'cualquiera', nombre: 'Cualquiera' }, ...barberos.map((b) => ({ id: b.id, nombre: b.nombre }))],
   },
-  { id: 'dia', etiqueta: 'Día', tipo: 'fecha', requerido: true, anticipacion: 0 },
-  { id: 'hora', etiqueta: 'Hora', tipo: 'lista', requerido: true, opciones: horas.map((h) => ({ id: h, nombre: h })) },
+  { id: 'dia', etiqueta: 'Día', tipo: 'fecha', requerido: true, anticipacion: 0, semana: negocio.semana, ayuda: 'Los domingos está cerrado.' },
+  { id: 'hora', etiqueta: 'Hora', tipo: 'lista', requerido: true, opciones: (valores) => horasDe(valores.dia) },
   { id: 'nombre', etiqueta: 'Tu nombre', resumen: 'Nombre', tipo: 'texto', requerido: true, autoComplete: 'name', maximo: 40 },
 ];
 
@@ -136,6 +144,6 @@ export const camposGimnasio = [
     siVale: (v) => v.tipo === 'prueba',
     opciones: [funcional, fuerza, baile, movilidad].map((c) => ({ id: c.nombre, nombre: c.nombre })),
   },
-  { id: 'dia', etiqueta: 'Día en que irías', resumen: 'Día', tipo: 'fecha', requerido: true, anticipacion: 0 },
+  { id: 'dia', etiqueta: 'Día en que irías', resumen: 'Día', tipo: 'fecha', requerido: true, anticipacion: 0, semana: negocio.semana, ayuda: 'Los domingos está cerrado.' },
   { id: 'nombre', etiqueta: 'Tu nombre', resumen: 'Nombre', tipo: 'texto', requerido: true, autoComplete: 'name', maximo: 40 },
 ];

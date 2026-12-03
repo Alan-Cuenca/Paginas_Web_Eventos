@@ -1,6 +1,8 @@
 // DATOS DE LA DEMO DE CLÍNICA DENTAL: negocio, servicios, equipo y campos de la cita.
 // Los textos están en textos.js. Todo es ficticio: reemplázalo por los datos del cliente.
 
+import { diaDeFecha } from '../../plantilla/utils/fechas';
+
 export const negocio = {
   nombre: 'Dental Alisio',
   logo: '/clinica-dental/favicon.svg',
@@ -47,16 +49,18 @@ export const camposCita = [
     requerido: true,
     opciones: [...servicios.map((s) => ({ id: s.id, nombre: s.nombre })), { id: 'otro', nombre: 'Otro o no estoy seguro' }],
   },
-  { id: 'dia', etiqueta: 'Día que prefieres', resumen: 'Día', tipo: 'fecha', requerido: true, anticipacion: 1 },
+  { id: 'dia', etiqueta: 'Día que prefieres', resumen: 'Día', tipo: 'fecha', requerido: true, anticipacion: 1, semana: negocio.semana, ayuda: 'Sábado solo en la mañana. Domingo cerrado.' },
   {
     id: 'jornada',
     etiqueta: 'Jornada',
     tipo: 'opciones',
     requerido: true,
-    opciones: [
-      { id: 'manana', nombre: 'Mañana' },
-      { id: 'tarde', nombre: 'Tarde' },
-    ],
+    // Un día con una sola franja solo ofrece la mañana.
+    opciones: (valores) => {
+      const franjas = valores.dia ? negocio.semana[diaDeFecha(valores.dia)] : null;
+      const manana = { id: 'manana', nombre: 'Mañana' };
+      return franjas?.length === 1 ? [manana] : [manana, { id: 'tarde', nombre: 'Tarde' }];
+    },
   },
   { id: 'nombre', etiqueta: 'Nombre de quien se atiende', resumen: 'Paciente', tipo: 'texto', requerido: true, autoComplete: 'name', maximo: 50 },
   {

@@ -1,6 +1,6 @@
 import BotonWhatsApp from './BotonWhatsApp';
 import Opcion from './Opcion';
-import { fechaLarga, fechaMinima } from './utils/fechas';
+import { estaCerrado, fechaLarga, fechaMinima } from './utils/fechas';
 import { formatoPrecio } from './utils/formato';
 import { opcionesDeCampo } from './utils/useFormulario';
 
@@ -25,12 +25,16 @@ function lectura(campo, valores) {
     const opcion = opcionesDeCampo(campo, valores).find((o) => o.id === valor);
     return opcion?.resumen ?? opcion?.nombre ?? '';
   }
-  if (campo.tipo === 'fecha') return valor && valor >= fechaMinima(campo.anticipacion) ? fechaLarga(valor) : '';
+  if (campo.tipo === 'fecha') {
+    const vale = valor && valor >= fechaMinima(campo.anticipacion) && !estaCerrado(campo.semana, valor);
+    return vale ? fechaLarga(valor) : '';
+  }
   if (campo.tipo === 'numero') return esNumeroValido(campo, valor) ? String(Number(valor)) : '';
   return valor.trim();
 }
 
-function ayudaDeError(campo) {
+function ayudaDeError(campo, valor) {
+  if (campo.tipo === 'fecha' && estaCerrado(campo.semana, valor)) return `${campo.etiqueta} (ese día está cerrado, elige otro)`;
   if (campo.tipo === 'fecha') return `${campo.etiqueta} (desde el ${fechaLarga(fechaMinima(campo.anticipacion))})`;
   if (campo.tipo === 'numero') return `${campo.etiqueta} (entre ${campo.min} y ${campo.max})`;
   return campo.etiqueta;
@@ -124,12 +128,18 @@ function Campo({ campo, formulario, prefijo }) {
         />
       )}
       {campo.ayuda && <p className="mt-1 text-sm text-tinta-suave">{campo.ayuda}</p>}
+      {campo.tipo === 'fecha' && (
+        <p role="status" className="mt-1 font-semibold text-error empty:hidden">
+          {estaCerrado(campo.semana, valor) ? 'Ese día está cerrado. Elige otro.' : ''}
+        </p>
+      )}
     </div>
   );
 }
 
 // Formulario definido por datos que arma un mensaje de WhatsApp.
 // "precio" es función(valores) y muestra un estimado.
+// Un campo de fecha con "semana" (franjas por día) no acepta los días sin atención.
 export default function Formulario({ formulario, prefijo, saludo, cierre, boton, precio, notaPrecio, nota, className = '' }) {
   const { campos, valores } = formulario;
   const visibles = campos.filter((c) => !c.siVale || c.siVale(valores));
@@ -140,7 +150,7 @@ export default function Formulario({ formulario, prefijo, saludo, cierre, boton,
       const mal = (campo.tipo === 'fecha' || campo.tipo === 'numero') && valores[campo.id] !== '';
       return !texto && (campo.requerido || mal);
     })
-    .map(({ campo }) => ayudaDeError(campo));
+    .map(({ campo }) => ayudaDeError(campo, valores[campo.id]));
   const total = precio?.(valores);
 
   const mensaje = [
