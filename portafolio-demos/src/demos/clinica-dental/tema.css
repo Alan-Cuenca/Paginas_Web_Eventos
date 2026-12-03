@@ -1,0 +1,27 @@
+/* Paleta y tipografía de la clínica dental: blanco, azul verdoso y durazno. */
+html[data-tema='clinica-dental'] {
+  --color-fondo: #ffffff;
+  --color-superficie: #eaf4f4;
+  --color-campo: #ffffff;
+  --color-tinta: #10343c;
+  --color-tinta-suave: #43636a;
+  --color-borde: #5f8087;
+  --color-accion: #0f6e75;
+  --color-accion-hover: #0b565c;
+  --color-sobre-accion: #ffffff;
+  --color-acento: #ffcdb8;
+  --color-sobre-acento: #10343c;
+  --color-franja: #10343c;
+  --color-sobre-franja: #ffffff;
+  --color-pie: #10343c;
+  --color-error: #a3242b;
+
+  --font-display: 'Lexend', 'Segoe UI', system-ui, sans-serif;
+  --font-weight-titulo: 600;
+  --text-portada: 2.25rem;
+  --text-portada-grande: 3.25rem;
+  --text-seccion: 2rem;
+
+  --radius-control: 0.75rem;
+  --radius-tarjeta: 1.25rem;
+}
