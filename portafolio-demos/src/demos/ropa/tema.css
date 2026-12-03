@@ -1,0 +1,39 @@
+@import "tailwindcss" source(none);
+@import "../../plantilla/base.css";
+@source "../../plantilla";
+@source "./";
+
+/* Paleta y tipografía de la boutique: rosa polvo, vino, cereza y latón, con esquinas rectas. */
+@theme static {
+  --color-fondo: #f6dde2;
+  --color-superficie: #fcf1f3;
+  --color-campo: #ffffff;
+  --color-tinta: #3d0f26;
+  --color-tinta-suave: #6d3a52;
+  --color-borde: #8c5a72;
+  --color-accion: #9e0e39;
+  --color-accion-hover: #7a0a2b;
+  --color-sobre-accion: #ffffff;
+  --color-franja: #3d0f26;
+  --color-sobre-franja: #f6dde2;
+  --color-pie: #3d0f26;
+  --color-error: #8f0d12;
+  --color-whatsapp: #0b6b3a;
+  --color-whatsapp-oscuro: #08522c;
+  /* Tubo del perchero y costuras de los dibujos. */
+  --color-laton: #94722f;
+  --color-hilo: #f1d9b8;
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Bodoni Moda", Didot, "Bodoni MT", Georgia, serif;
+  --font-weight-titulo: 500;
+  --text-seccion: 2.75rem;
+
+  --radius-control: 0px;
+  --radius-tarjeta: 0px;
+}
+
+/* El encabezado centrado ocupa dos filas en cualquier ancho. */
+:root {
+  --alto-encabezado: 6.5rem;
+}

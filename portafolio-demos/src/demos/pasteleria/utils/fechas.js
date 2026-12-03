@@ -1,0 +1,11 @@
+// Fechas en el formato "AAAA-MM-DD" que usa el campo de fecha, según la hora local.
+export function fechaMinima(dias, hoy = new Date()) {
+  const fecha = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + dias);
+  const dos = (n) => String(n).padStart(2, '0');
+  return `${fecha.getFullYear()}-${dos(fecha.getMonth() + 1)}-${dos(fecha.getDate())}`;
+}
+
+const formato = new Intl.DateTimeFormat('es-EC', { weekday: 'long', day: 'numeric', month: 'long' });
+
+// Al mediodía para que la zona horaria no cambie el día.
+export const fechaLarga = (texto) => formato.format(new Date(`${texto}T12:00`));
