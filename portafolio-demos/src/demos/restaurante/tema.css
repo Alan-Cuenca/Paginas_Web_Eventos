@@ -1,0 +1,39 @@
+/* Paleta y tipografía del restaurante: verde bosque, salvia, azafrán y páprika. */
+html[data-tema='restaurante'] {
+  --color-fondo: #e9eee6;
+  --color-superficie: #d9e2d4;
+  --color-campo: #ffffff;
+  --color-tinta: #17251f;
+  --color-tinta-suave: #44564b;
+  --color-borde: #637a6b;
+  --color-accion: #17402f;
+  --color-accion-hover: #0f2d21;
+  --color-sobre-accion: #ffffff;
+  --color-acento: #f2b134;
+  --color-sobre-acento: #17251f;
+  --color-franja: #f2b134;
+  --color-sobre-franja: #17251f;
+  --color-pie: #17402f;
+  --color-error: #9b2a14;
+  /* Solo de esta demo. */
+  --color-paprika: #a8391a;
+  --color-mantel: #23533f;
+  --color-hoja: #5f8f4e;
+  --color-cafe: #6b4126;
+
+  --font-display: 'Young Serif', 'Palatino Linotype', Georgia, serif;
+  --font-weight-titulo: 400;
+  --text-portada: 2.75rem;
+  --text-portada-grande: 4.25rem;
+  --text-seccion: 2.25rem;
+
+  --radius-control: 0.375rem;
+  --radius-tarjeta: 0.5rem;
+}
+
+/* Doble filo, como una carta impresa. */
+.hoja-carta {
+  border: 1px solid var(--color-tinta);
+  outline: 1px solid var(--color-tinta);
+  outline-offset: -7px;
+}
