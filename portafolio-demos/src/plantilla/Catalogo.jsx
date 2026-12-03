@@ -33,7 +33,7 @@ export default function Catalogo({
                 type="button"
                 onClick={f.quitar}
                 aria-label={`Quitar filtro ${f.texto}`}
-                className="flex min-h-11 max-w-full cursor-pointer items-center gap-2 rounded-full border border-current px-4 text-sm font-semibold hover:bg-current/10 active:bg-current/10"
+                className="flex min-h-11 max-w-full cursor-pointer items-center gap-2 rounded-control border border-current px-4 text-sm font-semibold hover:bg-current/10 active:bg-current/10"
               >
                 <span className="truncate">{f.texto}</span>
                 <span aria-hidden="true">✕</span>

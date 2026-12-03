@@ -1,0 +1,33 @@
+/* Paleta y tipografía de la boutique: rosa polvo, vino, cereza y latón, con esquinas rectas. */
+html[data-tema='ropa'] {
+  --color-fondo: #f6dde2;
+  --color-superficie: #fcf1f3;
+  --color-campo: #ffffff;
+  --color-tinta: #3d0f26;
+  --color-tinta-suave: #6d3a52;
+  --color-borde: #8c5a72;
+  --color-accion: #9e0e39;
+  --color-accion-hover: #7a0a2b;
+  --color-sobre-accion: #ffffff;
+  --color-acento: #3d0f26;
+  --color-sobre-acento: #f6dde2;
+  --color-franja: #3d0f26;
+  --color-sobre-franja: #f6dde2;
+  --color-pie: #3d0f26;
+  --color-error: #8f0d12;
+  /* Solo de esta demo: tubo del perchero y costuras de los dibujos. */
+  --color-laton: #94722f;
+  --color-hilo: #f1d9b8;
+
+  --font-display: 'Bodoni Moda', Didot, 'Bodoni MT', Georgia, serif;
+  --font-weight-titulo: 500;
+  --text-portada: 3rem;
+  --text-portada-grande: 4.5rem;
+  --text-seccion: 2.75rem;
+
+  --radius-control: 0px;
+  --radius-tarjeta: 0px;
+
+  /* El encabezado centrado ocupa dos filas en cualquier ancho. */
+  --alto-encabezado: 6.5rem;
+}
