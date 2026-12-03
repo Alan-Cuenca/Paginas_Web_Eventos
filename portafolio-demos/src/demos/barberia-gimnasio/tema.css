@@ -1,0 +1,27 @@
+/* Paleta y tipografía de la barbería y gimnasio: cemento, negro y naranja de señal (con texto negro). */
+html[data-tema='barberia-gimnasio'] {
+  --color-fondo: #d9d8d2;
+  --color-superficie: #e9e8e3;
+  --color-campo: #ffffff;
+  --color-tinta: #141414;
+  --color-tinta-suave: #3d3c38;
+  --color-borde: #5c5b56;
+  --color-accion: #ff5a1f;
+  --color-accion-hover: #ff7a47;
+  --color-sobre-accion: #141414;
+  --color-acento: #ff5a1f;
+  --color-sobre-acento: #141414;
+  --color-franja: #ff5a1f;
+  --color-sobre-franja: #141414;
+  --color-pie: #141414;
+  --color-error: #8a1500;
+
+  --font-display: 'Archivo Black', 'Arial Black', Impact, sans-serif;
+  --font-weight-titulo: 400;
+  --text-portada: 2.125rem;
+  --text-portada-grande: 3.75rem;
+  --text-seccion: 2rem;
+
+  --radius-control: 0.25rem;
+  --radius-tarjeta: 0.25rem;
+}
