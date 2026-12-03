@@ -1,0 +1,38 @@
+/* Paleta y tipografía de eventos y hospedaje: atardecer andino en índigo, lila y ámbar. */
+html[data-tema='eventos-hospedaje'] {
+  --color-fondo: #f3f1f7;
+  --color-superficie: #e7e3f0;
+  --color-campo: #ffffff;
+  --color-tinta: #231c3d;
+  --color-tinta-suave: #524a70;
+  --color-borde: #766d96;
+  --color-accion: #4a2f7c;
+  --color-accion-hover: #382260;
+  --color-sobre-accion: #ffffff;
+  --color-acento: #ffc56b;
+  --color-sobre-acento: #231c3d;
+  --color-franja: #ffc56b;
+  --color-sobre-franja: #231c3d;
+  --color-pie: #1b1533;
+  --color-error: #9b1c31;
+  /* Solo de esta demo: los dibujos del valle. */
+  --color-cielo-alto: #2c2056;
+  --color-cielo-medio: #7a4f92;
+  --color-sol: #fff0d2;
+  --color-monte-lejos: #8a74b8;
+  --color-monte-medio: #4b3a78;
+
+  --font-display: 'Marcellus', 'Book Antiqua', Palatino, serif;
+  --font-weight-titulo: 400;
+  --text-portada: 2.75rem;
+  --text-portada-grande: 4.5rem;
+  --text-seccion: 2.5rem;
+
+  --radius-control: 0.5rem;
+  --radius-tarjeta: 1.25rem;
+}
+
+/* Cielo de la portada: el texto queda sobre la parte oscura y el ámbar baja hasta los montes. */
+html[data-tema='eventos-hospedaje'] .fondo-portada {
+  background: linear-gradient(var(--color-cielo-alto) 15%, var(--color-cielo-medio) 62%, var(--color-acento) 90%);
+}

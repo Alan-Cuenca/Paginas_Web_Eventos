@@ -21,7 +21,8 @@ function Acciones({ acciones, centrado }) {
 //   'dividida'  texto a la izquierda y visual a la derecha
 //   'centrada'  texto al centro y visual debajo, a todo el ancho
 //   'lateral'   texto a la izquierda y un panel (por ejemplo, un formulario) a la derecha
-//   'inmersiva' visual de fondo en toda la sección y texto encima
+//   'inmersiva' texto sobre un cielo, un paisaje a todo el ancho y "extra" debajo.
+//               El color del cielo lo define la demo con la clase "fondo-portada" en su tema.css.
 export default function Portada({ forma = 'dividida', tono = 'fondo', titulo, texto, antes, acciones, visual, extra }) {
   const estilo = tonos[tono];
   const encabezado = (
@@ -47,21 +48,19 @@ export default function Portada({ forma = 'dividida', tono = 'fondo', titulo, te
 
   if (forma === 'inmersiva') {
     return (
-      <section
-        id="inicio"
-        aria-labelledby="titulo-inicio"
-        className="relative isolate flex min-h-[78svh] flex-col justify-end text-white [--foco:white]"
-      >
-        <div className="absolute inset-0 -z-10">{visual}</div>
-        <div className="caja pt-16 pb-8 md:pb-12">
-          <div className="max-w-2xl">
-            {antes}
-            {encabezado}
-            <p className="mt-4 max-w-md text-lg">{texto}</p>
-            <Acciones acciones={acciones} />
+      <section id="inicio" aria-labelledby="titulo-inicio" className="bg-pie text-white [--foco:white]">
+        <div className="fondo-portada">
+          <div className="caja pt-10 pb-2 md:pt-16">
+            <div className="max-w-2xl">
+              {antes}
+              {encabezado}
+              <p className="mt-4 max-w-md text-lg">{texto}</p>
+              <Acciones acciones={acciones} />
+            </div>
           </div>
-          {extra}
+          <div className="h-48 md:h-64">{visual}</div>
         </div>
+        <div className="caja pb-8 md:pb-12">{extra}</div>
       </section>
     );
   }
