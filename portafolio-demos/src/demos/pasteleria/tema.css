@@ -1,0 +1,38 @@
+/* Paleta y tipografía de la pastelería: pistacho, cacao, frambuesa y mantequilla, con formas redondas. */
+html[data-tema='pasteleria'] {
+  --color-fondo: #dcecd0;
+  --color-superficie: #eef6e8;
+  --color-campo: #ffffff;
+  --color-tinta: #3b1f16;
+  --color-tinta-suave: #62443a;
+  --color-borde: #80655a;
+  --color-accion: #ad124c;
+  --color-accion-hover: #8a0d3c;
+  --color-sobre-accion: #ffffff;
+  --color-acento: #ffe08f;
+  --color-sobre-acento: #3b1f16;
+  --color-franja: #ad124c;
+  --color-sobre-franja: #ffffff;
+  --color-pie: #3b1f16;
+  --color-error: #9b0f33;
+  /* Solo de esta demo: la masa clara de los dibujos. */
+  --color-crema: #fff6df;
+
+  --font-display: 'Shrikhand', 'Cooper Black', Georgia, serif;
+  --font-weight-titulo: 400;
+  --text-portada: 2.25rem;
+  --text-portada-grande: 3.75rem;
+  --text-seccion: 2.25rem;
+
+  --radius-control: 9999px;
+  --radius-tarjeta: 1.5rem;
+
+  /* El encabezado flotante es un poco más alto. */
+  --alto-encabezado: 7.5rem;
+}
+
+@media (min-width: 48rem) {
+  html[data-tema='pasteleria'] {
+    --alto-encabezado: 4.75rem;
+  }
+}

@@ -22,7 +22,8 @@ function lectura(campo, valores) {
       .join(', ');
   }
   if (campo.tipo === 'opciones' || campo.tipo === 'lista') {
-    return opcionesDeCampo(campo, valores).find((o) => o.id === valor)?.nombre ?? '';
+    const opcion = opcionesDeCampo(campo, valores).find((o) => o.id === valor);
+    return opcion?.resumen ?? opcion?.nombre ?? '';
   }
   if (campo.tipo === 'fecha') return valor && valor >= fechaMinima(campo.anticipacion) ? fechaLarga(valor) : '';
   if (campo.tipo === 'numero') return esNumeroValido(campo, valor) ? String(Number(valor)) : '';
