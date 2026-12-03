@@ -1,0 +1,119 @@
+@import "tailwindcss" source(none);
+@source "./";
+
+/* Vocabulario común de colores, letras y radios. Los valores de aquí son los de la
+   página principal; cada demo los reemplaza en su tema.css con html[data-tema="<demo>"].
+   Los componentes de la plantilla solo usan estos nombres. */
+@theme static {
+  --color-fondo: #f4f4f1;
+  --color-superficie: #e9e9e4;
+  --color-campo: #ffffff;
+  --color-tinta: #171a21;
+  --color-tinta-suave: #4c515c;
+  --color-borde: #747985;
+  --color-accion: #2438c9;
+  --color-accion-hover: #1a2a9c;
+  --color-sobre-accion: #ffffff;
+  --color-acento: #d8f26a;
+  --color-sobre-acento: #171a21;
+  --color-franja: #171a21;
+  --color-sobre-franja: #ffffff;
+  --color-pie: #171a21;
+  --color-error: #a11d16;
+  --color-whatsapp: #0b6b3a;
+  --color-whatsapp-oscuro: #08522c;
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-weight-titulo: 700;
+  --text-portada: 2.5rem;
+  --text-portada-grande: 4rem;
+  --text-seccion: 2.25rem;
+
+  --radius-control: 0.5rem;
+  --radius-tarjeta: 0.75rem;
+}
+
+:root {
+  /* Alto del encabezado fijo: los enlaces internos dejan ese espacio arriba. */
+  --alto-encabezado: 7rem;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --alto-encabezado: 4.5rem;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Lo que recibe el foco no queda bajo los botones flotantes. */
+    scroll-padding-bottom: 5rem;
+  }
+
+  body {
+    background-color: var(--color-fondo);
+    color: var(--color-tinta);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  section[id] {
+    scroll-margin-top: var(--alto-encabezado);
+  }
+
+  /* Con una ventana abierta, la página de atrás no se desplaza. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  a,
+  button,
+  label,
+  select,
+  summary {
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--foco, var(--color-tinta));
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Contenedor común: todas las secciones comparten los mismos bordes. */
+@utility caja {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 72rem;
+  padding-inline: 1rem;
+  @media (width >= 40rem) {
+    padding-inline: 1.5rem;
+  }
+}
+
+@utility titulo-portada {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-titulo);
+  font-size: var(--text-portada);
+  line-height: 1.05;
+  text-wrap: balance;
+  @media (width >= 48rem) {
+    font-size: var(--text-portada-grande);
+  }
+}
+
+@utility titulo-seccion {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-titulo);
+  font-size: var(--text-seccion);
+  line-height: 1.08;
+  text-wrap: balance;
+}

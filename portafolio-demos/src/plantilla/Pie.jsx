@@ -1,13 +1,15 @@
+import Enlace from './Enlace';
+
 const anio = new Date().getFullYear();
 
 const estiloEnlace =
-  'inline-flex min-h-11 items-center rounded-control hover:text-white hover:underline focus-visible:outline-white active:text-white';
+  'inline-flex min-h-11 items-center rounded-control hover:text-white hover:underline active:text-white';
 
 export default function Pie({ negocio, columnas = [] }) {
   return (
-    // El espacio inferior evita que el botón flotante tape el texto.
-    <footer className="bg-pie pt-12 pb-24 text-sm text-white/85">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 md:grid-cols-4">
+    // El espacio inferior evita que los botones fijos tapen el texto.
+    <footer className="bg-pie pt-12 pb-24 text-sm text-white/85 [--foco:white]">
+      <div className="caja grid gap-8 md:grid-cols-4">
         <div className="md:col-span-2">
           <p className="font-display text-3xl font-titulo text-balance text-white">{negocio.lema}</p>
           <p className="mt-4">
@@ -15,7 +17,7 @@ export default function Pie({ negocio, columnas = [] }) {
             <br />
             {negocio.horario}
             <br />
-            {negocio.correo}
+            <span className="break-words">{negocio.correo}</span>
           </p>
         </div>
         {columnas.map((c) => (
@@ -33,15 +35,15 @@ export default function Pie({ negocio, columnas = [] }) {
           </nav>
         ))}
       </div>
-      <div className="mx-auto mt-8 max-w-6xl px-4 sm:px-6">
+      <div className="caja mt-8">
         <div className="border-t border-white/25 pt-4">
           <p className="max-w-prose">
-            © {anio} <span translate="no">{negocio.nombre}</span>. Sitio de demostración: la marca,
-            los productos, los precios y las condiciones son ficticios.
+            © {anio} <span translate="no">{negocio.nombre}</span>. Sitio de demostración: el negocio, las personas, los
+            precios y las condiciones son ficticios.
           </p>
-          <a href="/" className={`${estiloEnlace} font-semibold underline`}>
+          <Enlace a="/" className={`${estiloEnlace} font-semibold underline`}>
             Ver las otras demos
-          </a>
+          </Enlace>
         </div>
       </div>
     </footer>

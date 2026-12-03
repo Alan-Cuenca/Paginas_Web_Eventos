@@ -23,7 +23,7 @@ export default function ReglaTallas({ tallas, talla, onChange }) {
 
   return (
     // min-w-0: sin esto, el fieldset crece con la regla y desborda la página en celular.
-    <fieldset className="my-6 min-w-0 bg-cinta">
+    <fieldset className="my-6 min-w-0 bg-acento">
       <legend className="sr-only">Tu talla</legend>
       <div ref={pista} className="relative mx-auto flex max-w-6xl snap-x scroll-px-4 overflow-x-auto px-4 sm:px-6">
         {tallas.map((t) => (
@@ -36,7 +36,7 @@ export default function ReglaTallas({ tallas, talla, onChange }) {
               onChange={() => onChange(t)}
               className="peer sr-only"
             />
-            <span className="flex h-24 flex-col items-center justify-between rounded-xl pt-3 font-display text-4xl leading-none font-semibold tabular-nums peer-checked:bg-tinta peer-checked:text-white peer-focus-visible:outline-3 peer-focus-visible:-outline-offset-4 peer-focus-visible:outline-tinta peer-checked:peer-focus-visible:outline-cinta peer-active:bg-white/60">
+            <span className="flex h-24 flex-col items-center justify-between rounded-control pt-3 font-display text-4xl leading-none font-semibold tabular-nums peer-checked:bg-tinta peer-checked:text-white peer-focus-visible:outline-3 peer-focus-visible:-outline-offset-4 peer-focus-visible:outline-tinta peer-checked:peer-focus-visible:outline-acento peer-active:bg-white/60">
               {t}
             </span>
             {/* Las marcas van aparte para que sigan visibles bajo la talla elegida. */}

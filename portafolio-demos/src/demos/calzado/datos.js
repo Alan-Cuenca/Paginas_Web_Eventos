@@ -1,19 +1,14 @@
-// DATOS DE LA DEMO DE CALZADO: negocio, catálogo y textos de ayuda.
+// DATOS DE LA DEMO DE CALZADO: negocio, catálogo y filtros. Los textos están en textos.js.
 // Todo es ficticio: reemplázalo por los datos del cliente.
 
 // ───────── Negocio ─────────
 
 export const negocio = {
   nombre: 'Calzado Demo',
+  logo: '/calzado/favicon.svg',
   lema: 'Pasos cómodos para toda la familia',
-  // Franja superior. Es un dato de ejemplo.
+  // Franja superior.
   aviso: 'Demo con datos ficticios.',
-  // Campaña de la portada.
-  campana: {
-    titulo: 'Zapatos para todo lo que haces',
-    texto: 'La nueva colección para el trabajo, la escuela y el fin de semana.',
-  },
-  descripcion: 'Eliges talla y color, y tu pedido llega escrito a WhatsApp. Sin registros.',
   direccion: 'Av. de Ejemplo 123 y Calle Ficticia, Ambato',
   horario: 'Lunes a sábado, de 09:00 a 19:00',
   correo: 'hola@calzadodemo.example',
@@ -193,55 +188,46 @@ export const productos = [
   },
 ];
 
-// ───────── Textos de ayuda ─────────
+// ───────── Filtros ─────────
 
-// Textos de ayuda. Todo es DE EJEMPLO: cada negocio debe poner sus propias condiciones y medidas.
+export const deCategoria = (categoria) =>
+  categoria === 'todos' ? productos : productos.filter((p) => p.categoria === categoria);
 
-export const pasos = [
-  { titulo: 'Elige tu modelo', texto: 'Busca por talla, categoría o nombre y escoge el color que te gusta.' },
-  { titulo: 'Arma tu bolsa', texto: 'Agrega todos los pares que quieras. Puedes cambiar las cantidades antes de enviar.' },
-  { titulo: 'Envíalo por WhatsApp', texto: 'Tu pedido llega escrito. Ahí confirmamos disponibilidad, pago y envío.' },
-];
+export const tallasDe = (lista) => [...new Set(lista.flatMap((p) => p.tallas))].sort((a, b) => a - b);
 
-// Largo del pie en centímetros. Valores referenciales.
-export const guiaTallas = [
+export const filtros = [
   {
-    grupo: 'Niño',
-    filas: [
-      [24, 14.5], [25, 15.2], [26, 15.8], [27, 16.5], [28, 17.2],
-      [29, 17.8], [30, 18.5], [31, 19.2], [32, 19.8], [33, 20.5],
+    id: 'q',
+    etiqueta: 'Buscar por nombre o color',
+    tipo: 'busqueda',
+    ejemplo: 'Ejemplo: bota café…',
+    texto: (p) => `${p.nombre} ${p.colores.map((c) => c.nombre).join(' ')}`,
+  },
+  {
+    id: 'categoria',
+    etiqueta: 'Categoría',
+    tipo: 'chips',
+    porDefecto: 'todos',
+    opciones: categorias,
+    coincide: (p, valor) => p.categoria === valor,
+  },
+  {
+    id: 'tipo',
+    etiqueta: 'Tipo',
+    tipo: 'lista',
+    porDefecto: 'todos',
+    opciones: tipos,
+    coincide: (p, valor) => p.tipo === valor,
+  },
+  {
+    id: 'talla',
+    etiqueta: 'Talla',
+    tipo: 'lista',
+    // Solo las tallas que existen en la categoría elegida.
+    opciones: (valores) => [
+      { id: '', nombre: 'Todas' },
+      ...tallasDe(deCategoria(valores.categoria)).map((t) => ({ id: t, nombre: `Talla ${t}` })),
     ],
-  },
-  {
-    grupo: 'Adulto',
-    filas: [
-      [35, 21.8], [36, 22.5], [37, 23.2], [38, 23.8], [39, 24.5],
-      [40, 25.2], [41, 25.8], [42, 26.5], [43, 27.2], [44, 27.8],
-    ],
-  },
-];
-
-export const comoMedir = [
-  'Pon una hoja en el piso, contra la pared, y apoya el talón en la pared.',
-  'Marca la punta del dedo más largo.',
-  'Mide en centímetros desde el borde de la hoja hasta la marca. Repite con el otro pie y usa la medida mayor.',
-];
-
-export const preguntas = [
-  {
-    pregunta: '¿Hacen envíos?',
-    respuesta: 'En este ejemplo, enviamos a todo el Ecuador. El costo y el tiempo de entrega se confirman por WhatsApp.',
-  },
-  {
-    pregunta: '¿Cómo puedo pagar?',
-    respuesta: 'En este ejemplo, por transferencia o contra entrega. En esta página no se hacen pagos.',
-  },
-  {
-    pregunta: '¿Puedo cambiar la talla?',
-    respuesta: 'En este ejemplo, tienes 8 días para cambiarla si el calzado no se ha usado y está en su caja.',
-  },
-  {
-    pregunta: '¿El pedido queda reservado al enviarlo?',
-    respuesta: 'No. Queda confirmado cuando te respondemos por WhatsApp que hay disponibilidad.',
+    coincide: (p, valor) => p.tallas.includes(Number(valor)),
   },
 ];

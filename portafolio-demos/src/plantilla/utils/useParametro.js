@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-// Un filtro que se guarda en la dirección (?nombre=valor) para poder compartirlo.
+// Un valor que se guarda en la dirección (?nombre=valor) para poder compartirlo.
 // Los valores que no están en la lista se ignoran.
 export function useParametro(nombre, validos, porDefecto) {
   const [valor, setValor] = useState(() => {

@@ -19,12 +19,12 @@ export default function Dialogo({ abierto, titulo, onCerrar, ancho = 'md:max-w-l
       onClose={onCerrar}
       // Un toque en el fondo oscuro también cierra.
       onClick={(e) => e.target === ref.current && ref.current.close()}
-      className={`${ancho} fixed inset-x-0 top-auto bottom-0 m-0 max-h-[90dvh] w-full max-w-full overflow-y-auto overscroll-contain rounded-t-tarjeta bg-fondo text-tinta backdrop:bg-tinta/70 md:inset-0 md:m-auto md:h-fit md:rounded-tarjeta`}
+      className={`${ancho} fixed inset-x-0 top-auto bottom-0 m-0 max-h-[90dvh] w-full max-w-full overflow-y-auto overscroll-contain rounded-t-tarjeta bg-fondo text-tinta backdrop:bg-black/70 md:inset-0 md:m-auto md:h-fit md:rounded-tarjeta`}
     >
       {abierto && (
         <>
           <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-superficie bg-fondo px-4 py-2">
-            <h2 id={idTitulo} className="min-w-0 font-display text-3xl leading-tight font-titulo text-balance">
+            <h2 id={idTitulo} className="min-w-0 font-display text-2xl leading-tight font-titulo text-balance md:text-3xl">
               {titulo}
             </h2>
             <button

@@ -24,7 +24,7 @@ export default function BotonWhatsApp({ mensaje, falta, children, className = ''
         <button type="button" onClick={() => setAvisar(true)} className={`${estilo} w-full cursor-pointer`}>
           {children}
         </button>
-        <p role="alert" className="mt-2 font-semibold text-error empty:hidden">
+        <p role="alert" className="mt-2 rounded-control bg-campo px-3 py-2 font-semibold text-error empty:hidden">
           {avisar ? falta : ''}
         </p>
       </div>

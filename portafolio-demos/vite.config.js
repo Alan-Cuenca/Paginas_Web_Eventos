@@ -1,4 +1,4 @@
-import { existsSync, readdirSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
@@ -6,26 +6,21 @@ import tailwindcss from '@tailwindcss/vite'
 
 const ruta = (relativa) => fileURLToPath(new URL(relativa, import.meta.url))
 
-// Cada carpeta de src/demos es una página propia: necesita también <rubro>/index.html.
-const rubros = readdirSync(ruta('./src/demos'), { withFileTypes: true })
-  .filter((entrada) => entrada.isDirectory())
+// Cada carpeta de src/demos con ficha.js es una demo con su ruta: /demos/<carpeta>.
+const demos = readdirSync(ruta('./src/demos'), { withFileTypes: true })
+  .filter((entrada) => entrada.isDirectory() && existsSync(ruta(`./src/demos/${entrada.name}/ficha.js`)))
   .map((entrada) => entrada.name)
 
-const paginas = {
-  portafolio: ruta('./index.html'),
-  ...Object.fromEntries(rubros.map((rubro) => [rubro, ruta(`./${rubro}/index.html`)])),
-}
-
-// Lista las fotos de public/<rubro>/fotos para mostrar dibujos donde todavía falten.
+// Lista las fotos de public/<demo>/fotos para mostrar dibujos donde todavía falten.
 function listaDeFotos() {
   const modulo = '\0virtual:fotos'
   const listar = () =>
-    rubros.flatMap((rubro) => {
-      const carpeta = ruta(`./public/${rubro}/fotos`)
+    demos.flatMap((demo) => {
+      const carpeta = ruta(`./public/${demo}/fotos`)
       if (!existsSync(carpeta)) return []
       return readdirSync(carpeta)
         .filter((archivo) => archivo.endsWith('.webp'))
-        .map((archivo) => `${rubro}/fotos/${archivo}`)
+        .map((archivo) => `${demo}/fotos/${archivo}`)
     })
 
   return {
@@ -48,14 +43,27 @@ function listaDeFotos() {
   }
 }
 
+// Copia index.html a cada ruta, para que los enlaces directos funcionen en
+// cualquier hosting estático, incluso sin reglas de redirección.
+function paginasEstaticas() {
+  return {
+    name: 'paginas-estaticas',
+    apply: 'build',
+    closeBundle() {
+      const indice = ruta('./dist/index.html')
+      if (!existsSync(indice)) return
+      for (const demo of demos) {
+        mkdirSync(ruta(`./dist/demos/${demo}`), { recursive: true })
+        copyFileSync(indice, ruta(`./dist/demos/${demo}/index.html`))
+      }
+      copyFileSync(indice, ruta('./dist/404.html'))
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
-  // Varias páginas HTML: una dirección que no existe da error, no muestra la principal.
-  appType: 'mpa',
-  plugins: [react(), tailwindcss(), listaDeFotos()],
-  build: {
-    rolldownOptions: { input: paginas },
-  },
+  plugins: [react(), tailwindcss(), listaDeFotos(), paginasEstaticas()],
   server: {
     port: 5177,
   },

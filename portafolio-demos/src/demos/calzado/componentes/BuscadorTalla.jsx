@@ -1,7 +1,6 @@
-import { categorias } from '../datos';
-import { negocio } from '../datos';
-import { deCategoria, filtrar, tallasDe } from '../utils/useFiltros';
 import Opcion from '../../../plantilla/Opcion';
+import { claseAccion } from '../../../plantilla/utils/clases';
+import { categorias, deCategoria, tallasDe } from '../datos';
 import ReglaTallas from './ReglaTallas';
 
 function textoBoton(cantidad, talla) {
@@ -9,15 +8,15 @@ function textoBoton(cantidad, talla) {
   return talla ? `Ver ${cantidad} ${modelos} en talla ${talla}` : `Ver ${cantidad} ${modelos}`;
 }
 
-export default function BuscadorTalla({ filtros }) {
-  const { categoria, talla, cambiarCategoria, cambiarTalla } = filtros;
-  const cantidad = filtrar(filtros).length;
+export default function BuscadorTalla({ filtros, titulo, texto }) {
+  const { categoria } = filtros.valores;
+  const talla = Number(filtros.valores.talla) || null;
 
   return (
     <section id="tallas" aria-labelledby="titulo-tallas" className="py-8 md:py-12">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <h2 id="titulo-tallas" className="font-display text-5xl leading-none font-bold text-balance md:text-6xl">
-          ¿Qué talla calzas?
+      <div className="caja">
+        <h2 id="titulo-tallas" className="font-display text-5xl leading-none font-titulo text-balance md:text-6xl">
+          {titulo}
         </h2>
         <fieldset className="mt-6">
           <legend className="sr-only">¿Para quién es?</legend>
@@ -28,7 +27,7 @@ export default function BuscadorTalla({ filtros }) {
                 name="regla-categoria"
                 value={c.id}
                 checked={categoria === c.id}
-                onChange={() => cambiarCategoria(c.id)}
+                onChange={() => filtros.cambiar('categoria', c.id)}
               >
                 {c.nombre}
               </Opcion>
@@ -37,27 +36,24 @@ export default function BuscadorTalla({ filtros }) {
         </fieldset>
       </div>
 
-      <ReglaTallas tallas={tallasDe(deCategoria(categoria))} talla={talla} onChange={cambiarTalla} />
+      <ReglaTallas tallas={tallasDe(deCategoria(categoria))} talla={talla} onChange={(t) => filtros.cambiar('talla', String(t))} />
 
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="caja">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-          <a
-            href="#catalogo"
-            className="flex min-h-12 items-center justify-center rounded-xl bg-tinta px-6 text-lg font-bold text-white tabular-nums hover:bg-tinta-suave active:bg-tinta-suave"
-          >
-            {textoBoton(cantidad, talla)}
+          <a href="#catalogo" className={`${claseAccion('principal')} text-lg tabular-nums`}>
+            {textoBoton(filtros.visibles.length, talla)}
           </a>
           {talla && (
             <button
               type="button"
-              onClick={() => cambiarTalla(null)}
-              className="min-h-11 cursor-pointer rounded-xl px-4 font-semibold underline hover:bg-superficie active:bg-superficie"
+              onClick={() => filtros.cambiar('talla', '')}
+              className="min-h-11 cursor-pointer rounded-control px-4 font-semibold underline hover:bg-superficie active:bg-superficie"
             >
               Ver todas las tallas
             </button>
           )}
         </div>
-        <p className="mt-4 max-w-prose text-tinta-suave">{negocio.descripcion}</p>
+        <p className="mt-4 max-w-prose text-tinta-suave">{texto}</p>
       </div>
     </section>
   );
