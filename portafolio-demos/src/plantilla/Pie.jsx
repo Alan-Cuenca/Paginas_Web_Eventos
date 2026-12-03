@@ -38,12 +38,14 @@ export default function Pie({ negocio, columnas = [] }) {
       <div className="caja mt-8">
         <div className="border-t border-white/25 pt-4">
           <p className="max-w-prose">
-            © {anio} <span translate="no">{negocio.nombre}</span>. Sitio de demostración: el negocio, las personas, los
-            precios y las condiciones son ficticios.
+            © {anio} <span translate="no">{negocio.nombre}</span>.
+            {negocio.aviso && ' Sitio de demostración: el negocio, las personas, los precios y las condiciones son ficticios.'}
           </p>
-          <Enlace a="/" className={`${estiloEnlace} font-semibold underline`}>
-            Ver las otras demos
-          </Enlace>
+          {negocio.aviso && (
+            <Enlace a="/" className={`${estiloEnlace} font-semibold underline`}>
+              Ver las otras demos
+            </Enlace>
+          )}
         </div>
       </div>
     </footer>

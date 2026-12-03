@@ -37,7 +37,7 @@ export default function Contacto({ id = 'contacto', titulo = 'Contacto', intro, 
             {llamar && <Accion accion={{ texto: 'Llamar', llamar: true, estilo: 'borde' }} />}
           </div>
         </div>
-        <Mapa busqueda={negocio.mapaBusqueda} />
+        <Mapa busqueda={negocio.mapaBusqueda} ejemplo={Boolean(negocio.aviso)} />
       </div>
     </Seccion>
   );

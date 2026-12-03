@@ -7,6 +7,7 @@ import WhatsAppFlotante from './WhatsAppFlotante';
 import { useTema } from './utils/useTema';
 
 // Estructura común de una demo: tema, aviso, encabezado, contenido, pie y accesos a WhatsApp.
+// Con negocio.aviso vacío (sitio de un cliente) desaparecen las referencias a la demo.
 export default function DemoLayout({
   tema,
   negocio,
@@ -36,15 +37,17 @@ export default function DemoLayout({
       >
         Saltar al contenido
       </a>
-      <p className="flex flex-wrap items-center justify-center gap-x-3 bg-franja px-4 text-center text-sm font-semibold text-sobre-franja">
-        <span>{negocio.aviso}</span>
-        <Enlace
-          a="/"
-          className="inline-flex min-h-11 items-center underline focus-visible:-outline-offset-4 focus-visible:outline-current"
-        >
-          Ver otras demos
-        </Enlace>
-      </p>
+      {negocio.aviso && (
+        <p className="flex flex-wrap items-center justify-center gap-x-3 bg-franja px-4 text-center text-sm font-semibold text-sobre-franja">
+          <span>{negocio.aviso}</span>
+          <Enlace
+            a="/"
+            className="inline-flex min-h-11 items-center underline focus-visible:-outline-offset-4 focus-visible:outline-current"
+          >
+            Ver otras demos
+          </Enlace>
+        </p>
+      )}
       <Encabezado
         marca={negocio.nombre}
         logo={negocio.logo}
