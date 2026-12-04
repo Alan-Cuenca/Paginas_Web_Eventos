@@ -5,7 +5,7 @@ Página principal de Alan Puruncajas, desarrollador full-stack en Ambato, y siet
 | Demo | Dirección | Qué la distingue |
 |---|---|---|
 | Calzado | `/demos/calzado` | Regla de tallas, catálogo con filtros y bolsa de pedido |
-| Ropa y boutique | `/demos/ropa` | Perchero deslizable, catálogo, bolsa y probador |
+| Ropa y boutique | `/demos/ropa` | Perchero que se mece, prendas puestas y en percha, bolsa y probador |
 | Pastelería y panadería | `/demos/pasteleria` | "Arma tu pastel" con precio, porciones y fecha |
 | Restaurante y cafetería | `/demos/restaurante` | Carta como hoja impresa, "Abierto ahora" y reserva |
 | Clínica dental | `/demos/clinica-dental` | Cita en la portada, servicios, equipo y urgencias |
@@ -99,7 +99,7 @@ Conviene hacerlo en una copia del proyecto o en una rama por cliente. En esa cop
 
 ### Fotos
 
-Mientras no haya fotos se ven dibujos propios en SVG. En calzado y ropa, una foto guardada en `public/<rubro>/fotos/<id-del-producto>.webp` reemplaza al dibujo. La guía de calzado está en [`docs/guia-fotos-calzado.md`](docs/guia-fotos-calzado.md).
+Mientras no haya fotos se ven dibujos propios en SVG. En calzado y ropa, una foto guardada en `public/<rubro>/fotos/<id-del-producto>.webp` reemplaza al dibujo; ropa usa además `<id>-percha.webp`. Las guías están en [`docs/guia-fotos-calzado.md`](docs/guia-fotos-calzado.md) y [`docs/guia-fotos-ropa.md`](docs/guia-fotos-ropa.md). Las fotos de ropa son de IA.
 
 ## Publicar en hosting estático
 

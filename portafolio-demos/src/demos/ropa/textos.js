@@ -2,7 +2,7 @@
 import { negocio } from './datos';
 
 export const pagina = {
-  titulo: 'Alba Cereza | Demo de boutique de ropa',
+  titulo: 'Vaivén | Demo de boutique de ropa',
   descripcion: 'Demo de boutique: colección con filtros por talla, bolsa de pedido por WhatsApp y probador con cita.',
   color: '#f6dde2',
 };
@@ -36,8 +36,8 @@ export const columnasPie = [
 ];
 
 export const portada = {
-  titulo: 'Estrena sin esperar una ocasión',
-  texto: 'Pocas unidades de cada prenda. Desliza el perchero y toca la que te guste.',
+  titulo: 'Ropa que se mueve contigo',
+  texto: 'Pocas unidades de cada prenda. Desliza el perchero y abre la que te llame.',
   acciones: [
     { texto: 'Ver todas las prendas', href: '#catalogo' },
     { texto: 'Reservar el probador', href: '#probador', estilo: 'borde' },

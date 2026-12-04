@@ -33,42 +33,40 @@ const siluetas = {
   },
 };
 
-// "colgada" dibuja el tubo del perchero y el gancho; sin ella, solo la prenda.
-export default function Prenda({ prenda, color = prenda.colores[0], colgada = false, className = '' }) {
-  const descripcion = `${prenda.nombre} en color ${color.nombre.toLowerCase()}`;
-  const principal = color.nombre === prenda.colores[0].nombre;
-  const foto = !colgada && principal ? rutaFoto('ropa', prenda.id) : null;
+// Foto de la prenda: puesta en una modelo o colgada en su percha (vista="percha").
+// Las fotos muestran el primer color. Si no hay foto, se ve el dibujo en el color elegido.
+// "inmediata" carga sin esperar; "principal" marca la imagen más importante de la página.
+export default function Prenda({ prenda, color = prenda.colores[0], vista = 'puesta', decorativa = false, inmediata = false, principal = false, className = '' }) {
+  const percha = vista === 'percha';
+  const foto = rutaFoto('ropa', percha ? `${prenda.id}-percha` : prenda.id);
+  const descripcion = (tono) => `${prenda.nombre} en color ${tono.nombre.toLowerCase()}, ${percha ? 'en la percha' : 'en una modelo'}`;
 
   if (foto) {
     return (
-      <img src={foto} alt={descripcion} width="600" height="800" loading="lazy" className={`aspect-3/4 w-full object-cover ${className}`} />
+      <img
+        src={foto}
+        // Donde el nombre ya está escrito al lado, la foto es decorativa.
+        alt={decorativa ? '' : `Foto: ${descripcion(prenda.colores[0])}`}
+        width={percha ? 440 : 750}
+        height={percha ? 700 : 1000}
+        loading={inmediata ? undefined : 'lazy'}
+        fetchPriority={principal ? 'high' : undefined}
+        className={`w-full ${percha ? 'aspect-22/35 object-contain' : 'aspect-3/4 object-cover'} ${className}`}
+      />
     );
   }
 
   const forma = siluetas[prenda.dibujo] ?? siluetas.vestido;
-  const esBolso = prenda.dibujo === 'bolso';
 
   return (
     <svg
       viewBox="0 0 300 400"
-      // En el perchero el nombre ya va escrito debajo: el dibujo es decorativo.
-      role={colgada ? undefined : 'img'}
-      aria-label={colgada ? undefined : `Ilustración: ${descripcion}`}
-      aria-hidden={colgada || undefined}
+      role={decorativa ? undefined : 'img'}
+      aria-label={decorativa ? undefined : `Ilustración: ${prenda.nombre} en color ${color.nombre.toLowerCase()}`}
+      aria-hidden={decorativa || undefined}
       className={`aspect-3/4 w-full ${className}`}
     >
-      {colgada && <path d="M0 24 H300" stroke="var(--color-laton)" strokeWidth="7" />}
-      {colgada && !esBolso && (
-        <path
-          d="M150 74 V52 C150 44 166 42 166 28 C166 8 136 8 136 28 M150 74 L100 100 H200 Z"
-          fill="none"
-          stroke="var(--color-tinta)"
-          strokeWidth="3"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      )}
-      {!colgada && <ellipse cx="150" cy="376" rx="96" ry="7" fill="var(--color-tinta)" opacity="0.1" />}
+      <ellipse cx="150" cy="376" rx="96" ry="7" fill="var(--color-tinta)" opacity="0.1" />
       {forma.correa && <path d={forma.correa} fill="none" stroke={color.hex} strokeWidth="12" />}
       <path d={forma.cuerpo} fill={color.hex} stroke="var(--color-tinta)" strokeWidth="2.5" strokeLinejoin="round" />
       <path d={forma.detalle} fill="none" stroke="var(--color-hilo)" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />

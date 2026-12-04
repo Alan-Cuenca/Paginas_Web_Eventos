@@ -2,10 +2,10 @@
 // Todo es ficticio: reemplázalo por los datos del cliente.
 
 export const negocio = {
-  nombre: 'Alba Cereza',
+  nombre: 'Vaivén',
   logo: '/ropa/favicon.svg',
   lema: 'Prendas escogidas una por una',
-  aviso: 'Demo con datos ficticios.',
+  aviso: 'Demo con datos ficticios y fotos creadas con IA.',
   direccion: 'Pasaje Imaginario 45 y Calle de Muestra, Ambato',
   horario: 'Martes a domingo, de 10:00 a 19:00',
   // Franjas por día para el aviso "Abierto ahora". 0 es domingo.
@@ -18,7 +18,7 @@ export const negocio = {
     5: [['10:00', '19:00']],
     6: [['10:00', '19:00']],
   },
-  correo: 'hola@albacereza.example',
+  correo: 'hola@vaiven.example',
   // Texto que busca el mapa de Google. Es una ubicación de ejemplo.
   mapaBusqueda: 'Ambato, Ecuador',
 };
@@ -46,7 +46,8 @@ const mostaza = { nombre: 'Mostaza', hex: '#c4902c' };
 const camel = { nombre: 'Camel', hex: '#a9744a' };
 
 // "dibujo" puede ser: vestido, blusa, blazer, sueter, falda, pantalon o bolso.
-// Para usar una foto, guárdala en public/ropa/fotos/<id>.webp (3:4). Muestra el primer color.
+// Fotos en public/ropa/fotos: <id>.webp (puesta, 750 × 1000) y <id>-percha.webp (colgada,
+// sin fondo, 440 × 700). Muestran el primer color. Sin foto, se ve un dibujo.
 export const prendas = [
   {
     id: 'vestido-solsticio',
