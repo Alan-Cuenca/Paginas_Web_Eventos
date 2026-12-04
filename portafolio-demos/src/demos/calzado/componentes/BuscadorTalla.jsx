@@ -40,8 +40,11 @@ export default function BuscadorTalla({ filtros, titulo, texto }) {
 
       <div className="caja">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-          <a href="#catalogo" className={`${claseAccion('principal')} text-lg tabular-nums`}>
-            {textoBoton(filtros.visibles.length, talla)}
+          <a href="#catalogo" className={`${claseAccion('principal')} overflow-hidden text-lg tabular-nums`}>
+            {/* La clave hace que el texto vuelva a entrar cuando cambia el conteo. */}
+            <span key={textoBoton(filtros.visibles.length, talla)} className="rueda">
+              {textoBoton(filtros.visibles.length, talla)}
+            </span>
           </a>
           {talla && (
             <button

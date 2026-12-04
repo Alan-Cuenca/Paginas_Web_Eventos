@@ -26,7 +26,9 @@ export default function DemoLayout({
   // El contenido llega después de cargar la demo: aquí se atiende el enlace con #sección.
   useEffect(() => {
     const id = window.location.hash.slice(1);
-    if (id) document.getElementById(id)?.scrollIntoView();
+    // Salto inmediato: con desplazamiento suave, al llegar la letra propia la página
+    // cambia de alto y el destino queda corrido.
+    if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
   }, []);
 
   return (

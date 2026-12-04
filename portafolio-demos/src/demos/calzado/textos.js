@@ -2,7 +2,7 @@
 import { negocio } from './datos';
 
 export const pagina = {
-  titulo: 'Calzado Demo | Demo de tienda de calzado',
+  titulo: 'Zancada | Demo de tienda de calzado',
   descripcion: 'Demo de tienda de calzado: busca por talla, arma tu bolsa y pide por WhatsApp.',
   color: '#14213d',
 };
@@ -36,8 +36,8 @@ export const columnasPie = [
 ];
 
 export const portada = {
-  titulo: 'Zapatos para todo lo que haces',
-  texto: 'La nueva colección para el trabajo, la escuela y el fin de semana.',
+  titulo: 'Zapatos que siguen tu paso',
+  texto: 'Para ir al trabajo, correr a la escuela o salir a pasear el fin de semana.',
   acciones: [
     { texto: 'Ver el catálogo', href: '#catalogo', estilo: 'acento' },
     { texto: 'Buscar mi talla', href: '#tallas', estilo: 'borde' },
@@ -73,8 +73,21 @@ const medidas = (grupo, filas) => ({
   filas: filas.map(([talla, cm]) => [talla, centimetros.format(cm)]),
 });
 
-// Largo del pie en centímetros. Valores referenciales.
+// Largo del pie en centímetros por talla. Valores referenciales:
+// un negocio real debe usar la tabla de su proveedor.
+export const largos = {
+  nino: [
+    [24, 14.5], [25, 15.2], [26, 15.8], [27, 16.5], [28, 17.2],
+    [29, 17.8], [30, 18.5], [31, 19.2], [32, 19.8], [33, 20.5],
+  ],
+  adulto: [
+    [35, 21.8], [36, 22.5], [37, 23.2], [38, 23.8], [39, 24.5],
+    [40, 25.2], [41, 25.8], [42, 26.5], [43, 27.2], [44, 27.8],
+  ],
+};
+
 export const guiaTallas = {
+  intro: 'Apoya el talón, marca la punta y mide. La cuenta la hacemos aquí.',
   comoMedir: {
     titulo: 'Cómo medir tu pie',
     pasos: [
@@ -84,16 +97,7 @@ export const guiaTallas = {
     ],
   },
   nota: 'Medidas referenciales de ejemplo: cada modelo puede variar. Si dudas, consúltanos antes de pedir.',
-  grupos: [
-    medidas('Niño', [
-      [24, 14.5], [25, 15.2], [26, 15.8], [27, 16.5], [28, 17.2],
-      [29, 17.8], [30, 18.5], [31, 19.2], [32, 19.8], [33, 20.5],
-    ]),
-    medidas('Adulto', [
-      [35, 21.8], [36, 22.5], [37, 23.2], [38, 23.8], [39, 24.5],
-      [40, 25.2], [41, 25.8], [42, 26.5], [43, 27.2], [44, 27.8],
-    ]),
-  ],
+  grupos: [medidas('Niño', largos.nino), medidas('Adulto', largos.adulto)],
 };
 
 export const preguntas = {

@@ -4,14 +4,14 @@
 // ───────── Negocio ─────────
 
 export const negocio = {
-  nombre: 'Calzado Demo',
+  nombre: 'Zancada',
   logo: '/calzado/favicon.svg',
-  lema: 'Pasos cómodos para toda la familia',
+  lema: 'Cada paso cuenta. Que sea cómodo',
   // Franja superior.
   aviso: 'Demo con datos ficticios.',
   direccion: 'Av. de Ejemplo 123 y Calle Ficticia, Ambato',
   horario: 'Lunes a sábado, de 09:00 a 19:00',
-  correo: 'hola@calzadodemo.example',
+  correo: 'hola@zancada.example',
   // Texto que busca el mapa de Google. Es una ubicación de ejemplo.
   mapaBusqueda: 'Ambato, Ecuador',
 };

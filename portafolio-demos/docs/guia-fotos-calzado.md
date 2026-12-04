@@ -1,4 +1,4 @@
-# Guía para generar las 14 fotos de Calzado Demo
+# Guía para generar las 14 fotos de Zancada (demo de calzado)
 
 La demo muestra dibujos mientras falten las fotos. Puedes entregarlas por partes.
 

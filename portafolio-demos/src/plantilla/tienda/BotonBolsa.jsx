@@ -5,6 +5,7 @@ export default function BotonBolsa({ unidades, onClick }) {
     <button
       type="button"
       onClick={onClick}
+      data-bolsa
       aria-label={`Abrir mi bolsa: ${unidades} ${unidades === 1 ? 'producto' : 'productos'}`}
       className="relative flex size-11 cursor-pointer items-center justify-center rounded-control hover:bg-superficie active:bg-superficie"
     >

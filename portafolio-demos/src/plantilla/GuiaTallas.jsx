@@ -1,8 +1,10 @@
 import Seccion from './Seccion';
 
-export default function GuiaTallas({ id = 'guia-tallas', titulo = 'Guía de tallas', tono, centrado, guia }) {
+// "children" va antes de las instrucciones y las tablas.
+export default function GuiaTallas({ id = 'guia-tallas', titulo = 'Guía de tallas', tono, centrado, guia, children }) {
   return (
-    <Seccion id={id} titulo={titulo} tono={tono} centrado={centrado}>
+    <Seccion id={id} titulo={titulo} intro={guia.intro} tono={tono} centrado={centrado}>
+      {children && <div className="mb-8">{children}</div>}
       <div className="grid gap-8 md:grid-cols-2">
         <div>
           <h3 className="font-display text-2xl font-titulo">{guia.comoMedir.titulo}</h3>

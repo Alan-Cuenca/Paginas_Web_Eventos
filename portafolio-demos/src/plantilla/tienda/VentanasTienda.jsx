@@ -6,7 +6,8 @@ import DetalleProducto from './DetalleProducto';
 const irA = (id) => requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
 
 // Las dos ventanas de una tienda: detalle del producto y bolsa.
-export default function VentanasTienda({ tienda, negocio, imagen, nota, tallaInicial, conGuia = false }) {
+// "miniatura" es la imagen en la bolsa, si es distinta de la del detalle.
+export default function VentanasTienda({ tienda, negocio, imagen, miniatura = imagen, nota, tallaInicial, conGuia = false, ayudaTalla }) {
   const { bolsa, producto } = tienda;
 
   const verGuia = (e) => {
@@ -29,6 +30,7 @@ export default function VentanasTienda({ tienda, negocio, imagen, nota, tallaIni
             onAgregar={bolsa.agregar}
             onVerBolsa={tienda.verBolsa}
             onGuia={conGuia ? verGuia : undefined}
+            ayudaTalla={ayudaTalla}
           />
         )}
       </Dialogo>
@@ -36,7 +38,7 @@ export default function VentanasTienda({ tienda, negocio, imagen, nota, tallaIni
         <Bolsa
           bolsa={bolsa}
           negocio={negocio}
-          imagen={imagen}
+          imagen={miniatura}
           onSeguir={() => {
             tienda.cerrarBolsa();
             irA('catalogo');
