@@ -82,6 +82,41 @@ html[data-tema='ropa'] {
   display: none;
 }
 
+/* La sombra de la prenda apuntada en la colección. Va en una capa aparte, detrás
+   de la foto, para animar solo su opacidad. */
+.prenda article > :first-child {
+  position: relative;
+}
+.prenda article::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  aspect-ratio: 3 / 4;
+  box-shadow: 0 1.25rem 2rem -0.5rem color-mix(in srgb, var(--color-tinta) 45%, transparent);
+  opacity: 0;
+}
+/* Al apuntar, la foto puesta da paso a la prenda en su percha. Solo con mouse:
+   en pantallas táctiles esta capa no se dibuja. */
+.al-apuntar {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .prenda article:hover::before {
+    opacity: 1;
+  }
+  .al-apuntar {
+    display: block;
+    opacity: 0;
+  }
+  .prenda article:hover .al-apuntar {
+    opacity: 1;
+  }
+  /* Ya cubierta, la foto de abajo se oculta para que no asome un hilo en el borde. */
+  .prenda article:hover .foto-puesta {
+    opacity: 0;
+  }
+}
+
 /* ───────── Movimiento. Nada de esto corre si se pide reducirlo. ───────── */
 @media (prefers-reduced-motion: no-preference) {
   /* Portada: las prendas caen sobre el tubo y la última palabra se mece. */
@@ -105,16 +140,37 @@ html[data-tema='ropa'] {
     .colgado:hover .etiqueta {
       animation: mecer 900ms ease-in-out 90ms;
     }
-    .prenda article:hover img {
-      animation: mecer-foto 900ms ease-in-out;
+  }
+
+  /* Colección: la foto sobresale, sin mecerse. */
+  .prenda article > :first-child,
+  .prenda article::before {
+    transition:
+      translate 220ms var(--salida),
+      scale 220ms var(--salida),
+      opacity 220ms var(--salida);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .prenda article:hover > :first-child,
+    .prenda article:hover::before {
+      translate: 0 -0.5rem;
+      scale: 1.03;
     }
   }
-  .prenda img {
-    transform-origin: 50% 10%;
-    transition: scale 130ms var(--salida);
-  }
-  .prenda article:active img {
+  .prenda article:active > :first-child,
+  .prenda article:active::before {
     scale: 0.98;
+  }
+  .al-apuntar {
+    transition: opacity 300ms var(--salida);
+  }
+  /* Una breve espera, para que no parpadee al pasar el mouse de largo. */
+  .prenda article:hover .al-apuntar {
+    transition-delay: 120ms;
+  }
+  /* Espera a que la percha termine de aparecer: 120 ms más 300 ms. */
+  .prenda article:hover .foto-puesta {
+    transition: opacity 0s 420ms;
   }
 
   .cortina-izquierda {
@@ -196,17 +252,6 @@ html[data-tema='ropa'] {
   }
   70% {
     transform: rotate(1.2deg);
-  }
-}
-@keyframes mecer-foto {
-  25% {
-    transform: rotate(1.2deg) scale(1.06);
-  }
-  55% {
-    transform: rotate(-0.9deg) scale(1.06);
-  }
-  80% {
-    transform: rotate(0.4deg) scale(1.03);
   }
 }
 @keyframes mecer-palabra {

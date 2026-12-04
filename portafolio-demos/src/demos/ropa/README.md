@@ -15,7 +15,7 @@ La investigación en la que se basa está en [`docs/investigacion-ropa.md`](../.
 
 ## Movimiento
 
-Las prendas caen sobre el tubo, se mecen al deslizar el perchero o al tocarlas, la cortina del probador se abre con cada foto, la prenda se dobla al caer en la bolsa y un telón se corre al llegar a la sección del probador. Con "reducir movimiento" activado, nada de esto corre.
+Las prendas caen sobre el tubo, se mecen al deslizar el perchero o al tocarlas, la cortina del probador se abre con cada foto, la prenda se dobla al caer en la bolsa y un telón se corre al llegar a la sección del probador. En la colección, la foto apuntada con el mouse sobresale con sombra, sin mecerse, y muestra la prenda en su percha; en el celular esa vista está dentro de la ventana de la prenda. Con "reducir movimiento" activado, nada de esto se mueve.
 
 El carácter y las reglas están en [`.claude/skills/vaiven-vivo`](../../../../.claude/skills/vaiven-vivo/SKILL.md). El resorte del perchero está en [`utils/movimiento.js`](utils/movimiento.js).
 

@@ -14,6 +14,7 @@ import { rutaFoto } from '../../plantilla/utils/fotos';
 import { filtrosConTransicion } from '../../plantilla/utils/movimiento';
 import { useFiltros } from '../../plantilla/utils/useFiltros';
 import Cabina from './componentes/Cabina';
+import FotoColeccion from './componentes/FotoColeccion';
 import Perchero from './componentes/Perchero';
 import Prenda from './componentes/Prenda';
 import Probador from './componentes/Probador';
@@ -75,7 +76,7 @@ export default function Ropa() {
         // El nombre permite que cada prenda viaje a su nuevo lugar al filtrar.
         renderItem={(p) => (
           <div className="prenda flex w-full" style={{ viewTransitionName: `prenda-${p.id}` }}>
-            <Tarjeta item={p} media={<Prenda prenda={p} />} onAbrir={tienda.abrir} centrado />
+            <Tarjeta item={p} media={<FotoColeccion prenda={p} />} onAbrir={tienda.abrir} centrado />
           </div>
         )}
       />

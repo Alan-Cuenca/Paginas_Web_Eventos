@@ -22,7 +22,7 @@ Skill propia de Alan Puruncajas. Prioridad: lo que Alan pida, luego `diseno-demo
 |---|---|---|
 | Llega la portada | Las prendas caen sobre el tubo una tras otra y se mecen hasta quedar quietas | `@keyframes` y un resorte con `requestAnimationFrame` |
 | Desliza el perchero | Las prendas se quedan atrás por inercia y vuelven | resorte según la velocidad del desplazamiento |
-| Toca o apunta una prenda | Se mece desde el gancho y la etiqueta la sigue | `@keyframes`; `hover` solo con puntero fino |
+| Toca o apunta una prenda | En el perchero se mece desde el gancho y la etiqueta la sigue. En la colección la foto sobresale con sombra y da paso a la prenda en su percha: ahí no se mece (pedido de Alan) | `@keyframes` y transición; `hover` solo con puntero fino |
 | Abre una prenda o cambia de vista | Se abre la cortina del probador | `translate` |
 | Agrega a la bolsa | La prenda se dobla, cae en la bolsa y la bolsa se columpia | Web Animations API |
 | Llega al probador | El telón se corre a medida que la persona baja | `view-timeline`; sin soporte, no hay telón |
