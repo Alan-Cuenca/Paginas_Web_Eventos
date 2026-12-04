@@ -1,5 +1,4 @@
 import '@fontsource/shrikhand/latin-400.css';
-import BotonWhatsApp from '../../plantilla/BotonWhatsApp';
 import Catalogo from '../../plantilla/Catalogo';
 import Contacto from '../../plantilla/Contacto';
 import DemoLayout from '../../plantilla/DemoLayout';
@@ -7,12 +6,12 @@ import Horarios from '../../plantilla/Horarios';
 import Portada from '../../plantilla/Portada';
 import Preguntas from '../../plantilla/Preguntas';
 import Puntos from '../../plantilla/Puntos';
-import Tarjeta from '../../plantilla/Tarjeta';
 import { formatoPrecio } from '../../plantilla/utils/formato';
 import { useFiltros } from '../../plantilla/utils/useFiltros';
 import Armador from './componentes/Armador';
-import Dulce from './componentes/Dulce';
+import Bandeja from './componentes/Bandeja';
 import Horneadas from './componentes/Horneadas';
+import Titulo from './componentes/Titulo';
 import { filtros as definiciones, negocio, productos } from './datos';
 import * as textos from './textos';
 import './tema.css';
@@ -33,25 +32,19 @@ export default function Pasteleria() {
       columnasPie={textos.columnasPie}
       mensajeWhatsApp={textos.consulta}
     >
-      <Portada forma="centrada" {...textos.portada} visual={<Armador {...textos.armador} />} />
+      <Portada
+        forma="centrada"
+        {...textos.portada}
+        titulo={<Titulo texto={textos.portada.titulo} />}
+        visual={<Armador {...textos.armador} />}
+      />
       <Catalogo
         id="vitrina"
         titulo={textos.vitrina.titulo}
         intro={textos.vitrina.intro}
         filtros={filtros}
-        claseRejilla="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4"
-        renderItem={(p) => (
-          <Tarjeta
-            variante="fila"
-            item={p}
-            media={<Dulce producto={p} />}
-            accion={
-              <BotonWhatsApp mensaje={pedido(p)} etiqueta={`Pedir ${p.nombre} por WhatsApp`}>
-                {textos.vitrina.boton}
-              </BotonWhatsApp>
-            }
-          />
-        )}
+        claseRejilla="grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-3"
+        renderItem={(p) => <Bandeja producto={p} mensaje={pedido(p)} boton={textos.vitrina.boton} />}
       />
       <Puntos id="tiempos" tono="acento" {...textos.tiempos} />
       <Horarios titulo={textos.horarios.titulo} semana={negocio.semana}>

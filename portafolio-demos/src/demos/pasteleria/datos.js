@@ -2,15 +2,15 @@
 // Los textos están en textos.js. Todo es ficticio: reemplázalo por los datos del cliente.
 
 export const negocio = {
-  nombre: 'Miga Lunera',
+  nombre: 'Hornada',
   logo: '/pasteleria/favicon.svg',
   lema: 'Horneado del día, hecho con calma',
-  aviso: 'Demo con datos ficticios.',
+  aviso: 'Demo con datos ficticios y fotos creadas con IA.',
   direccion: 'Calle Inventada 210 y Av. de Prueba, Ambato',
   horario: 'Todos los días, de 08:00 a 20:00',
   // Franjas por día para el aviso "Abierto ahora". 0 es domingo.
   semana: Object.fromEntries([0, 1, 2, 3, 4, 5, 6].map((dia) => [dia, [['08:00', '20:00']]])),
-  correo: 'pedidos@migalunera.example',
+  correo: 'pedidos@hornada.example',
   // Texto que busca el mapa de Google. Es una ubicación de ejemplo.
   mapaBusqueda: 'Ambato, Ecuador',
 };
@@ -94,8 +94,8 @@ export const categorias = [
   { id: 'galletas', nombre: 'Galletas' },
 ];
 
-// "dibujo" puede ser: torta, pie, cupcake, galleta, alfajor o rollo.
-// Para usar una foto, guárdala en public/pasteleria/fotos/<id>.webp (cuadrada).
+// Fotos cuadradas en public/pasteleria/fotos: <id>.webp y, por dentro, <id>-dentro.webp.
+// Sin foto se ve un dibujo; "dibujo" puede ser: torta, pie, cupcake, galleta, alfajor o rollo.
 export const productos = [
   { id: 'rollos-canela', nombre: 'Rollos de canela', categoria: 'panaderia', dibujo: 'rollo', hex: '#d39449', precio: 10.5, unidad: 'Caja de 4', descripcion: 'Esponjosos y con glaseado.' },
   { id: 'pan-yema', nombre: 'Pan de yema', categoria: 'panaderia', dibujo: 'rollo', hex: '#e8b04b', precio: 3, unidad: 'Funda de 8', descripcion: 'Suave, para el café de la tarde.' },

@@ -2,7 +2,7 @@
 import { negocio } from './datos';
 
 export const pagina = {
-  titulo: 'Miga Lunera | Demo de pastelería y panadería',
+  titulo: 'Hornada | Demo de pastelería y panadería',
   descripcion: 'Demo de pastelería: arma tu pastel con fecha y porciones, mira el precio estimado y pide por WhatsApp.',
   color: '#dcecd0',
 };
@@ -49,8 +49,8 @@ export const armador = {
 };
 
 export const vitrina = {
-  titulo: 'La vitrina',
-  intro: 'Pan, cajas y tortas listas. Toca “Pedir” y el mensaje sale escrito.',
+  titulo: 'Recién salido a la vitrina',
+  intro: 'Toca una foto para ver cómo es por dentro. Con “Pedir”, el mensaje sale escrito.',
   boton: 'Pedir',
 };
 

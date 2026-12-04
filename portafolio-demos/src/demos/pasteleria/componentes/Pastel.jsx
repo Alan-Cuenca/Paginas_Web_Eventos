@@ -1,3 +1,6 @@
+import { useEffect, useRef } from 'react';
+import { conMovimiento } from '../../../plantilla/utils/movimiento';
+
 // Dibujo del pastel que se está armando: cambia con los pisos, el sabor y la cobertura.
 const pisosPorTamano = {
   1: [{ ancho: 200, alto: 100 }],
@@ -20,7 +23,26 @@ function glaseado(x, y, ancho) {
   return `${trazo} Z`;
 }
 
+// Al cambiar de sabor, el pastel se infla un momento, como recién horneado.
+function useInflar(sabor) {
+  const ref = useRef(null);
+  const anterior = useRef(sabor);
+
+  useEffect(() => {
+    if (anterior.current === sabor) return;
+    anterior.current = sabor;
+    if (!conMovimiento()) return;
+    ref.current.animate(
+      [{ transform: 'scale(1)' }, { transform: 'scale(0.97, 1.09)' }, { transform: 'scale(1.02, 0.97)' }, { transform: 'scale(1)' }],
+      { duration: 480, easing: 'ease-in-out' },
+    );
+  }, [sabor]);
+
+  return ref;
+}
+
 export default function Pastel({ pisos, sabor, cobertura }) {
+  const ref = useInflar(sabor.id);
   // Se calcula la altura de cada piso apilando desde el plato.
   const capas = pisosPorTamano[pisos].reduce((lista, medida) => {
     const abajo = lista.at(-1)?.y ?? BASE;
@@ -32,16 +54,19 @@ export default function Pastel({ pisos, sabor, cobertura }) {
   return (
     <svg viewBox="0 0 320 280" role="img" aria-label={texto} className="h-auto w-full">
       <ellipse cx="160" cy="258" rx="140" ry="12" fill="var(--color-campo)" stroke="var(--color-tinta)" strokeWidth="2.5" />
-      {capas.map((c) => (
-        <g key={c.ancho} stroke="var(--color-tinta)" strokeWidth="2.5" strokeLinejoin="round">
-          <rect x={c.x} y={c.y} width={c.ancho} height={c.alto} rx="10" fill={sabor.hex} />
-          <path d={`M${c.x + 2} ${c.y + c.alto * 0.7} H${c.x + c.ancho - 2}`} stroke={cobertura.hex} strokeWidth="7" />
-          <path d={glaseado(c.x, c.y, c.ancho)} fill={cobertura.hex} />
+      <g ref={ref} style={{ transformOrigin: `160px ${BASE}px` }}>
+        {capas.map((c, i) => (
+          // La clave incluye los pisos: al cambiar de tamaño, el pastel se arma otra vez.
+          <g key={`${pisos}-${i}`} className="piso" style={{ '--i': i }} stroke="var(--color-tinta)" strokeWidth="2.5" strokeLinejoin="round">
+            <rect x={c.x} y={c.y} width={c.ancho} height={c.alto} rx="10" fill={sabor.hex} />
+            <path d={`M${c.x + 2} ${c.y + c.alto * 0.7} H${c.x + c.ancho - 2}`} stroke={cobertura.hex} strokeWidth="7" />
+            <path key={cobertura.id} className="chorreo" d={glaseado(c.x, c.y, c.ancho)} fill={cobertura.hex} />
+          </g>
+        ))}
+        <g key={pisos} className="piso" style={{ '--i': pisos }} stroke="var(--color-tinta)" strokeWidth="2.5">
+          <circle cx="160" cy={cima - 8} r="12" fill="var(--color-accion)" />
+          <path d={`M160 ${cima - 20} q4 -16 18 -18`} fill="none" strokeLinecap="round" />
         </g>
-      ))}
-      <g stroke="var(--color-tinta)" strokeWidth="2.5">
-        <circle cx="160" cy={cima - 8} r="12" fill="var(--color-accion)" />
-        <path d={`M160 ${cima - 20} q4 -16 18 -18`} fill="none" strokeLinecap="round" />
       </g>
     </svg>
   );

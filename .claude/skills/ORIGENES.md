@@ -26,3 +26,4 @@ Cambios respecto al original:
 - `diseno-demos`: reglas de este proyecto (Alan Puruncajas). Tiene prioridad sobre las de terceros.
 - `calzado-vivo`: personalidad y animaciones de Zancada, la demo de calzado. Se usa junto con `diseno-demos`.
 - `vaiven-vivo`: personalidad, animaciones y fotos de Vaivén, la demo de ropa. Se usa junto con `diseno-demos`.
+- `hornada-vivo`: personalidad, animaciones y fotos de Hornada, la demo de pastelería y panadería. Se usa junto con `diseno-demos`.

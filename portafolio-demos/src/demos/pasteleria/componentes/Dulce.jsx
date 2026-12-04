@@ -38,7 +38,7 @@ const dibujos = {
 export default function Dulce({ producto, className = '' }) {
   const foto = rutaFoto('pasteleria', producto.id);
   if (foto) {
-    return <img src={foto} alt={producto.nombre} width="400" height="400" loading="lazy" className={`aspect-square object-cover ${className}`} />;
+    return <img src={foto} alt={producto.nombre} width="720" height="720" loading="lazy" className={`aspect-square object-cover ${className}`} />;
   }
 
   const forma = dibujos[producto.dibujo] ?? dibujos.torta;
