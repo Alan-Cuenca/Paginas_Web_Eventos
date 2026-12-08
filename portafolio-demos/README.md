@@ -7,7 +7,7 @@ Página principal de Alan Puruncajas, desarrollador full-stack en Ambato, y siet
 | Calzado | `/demos/calzado` | Regla de tallas, catálogo con filtros y bolsa de pedido |
 | Ropa y boutique | `/demos/ropa` | Perchero que se mece, prendas puestas y en percha, bolsa y probador |
 | Pastelería y panadería | `/demos/pasteleria` | "Arma tu pastel" que se apila en pantalla y vitrina con cada producto entero y por dentro |
-| Restaurante y cafetería | `/demos/restaurante` | Carta como hoja impresa, "Abierto ahora" y reserva |
+| Restaurante y cafetería | `/demos/restaurante` | Arma tu almuerzo, carta con precios y mesa que se llena de sillas |
 | Clínica dental | `/demos/clinica-dental` | Cita en la portada, servicios, equipo y urgencias |
 | Barbería y gimnasio | `/demos/barberia-gimnasio` | Dos negocios en uno: pizarra de precios, planes y clases |
 | Eventos y hospedaje | `/demos/eventos-hospedaje` | Paisaje de portada, paquetes, galería y cotización |

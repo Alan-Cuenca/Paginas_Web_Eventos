@@ -10,13 +10,13 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource/alfa-slab-one": "^5.3.1",
     "@fontsource/archivo-black": "^5.3.0",
     "@fontsource/barlow-condensed": "^5.3.0",
     "@fontsource/bodoni-moda": "^5.3.0",
     "@fontsource/lexend": "^5.3.0",
     "@fontsource/marcellus": "^5.3.0",
     "@fontsource/shrikhand": "^5.3.0",
-    "@fontsource/young-serif": "^5.3.0",
     "@tailwindcss/vite": "^4.3.5",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

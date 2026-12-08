@@ -5,6 +5,6 @@ export default {
   orden: 4,
   rubro: 'Restaurante y cafetería',
   grupo: 'comida',
-  descripcion: 'Tu carta se lee bien en el celular y las reservas llegan con día, hora y personas.',
+  descripcion: 'Arma tu almuerzo en pantalla, lee la carta con precios y reserva tu mesa con sillas que aparecen.',
   Miniatura,
 };

@@ -1,20 +1,18 @@
-// Dibujo propio para la tarjeta de la página principal.
-const lineas = [112, 140, 168, 196];
-
+// Dibujo propio para la tarjeta de la página principal: una cazuela con vapor.
 export default function Miniatura() {
   return (
-    <svg viewBox="0 0 320 240" aria-hidden="true" className="aspect-4/3 w-full" style={{ backgroundColor: '#17402f' }}>
-      <rect x="48" y="22" width="224" height="218" rx="6" fill="#fff" />
-      <rect x="58" y="32" width="204" height="208" fill="none" stroke="#17402f" strokeWidth="1.5" />
-      <rect x="112" y="50" width="96" height="14" rx="4" fill="#17402f" />
-      <rect x="76" y="80" width="168" height="16" rx="4" fill="#f2b134" />
-      {lineas.map((y, i) => (
-        <g key={y}>
-          <rect x="76" y={y} width={70 + (i % 2) * 22} height="9" rx="3" fill="#17251f" />
-          <path d={`M${154 + (i % 2) * 22} ${y + 8}H214`} stroke="#637a6b" strokeWidth="3" strokeDasharray="1 7" strokeLinecap="round" />
-          <rect x="220" y={y} width="24" height="9" rx="3" fill="#b3401f" />
-        </g>
-      ))}
+    <svg viewBox="0 0 320 240" aria-hidden="true" className="aspect-4/3 w-full" style={{ backgroundColor: '#f6ecd6' }}>
+      <ellipse cx="160" cy="206" rx="104" ry="12" fill="#2a1d17" opacity=".14" />
+      <path d="M62 120h196q-6 78-56 88h-84q-50-10-56-88Z" fill="#c9623a" />
+      <ellipse cx="160" cy="120" rx="98" ry="19" fill="#a94d29" />
+      <ellipse cx="160" cy="118" rx="84" ry="13" fill="#f3b63c" />
+      <rect x="36" y="112" width="30" height="12" rx="6" fill="#c9623a" />
+      <rect x="254" y="112" width="30" height="12" rx="6" fill="#c9623a" />
+      <g fill="none" stroke="#2a1d17" strokeWidth="5" strokeLinecap="round" opacity=".35">
+        <path d="M128 92q-12-14 0-28t0-24" />
+        <path d="M160 94q12-16 0-30t0-26" />
+        <path d="M192 92q-12-14 0-28t0-24" />
+      </g>
     </svg>
   );
 }

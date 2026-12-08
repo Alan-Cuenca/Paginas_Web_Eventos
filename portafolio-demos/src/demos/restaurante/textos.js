@@ -2,17 +2,17 @@
 import { negocio } from './datos';
 
 export const pagina = {
-  titulo: 'Fogón del Mirlo | Demo de restaurante y cafetería',
-  descripcion: 'Demo de restaurante: carta con precios, estado de apertura, reserva por WhatsApp y cómo llegar.',
-  color: '#17402f',
+  titulo: 'Cazuela | Demo de restaurante y cafetería',
+  descripcion: 'Demo de restaurante: arma tu almuerzo, mira la carta con precios, reserva por WhatsApp y llega fácil.',
+  color: '#f6ecd6',
 };
 
 export const consulta = `Hola ${negocio.nombre}, tengo una consulta.`;
 
 export const enlaces = [
+  { href: '#almuerzo', texto: 'Almuerzo' },
   { href: '#carta', texto: 'Carta' },
   { href: '#reserva', texto: 'Reservar' },
-  { href: '#preguntas', texto: 'Preguntas' },
   { href: '#llegar', texto: 'Cómo llegar' },
 ];
 
@@ -20,6 +20,7 @@ export const columnasPie = [
   {
     titulo: 'La casa',
     enlaces: [
+      { href: '#almuerzo', texto: 'Arma tu almuerzo' },
       { href: '#carta', texto: 'Carta' },
       { href: '#reserva', texto: 'Reservar mesa' },
     ],
@@ -27,6 +28,7 @@ export const columnasPie = [
   {
     titulo: 'Visítanos',
     enlaces: [
+      { href: '#lugar', texto: 'El lugar' },
       { href: '#llegar', texto: 'Horarios y mapa' },
       { href: '#preguntas', texto: 'Preguntas frecuentes' },
     ],
@@ -42,24 +44,39 @@ export const barra = [
 ];
 
 export const portada = {
-  titulo: 'Se come como en casa',
-  texto: 'Desayunos, almuerzo del día y café recién pasado. Reserva tu mesa en menos de un minuto.',
+  titulo: 'La mesa ya está servida',
+  texto: 'Cocina de olla, desayunos y café recién pasado. Arma tu almuerzo o reserva tu mesa en menos de un minuto.',
   acciones: [
-    { texto: 'Reservar mesa', href: '#reserva', estilo: 'acento' },
-    { texto: 'Ver la carta', href: '#carta', estilo: 'borde' },
+    { texto: 'Arma tu almuerzo', href: '#almuerzo', estilo: 'acento' },
+    { texto: 'Reservar mesa', href: '#reserva', estilo: 'borde' },
   ],
-  altDibujo: 'Dibujo de una mesa servida vista desde arriba',
+  altFoto: 'Cazuela de barro con un guiso humeante de pollo y papas, y una cuchara de madera',
+};
+
+export const almuerzo = {
+  titulo: 'Arma tu almuerzo',
+  intro: 'Sopa, segundo, jugo y postre. Mira cómo se sirve y pídelo por WhatsApp para comer aquí o llevar.',
+  boton: 'Pedir el almuerzo por WhatsApp',
+  saludo: `Hola ${negocio.nombre}, quiero pedir un almuerzo:`,
+  cierre: '¿Me confirman, por favor?',
+  nota: 'Almuerzo de martes a viernes, de 12:00 a 15:00. El pedido queda listo cuando lo confirmamos por WhatsApp.',
+  altPlato: 'Plato visto desde arriba con la sopa, el segundo, el jugo y el postre que elegiste',
+};
+
+export const cocina = {
+  titulo: 'De la cocina',
+  intro: 'Seis platos que se piden mucho. Precios de ejemplo, en dólares.',
 };
 
 export const carta = {
   titulo: 'La carta',
-  intro: 'Precios de ejemplo, en dólares.',
-  delDia: {
-    titulo: 'Almuerzo del día',
-    texto: 'Sopa, segundo, jugo y postre. De martes a viernes, de 12:00 a 15:00.',
-    precio: 4.5,
-  },
+  intro: 'Toda la carta, en texto y con precios.',
   vegetariano: 'Vegetariano',
+};
+
+export const lugar = {
+  titulo: 'El lugar',
+  intro: 'Un salón, una terraza y un rincón para el café.',
 };
 
 export const reserva = {
@@ -69,6 +86,7 @@ export const reserva = {
   cierre: '¿Me confirman, por favor?',
   boton: 'Pedir la reserva por WhatsApp',
   nota: 'La mesa queda reservada cuando te confirmamos por WhatsApp.',
+  altMesa: (personas, zona) => `Mesa redonda con ${personas} ${personas === 1 ? 'silla' : 'sillas'}, en ${zona}`,
 };
 
 export const preguntas = {
