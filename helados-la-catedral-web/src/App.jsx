@@ -2,6 +2,7 @@ import React from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import HistoriaBento from './components/HistoriaBento';
+import TrayectoriaMarinero from './components/TrayectoriaMarinero';
 import SaboresGrid from './components/SaboresGrid';
 import Footer from './components/Footer';
 
@@ -18,6 +19,9 @@ export default function App() {
 
         {/* 3. Apple Bento Grid with /Catedral.jpg & Don Segundo Oña "El Marinero" */}
         <HistoriaBento />
+
+        {/* 3b. Línea de tiempo con la historia de Don Segundo Oña */}
+        <TrayectoriaMarinero />
 
         {/* 4. Sabores Visual Grid with 7 flavors and category tags */}
         <SaboresGrid />
