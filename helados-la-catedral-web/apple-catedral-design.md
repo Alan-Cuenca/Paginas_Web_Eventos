@@ -68,6 +68,6 @@ El sitio web independiente de **Helados La Catedral** rinde homenaje a más de 3
 - **Aislamiento Total:** Prohibido importar o mezclar variables de EVENTRA.
 - **Enlace Puente Discreto:** Enlace en el Footer como ancla nativa:
   ```html
-  <a href="http://localhost:5173/portal/helados-la-catedral/login">Portal de Empleados</a>
+  <a href="https://eventraproject.up.railway.app/portal/helados-la-catedral/login">Portal de Empleados</a>
   ```
   Estilizado en tono gris claro hiper-discreto, sin modales ni formularios de login en este frontend.

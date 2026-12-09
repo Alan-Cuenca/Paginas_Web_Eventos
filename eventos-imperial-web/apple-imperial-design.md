@@ -75,7 +75,7 @@ La composición tipográfica combina la sofisticación clásica de las publicaci
   - *Recepciones Corporativas Gala*: Protocolo ejecutivo, acústica premium y networking exclusivo.
 - **Puente al SaaS EVENTRA:**
   - Enlace de texto hiper-discreto, sobrio y elegante: `"Portal de Clientes / Staff"`.
-  - Destino estricto: `<a href="http://localhost:5173/portal/eventos-imperial/login">`.
+  - Destino estricto: `<a href="https://eventraproject.up.railway.app/portal/eventos-imperial/login">`.
   - Sin formularios ni modales de autenticación internos en esta landing pública.
 - **Footer:** Cierre ultra-minimalista, con derechos reservados, enlaces de cortesía y acceso alterno al portal de clientes.
 
