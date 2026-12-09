@@ -7,12 +7,14 @@ import DemoLayout from '../../plantilla/DemoLayout';
 import Formulario from '../../plantilla/Formulario';
 import { EstadoHorario } from '../../plantilla/Horarios';
 import Portada from '../../plantilla/Portada';
-import Preguntas from '../../plantilla/Preguntas';
-import Puntos from '../../plantilla/Puntos';
 import Seccion from '../../plantilla/Seccion';
 import Tarjeta from '../../plantilla/Tarjeta';
 import { useFormulario } from '../../plantilla/utils/useFormulario';
 import DibujoDental from './componentes/DibujoDental';
+import Lema from './componentes/Lema';
+import PreguntasClinica from './componentes/PreguntasClinica';
+import PrimeraVisita from './componentes/PrimeraVisita';
+import TresTiempos from './componentes/TresTiempos';
 import { camposCita, equipo, negocio, servicios } from './datos';
 import * as textos from './textos';
 import './tema.css';
@@ -21,9 +23,9 @@ export default function ClinicaDental() {
   const cita = useFormulario(camposCita);
   const { titulo: tituloCita, ...formulario } = textos.cita;
 
-  // Cada servicio lleva a la cita con el motivo ya elegido.
-  function agendar(id) {
-    cita.cambiar('motivo', id);
+  // Lleva al formulario con algunos valores ya elegidos y deja el foco en el motivo.
+  function irALaCita(valores) {
+    cita.fijar(valores);
     document.getElementById('agendar').scrollIntoView();
     document.getElementById('cita-motivo').focus({ preventScroll: true });
   }
@@ -43,7 +45,12 @@ export default function ClinicaDental() {
         forma="lateral"
         tono="superficie"
         {...textos.portada}
-        extra={<EstadoHorario semana={negocio.semana} className="mt-6" />}
+        extra={
+          <>
+            <Lema frases={textos.lema} />
+            <EstadoHorario semana={negocio.semana} className="mt-5" />
+          </>
+        }
         visual={
           <div id="agendar" className="scroll-mt-(--alto-encabezado) rounded-tarjeta bg-campo shadow-lg">
             <h2 className="px-4 pt-5 font-display text-2xl font-titulo md:px-6">{tituloCita}</h2>
@@ -65,20 +72,13 @@ export default function ClinicaDental() {
               item={s}
               media={<DibujoDental tipo={s.dibujo} />}
               accion={
-                <button
-                  type="button"
-                  onClick={() => agendar(s.id)}
-                  aria-label={`${textos.servicios.boton}: ${s.nombre}`}
-                  className="min-h-11 w-full cursor-pointer rounded-control border-2 border-accion font-bold text-accion hover:bg-superficie active:bg-superficie"
-                >
-                  {textos.servicios.boton}
-                </button>
+                <TresTiempos servicio={s} textos={textos.servicios} onAgendar={() => irALaCita({ motivo: s.id })} />
               }
             />
           </div>
         )}
       />
-      <Puntos id="primera-visita" forma="linea" tono="superficie" {...textos.primeraVisita} />
+      <PrimeraVisita {...textos.primeraVisita} onAgendar={() => irALaCita({ primera: 'si' })} />
       <Seccion id="equipo" titulo={textos.equipo.titulo} intro={textos.equipo.intro}>
         <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {equipo.map((p) => (
@@ -91,7 +91,7 @@ export default function ClinicaDental() {
       <Seccion id="urgencias" titulo={textos.urgencia.titulo} intro={textos.urgencia.texto} tono="acento">
         <Accion accion={{ texto: textos.urgencia.boton, llamar: true }} className="max-w-xs" />
       </Seccion>
-      <Preguntas intro={textos.preguntas.intro} preguntas={textos.preguntas.lista} />
+      <PreguntasClinica intro={textos.preguntas.intro} preguntas={textos.preguntas.lista} />
       <Contacto negocio={negocio} semana={negocio.semana} mensaje={textos.consulta} llamar />
     </DemoLayout>
   );

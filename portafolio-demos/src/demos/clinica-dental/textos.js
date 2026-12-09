@@ -45,8 +45,11 @@ export const barra = [
 
 export const portada = {
   titulo: 'Agenda tu cita dental sin esperar en el teléfono',
-  texto: 'Elige el motivo y el día. Te respondemos por WhatsApp con las horas libres y, en la consulta, te explicamos cada paso antes de hacerlo.',
+  texto: 'Elige el motivo, el día y la hora. Te confirmamos por WhatsApp y, en la consulta, te explicamos cada paso antes de hacerlo.',
 };
+
+// Las tres frases que llegan una tras otra en la portada y que ordenan cada servicio.
+export const lema = ['Te lo contamos.', 'Te lo mostramos.', 'Lo hacemos juntos.'];
 
 export const cita = {
   titulo: 'Agendar cita',
@@ -58,19 +61,27 @@ export const cita = {
 
 export const servicios = {
   titulo: 'Servicios en palabras simples',
-  intro: 'El plan y el valor se definen después de revisarte. Esta información no reemplaza una consulta.',
+  intro: 'Cada servicio se explica en tres tiempos: te lo contamos, te lo mostramos y lo hacemos juntos. Toca «Cómo es» para verlo. El plan y el valor se definen después de revisarte; esto no reemplaza una consulta.',
+  como: 'Cómo es',
   boton: 'Agendar',
 };
 
+// "icono": calendario, carta, chat o buscar (de la plantilla), o decidir (propio de la demo).
 export const primeraVisita = {
-  titulo: 'Qué pasa en tu primera visita',
-  intro: 'Para que llegues sabiendo qué esperar.',
-  puntos: [
-    { titulo: 'Te recibimos', texto: 'Llenas una ficha corta con tus datos y lo que debamos saber de tu salud.' },
-    { titulo: 'Conversamos', texto: 'Nos cuentas qué te trae y qué te preocupa. Puedes preguntar todo.' },
-    { titulo: 'Revisamos', texto: 'Miramos dientes y encías. Si hace falta una radiografía, te explicamos por qué antes.' },
-    { titulo: 'Tú decides', texto: 'Recibes las opciones y sus valores por escrito. No tienes que decidir ese mismo día.' },
+  titulo: 'Cómo es tu primera cita',
+  intro: 'Para que llegues sabiendo qué esperar. En cada paso puedes preguntar.',
+  pasos: [
+    { titulo: 'Pides tu cita', icono: 'calendario', texto: 'Eliges el motivo, el día y la hora. Te respondemos por WhatsApp y ahí queda confirmada.' },
+    { titulo: 'Te recibimos', icono: 'carta', texto: 'Llenas una ficha corta con tus datos y lo que debamos saber de tu salud.' },
+    { titulo: 'Conversamos', icono: 'chat', texto: 'Nos cuentas qué te trae y qué te preocupa. Puedes preguntar todo.' },
+    { titulo: 'Revisamos', icono: 'buscar', texto: 'Miramos dientes y encías. Si hace falta una radiografía, te explicamos por qué antes.' },
+    { titulo: 'Tú decides', icono: 'decidir', texto: 'Recibes las opciones y sus valores por escrito. No tienes que decidir ese mismo día.' },
   ],
+  invitacion: {
+    titulo: '¿Vienes por primera vez?',
+    texto: 'Te llevamos al formulario con «primera visita» ya marcada. Solo eliges el motivo, el día y la hora.',
+    boton: 'Agendar mi primera cita',
+  },
 };
 
 export const urgencia = {
