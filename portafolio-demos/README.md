@@ -104,42 +104,43 @@ Conviene hacerlo en una copia del proyecto o en una rama por cliente. En esa cop
 
 Mientras no haya fotos se ven dibujos propios en SVG. En calzado, ropa y pastelería, una foto guardada en `public/<rubro>/fotos/<id-del-producto>.webp` reemplaza al dibujo; ropa usa además `<id>-percha.webp` y pastelería `<id>-dentro.webp`. Las guías están en [`docs/guia-fotos-calzado.md`](docs/guia-fotos-calzado.md), [`docs/guia-fotos-ropa.md`](docs/guia-fotos-ropa.md) y [`docs/guia-fotos-pasteleria.md`](docs/guia-fotos-pasteleria.md). Las fotos de ropa y pastelería son de IA.
 
-## Publicar en Cloudflare Pages
+## Publicar en Cloudflare
 
-Cloudflare Pages sirve el sitio como archivos estáticos: no hay servidor que mantener. Hazlo desde tu cuenta; este proyecto no guarda ninguna clave.
+Cloudflare sirve el sitio como archivos estáticos: no hay servidor que mantener. Hazlo desde tu cuenta; este proyecto no guarda ninguna clave. Hoy Cloudflare crea el sitio como un *Worker con archivos estáticos*; la configuración está en [`wrangler.jsonc`](wrangler.jsonc).
 
 ### Antes de publicar
 
-- [ ] La rama está subida a GitHub y no incluye `.env` ni `.env.local` (`git status` no debe listarlos).
+- [ ] La rama que vas a publicar (normalmente `main`) está en GitHub **con `portafolio-demos/wrangler.jsonc`** y no incluye `.env` ni `.env.local` (`git status` no debe listarlos).
 - [ ] `npm run build` termina sin errores ni advertencias.
 - [ ] `npm run preview` abre la página principal y cada demo directamente, por ejemplo `http://localhost:4177/demos/calzado`, sin error 404.
 - [ ] Tienes a mano tu número de WhatsApp con código de país, sin `+` ni espacios (por ejemplo `5939XXXXXXXX`).
 - [ ] Revisaste [`CREDITOS.md`](CREDITOS.md): las fotos con licencia "pendiente" son de ejemplo y las demos lo avisan. Antes de usarlas para un cliente, resuelve esos pendientes.
-- [ ] Sabes si la dirección final será un dominio propio o `*.pages.dev`.
+- [ ] Sabes si la dirección final será un dominio propio o `*.workers.dev`.
 
 ### Pasos
 
-1. Entra en [dash.cloudflare.com](https://dash.cloudflare.com), **Workers & Pages** → **Create application** → **Pages** → **Connect to Git**.
+1. Entra en [dash.cloudflare.com](https://dash.cloudflare.com), **Workers & Pages** → **Create application** → **From Git repository** → **Continue with GitHub**.
 2. Autoriza a Cloudflare en tu cuenta de GitHub y elige este repositorio.
-3. En la configuración de construcción:
+3. En **Set up your application**:
 
    | Campo | Valor |
    |---|---|
-   | Production branch | `main` (o la rama que quieras publicar) |
-   | Framework preset | Ninguno (o Vite) |
-   | Root directory | `portafolio-demos` |
+   | Project name | `paginas-web-eventos` (debe ser igual al `name` de `wrangler.jsonc`) |
    | Build command | `npm run build` |
-   | Build output directory | `dist` |
+   | Deploy command | `npx wrangler deploy` |
+   | Root directory (en *Advanced settings*) | `portafolio-demos` |
+   | Production branch | `main` |
 
-4. En **Environment variables** (producción) agrega `VITE_WHATSAPP_NUMBER` con tu número. Si quieres, agrega también `VITE_URL_SITIO` con la dirección final (`https://tu-dominio.com`), y `VITE_PHONE_NUMBER` si el teléfono es otro. Se leen al construir: si las cambias después, hay que volver a desplegar.
-5. **Save and Deploy**. Cloudflare instala, construye y publica; al terminar te da una dirección `https://<proyecto>.pages.dev`.
-6. Cada `git push` a la rama de producción publica de nuevo. Las demás ramas generan vistas previas.
+4. En **Build variables** (no en las de ejecución) agrega `VITE_WHATSAPP_NUMBER` con tu número y `NODE_VERSION` con `22`. Si quieres, agrega también `VITE_URL_SITIO` con la dirección final (`https://tu-dominio.com`) y `VITE_PHONE_NUMBER` si el teléfono es otro. Se leen al construir: si las cambias después, hay que volver a desplegar.
+5. Deja *API token* en "Create new token": Cloudflare lo crea y lo guarda; no hay que copiarlo.
+6. **Deploy**. Al terminar te da una dirección `https://<proyecto>.<tu-subdominio>.workers.dev`.
+7. Cada `git push` a la rama de producción publica de nuevo.
 
-Los enlaces directos como `/demos/calzado` funcionan porque la construcción copia `index.html` en cada ruta (con el título y la descripción de esa demo) y genera `404.html`. Además, [`public/_redirects`](public/_redirects) manda cualquier otra dirección a `index.html`; React muestra "Esta página no existe", pero el código HTTP es 200, no 404. Si prefieres el 404 real, borra ese archivo.
+Los enlaces directos como `/demos/calzado` funcionan porque la construcción copia `index.html` en cada ruta (con el título y la descripción de esa demo) y porque `wrangler.jsonc` activa `single-page-application`: cualquier otra dirección muestra `index.html` y React dice "Esta página no existe". **No agregues un `public/_redirects` con `/* /index.html 200`:** Cloudflare lo rechaza ("bucle infinito") y el despliegue falla.
 
 ### Conectar un dominio propio
 
-1. En el proyecto de Pages: **Custom domains** → **Set up a custom domain**.
+1. En el proyecto: **Settings → Domains & Routes → Add → Custom domain**.
 2. Escribe el dominio (`tudominio.com` o `www.tudominio.com`).
 3. Si el dominio ya está en Cloudflare, acepta el registro DNS que propone. Si está en otro proveedor, crea el registro CNAME que Cloudflare indica (hacia `<proyecto>.pages.dev`) o pasa los servidores de nombres a Cloudflare.
 4. Espera a que el certificado HTTPS quede activo (minutos, a veces más).
@@ -159,7 +160,7 @@ Prueba en el celular, con datos móviles y no solo con el wifi:
 
 ### Otro hosting estático
 
-Netlify, Vercel o GitHub Pages en la raíz de un dominio: carpeta del proyecto `portafolio-demos`, comando `npm run build` y carpeta de salida `dist`. Se incluyen `public/_redirects` (Netlify y Cloudflare) y `vercel.json` (Vercel). Publicarlo dentro de una subcarpeta (por ejemplo, un sitio de proyecto en GitHub Pages) no está preparado: las rutas empiezan en `/`.
+Netlify, Vercel o GitHub Pages en la raíz de un dominio: carpeta del proyecto `portafolio-demos`, comando `npm run build` y carpeta de salida `dist`. Cada ruta ya existe como archivo `index.html`, así que no hace falta regla de redirección; para Vercel se incluye `vercel.json`. Publicarlo dentro de una subcarpeta (por ejemplo, un sitio de proyecto en GitHub Pages) no está preparado: las rutas empiezan en `/`.
 
 ## Límites
 
