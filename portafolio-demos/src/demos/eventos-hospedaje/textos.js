@@ -64,7 +64,7 @@ export const hospedaje = {
   boton: 'Consultar',
 };
 
-export const galeria = { titulo: 'El lugar', intro: 'Dibujos de muestra. Toca uno para verlo grande.' };
+export const galeria = { titulo: 'El lugar', intro: 'Dibujos de muestra. Toca un lugar para encender sus luces.' };
 
 export const cotizacion = {
   titulo: 'Cotiza tu fecha',

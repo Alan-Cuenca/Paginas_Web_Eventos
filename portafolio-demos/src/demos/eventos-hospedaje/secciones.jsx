@@ -3,7 +3,6 @@ import Catalogo from '../../plantilla/Catalogo';
 import Contacto from '../../plantilla/Contacto';
 import DemoLayout from '../../plantilla/DemoLayout';
 import Formulario from '../../plantilla/Formulario';
-import Galeria from '../../plantilla/Galeria';
 import Portada from '../../plantilla/Portada';
 import Preguntas from '../../plantilla/Preguntas';
 import Resenas from '../../plantilla/Resenas';
@@ -13,12 +12,11 @@ import { claseAccion } from '../../plantilla/utils/clases';
 import { useFormulario } from '../../plantilla/utils/useFormulario';
 import BarraCotizacion from './componentes/BarraCotizacion';
 import Escena from './componentes/Escena';
+import GaleriaValle from './componentes/GaleriaValle';
 import Paisaje from './componentes/Paisaje';
 import { camposCotizacion, estimado, galeria, habitaciones, negocio, paquetes } from './datos';
 import * as textos from './textos';
 import './tema.css';
-
-const dibujosGaleria = galeria.map((g) => ({ ...g, arte: <Escena tipo={g.dibujo} /> }));
 
 export default function EventosHospedaje() {
   const cotizacion = useFormulario(camposCotizacion);
@@ -100,7 +98,7 @@ export default function EventosHospedaje() {
           />
         )}
       />
-      <Galeria {...textos.galeria} items={dibujosGaleria} />
+      <GaleriaValle {...textos.galeria} items={galeria} />
       <Seccion id="cotizar" titulo={titulo} intro={intro} tono="oscuro" centrado>
         <Formulario formulario={cotizacion} prefijo="cotizar" precio={estimado} className="mx-auto max-w-xl text-left" {...formulario} />
       </Seccion>

@@ -56,13 +56,15 @@ export const habitaciones = [
   { id: 'familiar', nombre: 'Casa familiar', precio: 120, unidad: 'por noche, hasta 6', dibujo: 'desayuno', descripcion: 'Tres cuartos, sala y cocina.' },
 ];
 
-// "dibujo": jardin, salon, fogata, cabana, lago o desayuno.
+// Lugares de la galería. "dibujo": jardin, salon, fogata, cabana, lago o desayuno.
+// "dato" va arriba del nombre y "detalle" debajo. Para una foto propia agrega
+// foto: { src: '/eventos-hospedaje/fotos/jardin.webp', ancho: 1200, alto: 900, alt: 'Qué se ve en la foto' }.
 export const galeria = [
-  { id: 'jardin', titulo: 'El jardín con luces', dibujo: 'jardin' },
-  { id: 'salon', titulo: 'El salón de la casona', dibujo: 'salon' },
-  { id: 'fogata', titulo: 'Fogata al anochecer', dibujo: 'fogata' },
-  { id: 'cabana', titulo: 'La cabaña del estanque', dibujo: 'cabana' },
-  { id: 'desayuno', titulo: 'Desayuno en el corredor', dibujo: 'desayuno' },
+  { id: 'jardin', titulo: 'El jardín con luces', dato: 'Hasta 60 personas', dibujo: 'jardin', detalle: 'Carpa, mesas largas y una guirnalda de focos que se prende al caer la tarde.' },
+  { id: 'salon', titulo: 'El salón de la casona', dato: 'Hasta 100 personas', dibujo: 'salon', detalle: 'Ventanales en arco y piso de madera para bailar hasta la una de la mañana.' },
+  { id: 'fogata', titulo: 'Fogata al anochecer', dato: 'Desde las 19:00', dibujo: 'fogata', detalle: 'Troncos alrededor del fuego para cerrar la noche con un canelazo.' },
+  { id: 'cabana', titulo: 'La cabaña del estanque', dato: 'Para 2 personas', dibujo: 'cabana', detalle: 'Chimenea, cama matrimonial y el estanque a unos pasos de la puerta.' },
+  { id: 'desayuno', titulo: 'Desayuno en el corredor', dato: 'De 07:30 a 10:00', dibujo: 'desayuno', detalle: 'Pan de la casa, fruta y café de altura mirando el valle.' },
 ];
 
 // ───────── Cotización ─────────

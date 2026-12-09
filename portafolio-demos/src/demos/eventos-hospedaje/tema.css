@@ -36,3 +36,195 @@ html[data-tema='eventos-hospedaje'] {
 html[data-tema='eventos-hospedaje'] .fondo-portada {
   background: linear-gradient(var(--color-cielo-alto) 15%, var(--color-cielo-medio) 62%, var(--color-acento) 90%);
 }
+
+/* ───────── Galería: el valle de noche ─────────
+   Los lugares están en penumbra; al tocar uno se abre y se encienden sus luces.
+   En celular se apilan en filas; desde 768 px quedan uno al lado del otro. */
+.valle-lista {
+  --valle-curva: cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  height: 34rem;
+}
+.valle-lugar {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 3rem;
+  overflow: hidden;
+  border-radius: var(--radius-tarjeta);
+  background-color: var(--color-pie);
+}
+.valle-lugar[data-abierto] {
+  flex-grow: 6;
+}
+/* Penumbra sobre los lugares cerrados. Al abrir uno, se apaga. */
+.valle-noche {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-pie);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.valle-lugar[data-abierto] .valle-noche {
+  opacity: 0;
+}
+.valle-boton {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding-inline: 0.5rem;
+  cursor: pointer;
+  text-align: left;
+}
+.valle-lugar[data-abierto] .valle-boton {
+  cursor: default;
+}
+/* El foco se marca alrededor de todo el lugar, fuera del recorte, para que el texto no lo tape. */
+.valle-boton:focus-visible {
+  outline: 3px solid var(--color-acento);
+  outline-offset: -6px;
+  box-shadow: inset 0 0 0 9px var(--color-pie);
+  border-radius: var(--radius-tarjeta);
+}
+@supports selector(:has(*)) {
+  .valle-boton:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+  .valle-lugar:has(.valle-boton:focus-visible) {
+    outline: 3px solid var(--color-tinta);
+    outline-offset: 3px;
+  }
+}
+/* Nombre del lugar cerrado, sobre su propia franja oscura para que se lea. */
+.valle-rotulo {
+  border-radius: var(--radius-control);
+  background-color: color-mix(in srgb, var(--color-pie) 88%, transparent);
+  padding: 0.25rem 0.75rem;
+  color: white;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.valle-lugar[data-abierto] .valle-rotulo {
+  opacity: 0;
+}
+.valle-detalle {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  background-color: color-mix(in srgb, var(--color-pie) 90%, transparent);
+  padding: 1rem;
+  color: white;
+}
+.valle-luciernaga {
+  position: absolute;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: var(--color-acento);
+  box-shadow: 0 0 0.75rem 0.25rem color-mix(in srgb, var(--color-acento) 55%, transparent);
+  pointer-events: none;
+}
+/* Con mouse, el lugar cerrado se aclara un poco: invita a tocarlo. */
+@media (hover: hover) and (pointer: fine) {
+  .valle-lugar:not([data-abierto]):hover .valle-noche {
+    opacity: 0.3;
+  }
+}
+@media (width >= 48rem) {
+  .valle-lista {
+    flex-direction: row;
+    gap: 0.75rem;
+    height: 28rem;
+  }
+  .valle-lugar {
+    min-height: 0;
+    min-width: 4.5rem;
+  }
+  /* Cerrado, el nombre se lee de abajo hacia arriba, como en el lomo de un libro. */
+  .valle-boton {
+    align-items: flex-end;
+    justify-content: center;
+    padding-block: 1rem;
+  }
+  .valle-rotulo {
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+    padding: 0.75rem 0.25rem;
+  }
+  .valle-detalle {
+    padding: 1.5rem;
+  }
+}
+
+/* Movimiento del valle. Nada de esto corre si se pide reducirlo. */
+@media (prefers-reduced-motion: no-preference) {
+  .valle-lugar {
+    transition: flex-grow 650ms var(--valle-curva);
+  }
+  .valle-noche {
+    transition: opacity 500ms var(--valle-curva);
+  }
+  .valle-rotulo {
+    transition: opacity 200ms ease-out;
+  }
+  /* El texto sube cuando el lugar ya casi terminó de abrirse. */
+  .valle-detalle {
+    animation: valle-asomar 450ms var(--valle-curva) 250ms both;
+  }
+  /* Las luciérnagas se encienden una tras otra, titilan tres veces y quedan encendidas. */
+  .valle-luciernaga {
+    animation:
+      valle-encender 500ms ease-out calc(300ms + var(--i) * 90ms) both,
+      valle-titilar 600ms ease-in-out calc(900ms + var(--i) * 370ms) 6 alternate;
+  }
+}
+@keyframes valle-asomar {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+}
+@keyframes valle-encender {
+  from {
+    opacity: 0;
+    scale: 0.2;
+  }
+}
+@keyframes valle-titilar {
+  to {
+    opacity: 0.35;
+    translate: 0.4rem -0.6rem;
+  }
+}
+
+/* ───────── Portada: cae la tarde ─────────
+   El sol baja un poco detrás del monte y, cuando ya está abajo, se encienden las ventanas de la casona
+   y los focos del valle, uno tras otro. Pasa una sola vez; después queda todo encendido. */
+.foco {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sol-valle {
+    animation: bajar-sol 1800ms var(--valle-tarde, cubic-bezier(0.33, 1, 0.68, 1)) both;
+  }
+  .ventana {
+    animation: encender-luz 600ms ease-out calc(1100ms + var(--i) * 350ms) backwards;
+  }
+  .foco {
+    animation: encender-foco 500ms ease-out calc(1500ms + var(--i) * 150ms) backwards;
+  }
+}
+@keyframes bajar-sol {
+  from { translate: 0 -52px; }
+}
+@keyframes encender-luz {
+  from { opacity: 0; }
+}
+@keyframes encender-foco {
+  from { opacity: 0; scale: 0.3; }
+}
