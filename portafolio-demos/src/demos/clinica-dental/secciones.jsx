@@ -10,6 +10,7 @@ import Portada from '../../plantilla/Portada';
 import Seccion from '../../plantilla/Seccion';
 import Tarjeta from '../../plantilla/Tarjeta';
 import { useFormulario } from '../../plantilla/utils/useFormulario';
+import Consultorio from './componentes/Consultorio';
 import DibujoDental from './componentes/DibujoDental';
 import Lema from './componentes/Lema';
 import PreguntasClinica from './componentes/PreguntasClinica';
@@ -79,7 +80,8 @@ export default function ClinicaDental() {
         )}
       />
       <PrimeraVisita {...textos.primeraVisita} onAgendar={() => irALaCita({ primera: 'si' })} />
-      <Seccion id="equipo" titulo={textos.equipo.titulo} intro={textos.equipo.intro}>
+      <Consultorio {...textos.consultorio} />
+      <Seccion id="equipo" titulo={textos.equipo.titulo} intro={textos.equipo.intro} tono="superficie">
         <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {equipo.map((p) => (
             <li key={p.id} className="flex rounded-tarjeta border border-superficie">
