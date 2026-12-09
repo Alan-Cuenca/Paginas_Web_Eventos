@@ -143,5 +143,7 @@ Todas las fotos son **imágenes de ejemplo**: no muestran productos, platos, pre
 ## Pendientes que debe resolver el dueño del sitio
 
 1. **Calzado (14 fotos):** anotar con qué generador y plan se crearon y comprobar que sus condiciones permiten el uso comercial. Mientras tanto, la fuente y la licencia siguen "pendiente".
-2. **Pastelería, restaurante, ropa, clínica dental, barbería y gimnasio, y eventos y hospedaje (58 fotos):** leer las condiciones vigentes de Gemini y del plan usado y anotar aquí el resultado. Google además marca de forma invisible las imágenes de Gemini.
+2. **Pastelería, restaurante, ropa, clínica dental, barbería y gimnasio, y eventos y hospedaje (58 fotos):** leer las condiciones vigentes de Gemini y del plan usado y anotar aquí el resultado. Google además marca de forma invisible las imágenes de Gemini (SynthID); no se debe intentar quitar esa marca.
+   - Revisión del 9 dic. 2026, solo con fuentes secundarias (no se encontró la página oficial de condiciones de la app de Gemini): las condiciones de la API de Gemini dicen que Google no reclama la propiedad del contenido generado, y una respuesta de Google en su foro dice que el uso comercial es posible si se cumple su política de usos prohibidos. Esas condiciones son de la API, no de la app, y Google no ofrece indemnización por derechos de autor.
+   - Criterio aplicado en estas fotos: sin personas, sin marcas, logos ni texto legible. Eso reduce el riesgo, pero no reemplaza leer las condiciones oficiales; por eso la licencia sigue "pendiente de verificar".
 3. **Para un cliente real:** reemplazar estas fotos por fotografías propias de sus productos, platos o prendas; una foto de IA no muestra lo que la persona va a recibir.
