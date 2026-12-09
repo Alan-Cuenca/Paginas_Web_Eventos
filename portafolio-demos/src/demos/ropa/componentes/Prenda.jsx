@@ -1,4 +1,5 @@
 import { rutaFoto } from '../../../plantilla/utils/fotos';
+import { altEjemplo } from '../../../plantilla/utils/texto';
 
 // Dibujos propios en SVG que sirven de imagen mientras no haya fotos.
 const siluetas = {
@@ -46,7 +47,7 @@ export default function Prenda({ prenda, color = prenda.colores[0], vista = 'pue
       <img
         src={foto}
         // Donde el nombre ya está escrito al lado, la foto es decorativa.
-        alt={decorativa ? '' : `Foto: ${descripcion(prenda.colores[0])}`}
+        alt={decorativa ? '' : altEjemplo(`Foto: ${descripcion(prenda.colores[0])}`)}
         width={percha ? 440 : 750}
         height={percha ? 700 : 1000}
         loading={inmediata ? undefined : 'lazy'}

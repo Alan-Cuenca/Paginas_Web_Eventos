@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { rutaFoto } from '../../../plantilla/utils/fotos';
 import Dulce from './Dulce';
+import { altEjemplo } from '../../../plantilla/utils/texto';
 
 const medidas = { width: 720, height: 720, className: 'aspect-square w-full object-cover' };
 
@@ -25,11 +26,11 @@ export default function FotoDulce({ producto }) {
 
   return (
     <div className="foto-dulce relative overflow-hidden" data-dentro={abierta && lista}>
-      <img src={entera} alt={producto.nombre} loading="lazy" {...medidas} />
+      <img src={entera} alt={altEjemplo(producto.nombre)} loading="lazy" {...medidas} />
       <span className="corte absolute inset-0 overflow-hidden" aria-hidden={!abierta}>
         {/* Esta capa existe desde el principio: si la foto carga al instante, igual hay de dónde animar. */}
         <span className="corte-foto block">
-          {pedida && <img src={dentro} alt={`${producto.nombre}, por dentro`} onLoad={() => setLista(true)} {...medidas} />}
+          {pedida && <img src={dentro} alt={altEjemplo(`${producto.nombre}, por dentro`)} onLoad={() => setLista(true)} {...medidas} />}
         </span>
       </span>
       <button

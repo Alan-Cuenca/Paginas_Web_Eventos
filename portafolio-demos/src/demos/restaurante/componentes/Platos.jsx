@@ -2,6 +2,7 @@ import Seccion from '../../../plantilla/Seccion';
 import { formatoPrecio } from '../../../plantilla/utils/formato';
 import { rutaFoto } from '../../../plantilla/utils/fotos';
 import { platos } from '../datos';
+import { altEjemplo } from '../../../plantilla/utils/texto';
 
 const destacados = platos.filter((p) => p.destacado);
 
@@ -27,7 +28,7 @@ export default function Platos({ titulo, intro, vegetariano }) {
               <article className="plato-foto flex h-full flex-col gap-2">
                 <div className="overflow-hidden rounded-tarjeta bg-superficie">
                   {foto ? (
-                    <img src={foto} alt={p.nombre} width="720" height="720" loading="lazy" className="aspect-square w-full object-cover" />
+                    <img src={foto} alt={altEjemplo(p.nombre)} width="720" height="720" loading="lazy" className="aspect-square w-full object-cover" />
                   ) : (
                     <PlatoVacio />
                   )}

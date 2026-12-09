@@ -1,6 +1,7 @@
 import Seccion from '../../../plantilla/Seccion';
 import { rutaFoto } from '../../../plantilla/utils/fotos';
 import { ambientes } from '../datos';
+import { altEjemplo } from '../../../plantilla/utils/texto';
 
 // Tres rincones del local. Sin la foto queda un bloque de color con el nombre.
 export default function Lugar({ titulo, intro }) {
@@ -13,7 +14,7 @@ export default function Lugar({ titulo, intro }) {
             <li key={a.id}>
               <figure>
                 <div className="aspect-4/3 overflow-hidden rounded-tarjeta bg-mantel">
-                  {foto && <img src={foto} alt={`${a.nombre}: ${a.descripcion}`} width="960" height="720" loading="lazy" className="size-full object-cover" />}
+                  {foto && <img src={foto} alt={altEjemplo(`${a.nombre}: ${a.descripcion}`)} width="960" height="720" loading="lazy" className="size-full object-cover" />}
                 </div>
                 <figcaption className="mt-2">
                   <span className="block font-display text-xl leading-snug font-titulo">{a.nombre}</span>

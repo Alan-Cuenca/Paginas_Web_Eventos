@@ -1,4 +1,5 @@
 import { rutaFoto } from '../../../plantilla/utils/fotos';
+import { altEjemplo } from '../../../plantilla/utils/texto';
 
 // Dibujos propios en SVG que sirven de imagen mientras no haya fotos.
 // "relleno" toma el color del producto; "claro" va en crema.
@@ -38,7 +39,7 @@ const dibujos = {
 export default function Dulce({ producto, className = '' }) {
   const foto = rutaFoto('pasteleria', producto.id);
   if (foto) {
-    return <img src={foto} alt={producto.nombre} width="720" height="720" loading="lazy" className={`aspect-square object-cover ${className}`} />;
+    return <img src={foto} alt={altEjemplo(producto.nombre)} width="720" height="720" loading="lazy" className={`aspect-square object-cover ${className}`} />;
   }
 
   const forma = dibujos[producto.dibujo] ?? dibujos.torta;

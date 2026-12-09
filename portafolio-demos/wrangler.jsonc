@@ -1,0 +1,11 @@
+{
+  // Cloudflare (Workers con archivos estáticos): sirve la carpeta que genera "npm run build".
+  // "name" debe ser igual al nombre del proyecto en Cloudflare.
+  "name": "paginas-web-eventos",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Cualquier dirección que no sea un archivo muestra index.html y React resuelve la ruta.
+    "not_found_handling": "single-page-application"
+  }
+}

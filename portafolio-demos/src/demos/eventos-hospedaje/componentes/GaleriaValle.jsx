@@ -1,6 +1,7 @@
 import { useId, useState } from 'react';
 import Seccion from '../../../plantilla/Seccion';
 import Escena from './Escena';
+import { altEjemplo } from '../../../plantilla/utils/texto';
 
 // Luciérnagas del lugar abierto, en porcentajes del panel (x, y).
 const luciernagas = [
@@ -29,7 +30,7 @@ export default function GaleriaValle({ id = 'galeria', titulo, intro, items }) {
                   src={item.foto.src}
                   width={item.foto.ancho}
                   height={item.foto.alto}
-                  alt={item.foto.alt}
+                  alt={altEjemplo(item.foto.alt)}
                   loading="lazy"
                   decoding="async"
                   className="absolute inset-0 size-full object-cover"
