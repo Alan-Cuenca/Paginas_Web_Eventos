@@ -1,5 +1,5 @@
 import { ShoppingCart, CookingPot, Church, Sparkles, Users, ArrowDown, Route } from 'lucide-react';
-import { TRAYECTORIA } from '../data/trayectoria';
+import { TRAYECTORIA_VISIBLE } from '../data/trayectoria';
 
 const ICONOS = {
   coche: ShoppingCart,
@@ -50,10 +50,10 @@ export default function TrayectoriaMarinero() {
           </div>
 
           <ol className="relative space-y-12 md:space-y-16">
-            {TRAYECTORIA.map((hito, i) => {
+            {TRAYECTORIA_VISIBLE.map((hito, i) => {
               const Icono = ICONOS[hito.icono] ?? Sparkles;
               const tarjetaIzquierda = i % 2 === 0;
-  
+
               return (
                 <li
                   key={hito.id}
@@ -66,7 +66,7 @@ export default function TrayectoriaMarinero() {
                   >
                     <Icono className="w-5 h-5" />
                   </span>
-  
+
                   {/* Año o momento, al otro lado del riel en escritorio */}
                   <div
                     className={`md:row-start-1 md:pt-1 mb-3 md:mb-0 ${
@@ -85,14 +85,8 @@ export default function TrayectoriaMarinero() {
                         {hito.etiqueta}
                       </span>
                     )}
-  
-                    {import.meta.env.DEV && hito.pendiente && (
-                      <p className={`mt-3 w-fit max-w-xs ${tarjetaIzquierda ? '' : 'md:ml-auto'} rounded-2xl border border-dashed border-catedral-naranja px-3 py-2 text-left text-sm text-gray-700 bg-white`}>
-                        Pendiente: {hito.pendiente}
-                      </p>
-                    )}
                   </div>
-  
+
                   {/* Tarjeta del hito */}
                   <article
                     className={`md:row-start-1 rounded-3xl bg-white border border-gray-100 shadow-catedral p-6 sm:p-8 ${
@@ -106,7 +100,7 @@ export default function TrayectoriaMarinero() {
                       {hito.titulo}
                     </h3>
                     <p className="text-base text-gray-600 leading-relaxed">{hito.texto}</p>
-  
+
                     {hito.enlace && (
                       <a
                         href={hito.enlace.href}

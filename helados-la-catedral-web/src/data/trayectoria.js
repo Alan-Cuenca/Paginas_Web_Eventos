@@ -1,12 +1,15 @@
 // Hitos de la historia de Don Segundo Oña, "El Marinero".
 //
 // Solo usan hechos que el sitio o su manual (apple-catedral-design.md) ya cuentan.
-// Cuando falta un dato, `anio` queda en null y `pendiente` dice qué hay que confirmar
-// con la familia. Ese aviso se ve solo en desarrollo (npm run dev), nunca en el sitio publicado.
 //
-// PENDIENTE: el orden de los hitos 2 a 4 se deduce del texto del sitio ("sede actual",
-// "nuevos y especiales"), no de fechas. Confirmarlo cuando se tengan los años.
+// Hitos pendientes: los que tienen `pendiente: true` NO se muestran en la página.
+// Para publicarlos, pon su año en `anio` y borra la línea `pendiente`. Aparecen
+// solos en el lugar que ocupan en esta lista.
 //
+// Falta confirmar también el orden de los hitos pendientes: hoy se deduce del texto
+// del sitio ("sede actual", "nuevos y especiales"), no de fechas. Revísalo al poner los años.
+//
+// `anio`: número o null. En null, la página muestra `etiqueta` en lugar del año (como en "Hoy").
 // `icono`: coche | paila | esquina | nuevos | familia (se traduce a un ícono en el componente).
 // `tono`: magenta | morado | naranja (colores del logo, definidos en @theme de index.css).
 
@@ -24,7 +27,8 @@ export const TRAYECTORIA = [
   {
     id: 'paila',
     anio: null,
-    pendiente: 'Confirmar desde qué año se hacen el coco y el taxo (la mora ya figura con la receta de 1988).',
+    // Falta confirmar: desde qué año se hacen el coco y el taxo (la mora ya figura con la receta de 1988).
+    pendiente: true,
     etiqueta: 'La paila',
     titulo: 'Los sabores de siempre',
     texto:
@@ -35,7 +39,8 @@ export const TRAYECTORIA = [
   {
     id: 'esquina',
     anio: null,
-    pendiente: 'Confirmar el año en que se abrió el local de Simón Bolívar y Juan Montalvo.',
+    // Falta confirmar: el año en que se abrió el local de Simón Bolívar y Juan Montalvo.
+    pendiente: true,
     etiqueta: 'La esquina',
     titulo: 'Frente a la Catedral',
     texto:
@@ -46,7 +51,8 @@ export const TRAYECTORIA = [
   {
     id: 'nuevos',
     anio: null,
-    pendiente: 'Confirmar el año en que se sumaron maracuyá, café, ron con pasas y guanábana.',
+    // Falta confirmar: el año en que se sumaron maracuyá, café, ron con pasas y guanábana.
+    pendiente: true,
     etiqueta: 'Lo nuevo',
     titulo: 'Nuevos sabores',
     texto:
@@ -66,3 +72,6 @@ export const TRAYECTORIA = [
     enlace: { href: '#sabores', texto: 'Ver los sabores' },
   },
 ];
+
+// Solo los hitos confirmados, en el mismo orden de la lista.
+export const TRAYECTORIA_VISIBLE = TRAYECTORIA.filter((hito) => !hito.pendiente);
