@@ -105,6 +105,14 @@ export const equipo = [
   { id: 'camila', nombre: 'Camila Brisa', rol: 'Asistente y citas', descripcion: 'Perfil de ejemplo. Quien te responde y te recibe.' },
 ];
 
+// Fotos del consultorio (sin personas) en public/clinica-dental/fotos/<id>.webp.
+// Sin ninguna foto, la sección «El consultorio» no se muestra.
+export const consultorio = [
+  { id: 'sala-espera', nombre: 'Sala de espera', descripcion: 'Un lugar tranquilo para esperar tu turno. Puedes llegar unos minutos antes.' },
+  { id: 'consultorio', nombre: 'El consultorio', descripcion: 'Aquí te contamos, te mostramos y trabajamos juntos, sin apuro.' },
+  { id: 'instrumentos', nombre: 'Los instrumentos', descripcion: 'Los vemos antes de usarlos. Puedes pedir tocarlos y preguntar para qué sirve cada uno.' },
+];
+
 export const camposCita = [
   {
     id: 'motivo',

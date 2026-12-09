@@ -5,7 +5,7 @@ Qué material del sitio no es texto ni código propio, de dónde viene y con qu�
 **Pendientes (ver también el final de este archivo):**
 
 - Las **14 fotos de calzado** no tienen registrado qué generador de IA se usó: fuente y licencia quedan en **pendiente**.
-- Las **46 fotos de pastelería, restaurante y ropa** se generaron con Gemini, pero las condiciones de uso comercial **no se verificaron**: licencia en **pendiente de verificar**.
+- Las **58 fotos de pastelería, restaurante, ropa, clínica dental, barbería y gimnasio, y eventos y hospedaje** se generaron con Gemini, pero las condiciones de uso comercial **no se verificaron**: licencia en **pendiente de verificar**.
 - No hay fotografías de stock ni de terceros en el proyecto.
 
 ## Letras
@@ -113,8 +113,35 @@ Todas las fotos son **imágenes de ejemplo**: no muestran productos, platos, pre
 | `public/ropa/fotos/vestido-verbena-percha.webp` | Generada con IA en Gemini (dic. 2026) | Condiciones de Gemini y del plan usado: pendiente de verificar | [docs/guia-fotos-ropa.md](docs/guia-fotos-ropa.md) |
 | `public/ropa/fotos/vestido-verbena.webp` | Generada con IA en Gemini (dic. 2026) | Condiciones de Gemini y del plan usado: pendiente de verificar | [docs/guia-fotos-ropa.md](docs/guia-fotos-ropa.md) |
 
+### Dental Alisio (clínica dental): 3 fotos
+
+| Archivo | Fuente | Licencia | Enlace |
+|---|---|---|---|
+| `public/clinica-dental/fotos/consultorio.webp` | Generada con IA en Gemini (dic. 2026) | Condiciones de Gemini y del plan usado: pendiente de verificar | [docs/guia-fotos-clinica-dental.md](docs/guia-fotos-clinica-dental.md) |
+| `public/clinica-dental/fotos/instrumentos.webp` | Generada con IA en Gemini (dic. 2026) | Condiciones de Gemini y del plan usado: pendiente de verificar | [docs/guia-fotos-clinica-dental.md](docs/guia-fotos-clinica-dental.md) |
+| `public/clinica-dental/fotos/sala-espera.webp` | Generada con IA en Gemini (dic. 2026) | Condiciones de Gemini y del plan usado: pendiente de verificar | [docs/guia-fotos-clinica-dental.md](docs/guia-fotos-clinica-dental.md) |
+
+### Hierro y Navaja (barbería y gimnasio): 4 fotos
+
+| Archivo | Fuente | Licencia | Enlace |
+|---|---|---|---|
+| `public/barberia-gimnasio/fotos/barberia-herramientas.webp` | Generada con IA en Gemini (dic. 2026) | Condiciones de Gemini y del plan usado: pendiente de verificar | [docs/guia-fotos-barberia-gimnasio.md](docs/guia-fotos-barberia-gimnasio.md) |
+| `public/barberia-gimnasio/fotos/barberia-puesto.webp` | Generada con IA en Gemini (dic. 2026) | Condiciones de Gemini y del plan usado: pendiente de verificar | [docs/guia-fotos-barberia-gimnasio.md](docs/guia-fotos-barberia-gimnasio.md) |
+| `public/barberia-gimnasio/fotos/gimnasio-barra.webp` | Generada con IA en Gemini (dic. 2026) | Condiciones de Gemini y del plan usado: pendiente de verificar | [docs/guia-fotos-barberia-gimnasio.md](docs/guia-fotos-barberia-gimnasio.md) |
+| `public/barberia-gimnasio/fotos/gimnasio-pesas.webp` | Generada con IA en Gemini (dic. 2026) | Condiciones de Gemini y del plan usado: pendiente de verificar | [docs/guia-fotos-barberia-gimnasio.md](docs/guia-fotos-barberia-gimnasio.md) |
+
+### Valle Luciérnaga (eventos y hospedaje): 5 fotos
+
+| Archivo | Fuente | Licencia | Enlace |
+|---|---|---|---|
+| `public/eventos-hospedaje/fotos/cabana.webp` | Generada con IA en Gemini (dic. 2026) | Condiciones de Gemini y del plan usado: pendiente de verificar | [docs/guia-fotos-eventos-hospedaje.md](docs/guia-fotos-eventos-hospedaje.md) |
+| `public/eventos-hospedaje/fotos/desayuno.webp` | Generada con IA en Gemini (dic. 2026) | Condiciones de Gemini y del plan usado: pendiente de verificar | [docs/guia-fotos-eventos-hospedaje.md](docs/guia-fotos-eventos-hospedaje.md) |
+| `public/eventos-hospedaje/fotos/fogata.webp` | Generada con IA en Gemini (dic. 2026) | Condiciones de Gemini y del plan usado: pendiente de verificar | [docs/guia-fotos-eventos-hospedaje.md](docs/guia-fotos-eventos-hospedaje.md) |
+| `public/eventos-hospedaje/fotos/jardin.webp` | Generada con IA en Gemini (dic. 2026) | Condiciones de Gemini y del plan usado: pendiente de verificar | [docs/guia-fotos-eventos-hospedaje.md](docs/guia-fotos-eventos-hospedaje.md) |
+| `public/eventos-hospedaje/fotos/salon.webp` | Generada con IA en Gemini (dic. 2026) | Condiciones de Gemini y del plan usado: pendiente de verificar | [docs/guia-fotos-eventos-hospedaje.md](docs/guia-fotos-eventos-hospedaje.md) |
+
 ## Pendientes que debe resolver el dueño del sitio
 
 1. **Calzado (14 fotos):** anotar con qué generador y plan se crearon y comprobar que sus condiciones permiten el uso comercial. Mientras tanto, la fuente y la licencia siguen "pendiente".
-2. **Pastelería, restaurante y ropa (46 fotos):** leer las condiciones vigentes de Gemini y del plan usado y anotar aquí el resultado. Google además marca de forma invisible las imágenes de Gemini.
+2. **Pastelería, restaurante, ropa, clínica dental, barbería y gimnasio, y eventos y hospedaje (58 fotos):** leer las condiciones vigentes de Gemini y del plan usado y anotar aquí el resultado. Google además marca de forma invisible las imágenes de Gemini.
 3. **Para un cliente real:** reemplazar estas fotos por fotografías propias de sus productos, platos o prendas; una foto de IA no muestra lo que la persona va a recibir.

@@ -65,6 +65,12 @@ export const portada = {
   elige: 'Elige qué buscas',
 };
 
+// Dos fotos por área. Imágenes de ejemplo: la demo no es un local real.
+export const local = {
+  barberia: { titulo: 'Así es el puesto', intro: 'Mira dónde te sientas antes de ir. Imágenes de ejemplo para la demostración.' },
+  gimnasio: { titulo: 'Así es la sala', intro: 'Mira dónde entrenas antes de ir. Imágenes de ejemplo para la demostración.' },
+};
+
 export const barberia = {
   precios: { titulo: 'La pizarra', intro: 'Precios de ejemplo, con la duración aproximada.' },
   equipo: { titulo: 'Quién corta', intro: 'Personas inventadas para la demostración.' },

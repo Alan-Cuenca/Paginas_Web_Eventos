@@ -90,6 +90,11 @@ export const urgencia = {
   boton: 'Llamar a la clínica',
 };
 
+export const consultorio = {
+  titulo: 'Conoce el consultorio antes de ir',
+  intro: 'Verlo antes ayuda a llegar más tranquilo. Imágenes de ejemplo para la demostración: no es una clínica real.',
+};
+
 export const equipo = {
   titulo: 'Quién te atiende',
   intro: 'Personas inventadas para la demostración.',
