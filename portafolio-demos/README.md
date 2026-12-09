@@ -22,6 +22,8 @@ cp .env.example .env.local
 npm run dev
 ```
 
+Abre `.env.local` y escribe en `VITE_WHATSAPP_NUMBER` tu número de prueba (ver más abajo); si lo dejas vacío, los botones de WhatsApp muestran un aviso o se ocultan.
+
 La página abre en `http://localhost:5177`. `npm run build` genera la carpeta `dist/`, `npm run preview` la muestra en `http://localhost:4177` y `npm run lint` revisa el código.
 
 ## Variables de entorno
@@ -31,10 +33,11 @@ La página abre en `http://localhost:5177`. `npm run build` genera la carpeta `d
 | `VITE_WHATSAPP_NUMBER` | Número que recibe los mensajes: código de país y número, sin `+` ni espacios. En Ecuador es `593` seguido del celular sin el `0` inicial. |
 | `VITE_PHONE_NUMBER` | Opcional. Número de los botones "Llamar". Vacío: usa el de WhatsApp. |
 | `VITE_SITIO` | Opcional. Carpeta de una demo, para publicar solo ese sitio. Vacío: portafolio completo. |
+| `VITE_URL_SITIO` | Opcional. Dirección pública con `https` y sin barra final (`https://ejemplo.com`). Agrega `og:url` a cada página al compartir el enlace. |
 
 En tu computadora van en `.env.local`; en el hosting, en las variables de entorno. Se leen al construir: **cada vez que cambies una, vuelve a construir o desplegar**. Todas las `VITE_*` quedan visibles en el sitio publicado.
 
-El número de `.env.example` es de ejemplo. Sin número, los botones de WhatsApp se ocultan o muestran un aviso.
+`.env.example` trae `VITE_WHATSAPP_NUMBER` vacío a propósito. Sin número, el botón flotante y la barra del celular se ocultan y los demás botones de WhatsApp muestran "WhatsApp aún no está configurado": nunca un enlace roto. Los archivos `.env` y `.env.local` están en `.gitignore` y no se suben a Git.
 
 ## Estructura
 
@@ -92,7 +95,7 @@ Que no sea otra demo con distintos colores: dale una portada o una sección que 
 4. **Reseñas:** quita `<Resenas>` de `secciones.jsx`. El componente rotula todo como ejemplo y no debe usarse con opiniones inventadas.
 5. **Tema** (`tema.css`): colores de su marca. Revisa que el texto conserve un contraste mínimo de 4,5:1.
 6. **Fotos y logo:** en `public/<rubro>/`. Usa solo imágenes propias o con permiso.
-7. **Portada del navegador** ([`index.html`](index.html)): cambia el título, la descripción, el color y el ícono, que hoy son los del portafolio. Es lo que ven quienes comparten el enlace.
+7. **Portada del navegador:** con `VITE_SITIO` definido, el título, la descripción, el color y el ícono de la página de inicio salen solos de `pagina` en `textos.js` y de `negocio.logo` en `datos.js`, también en el HTML (lo que ven quienes comparten el enlace). Revisa [`index.html`](index.html) solo si publicas el portafolio.
 8. **Variables:** `VITE_WHATSAPP_NUMBER` con el número del cliente y `VITE_SITIO=<rubro>`. La demo queda como página de inicio.
 
 Conviene hacerlo en una copia del proyecto o en una rama por cliente. En esa copia puedes borrar las otras carpetas de `src/demos/` y de `public/`; si no, sus archivos se publican aunque no se vean.
@@ -101,24 +104,72 @@ Conviene hacerlo en una copia del proyecto o en una rama por cliente. En esa cop
 
 Mientras no haya fotos se ven dibujos propios en SVG. En calzado, ropa y pastelería, una foto guardada en `public/<rubro>/fotos/<id-del-producto>.webp` reemplaza al dibujo; ropa usa además `<id>-percha.webp` y pastelería `<id>-dentro.webp`. Las guías están en [`docs/guia-fotos-calzado.md`](docs/guia-fotos-calzado.md), [`docs/guia-fotos-ropa.md`](docs/guia-fotos-ropa.md) y [`docs/guia-fotos-pasteleria.md`](docs/guia-fotos-pasteleria.md). Las fotos de ropa y pastelería son de IA.
 
-## Publicar en hosting estático
+## Publicar en Cloudflare Pages
 
-1. Define las variables de entorno.
-2. `npm run build`.
-3. Sube el contenido de `dist/` a la **raíz** del dominio.
+Cloudflare Pages sirve el sitio como archivos estáticos: no hay servidor que mantener. Hazlo desde tu cuenta; este proyecto no guarda ninguna clave.
 
-En Netlify, Vercel o Cloudflare Pages: carpeta del proyecto `portafolio-demos`, comando `npm run build` y carpeta de salida `dist`.
+### Antes de publicar
 
-Los enlaces directos como `/demos/calzado` funcionan porque la construcción copia `index.html` en cada ruta y genera `404.html`. Además se incluyen `public/_redirects` (Netlify) y `vercel.json` (Vercel).
+- [ ] La rama está subida a GitHub y no incluye `.env` ni `.env.local` (`git status` no debe listarlos).
+- [ ] `npm run build` termina sin errores ni advertencias.
+- [ ] `npm run preview` abre la página principal y cada demo directamente, por ejemplo `http://localhost:4177/demos/calzado`, sin error 404.
+- [ ] Tienes a mano tu número de WhatsApp con código de país, sin `+` ni espacios (por ejemplo `5939XXXXXXXX`).
+- [ ] Revisaste [`CREDITOS.md`](CREDITOS.md): las fotos con licencia "pendiente" son de ejemplo y las demos lo avisan. Antes de usarlas para un cliente, resuelve esos pendientes.
+- [ ] Sabes si la dirección final será un dominio propio o `*.pages.dev`.
 
-Publicarlo dentro de una subcarpeta (por ejemplo, un sitio de proyecto en GitHub Pages) no está preparado: las rutas empiezan en `/`.
+### Pasos
+
+1. Entra en [dash.cloudflare.com](https://dash.cloudflare.com), **Workers & Pages** → **Create application** → **Pages** → **Connect to Git**.
+2. Autoriza a Cloudflare en tu cuenta de GitHub y elige este repositorio.
+3. En la configuración de construcción:
+
+   | Campo | Valor |
+   |---|---|
+   | Production branch | `main` (o la rama que quieras publicar) |
+   | Framework preset | Ninguno (o Vite) |
+   | Root directory | `portafolio-demos` |
+   | Build command | `npm run build` |
+   | Build output directory | `dist` |
+
+4. En **Environment variables** (producción) agrega `VITE_WHATSAPP_NUMBER` con tu número. Si quieres, agrega también `VITE_URL_SITIO` con la dirección final (`https://tu-dominio.com`), y `VITE_PHONE_NUMBER` si el teléfono es otro. Se leen al construir: si las cambias después, hay que volver a desplegar.
+5. **Save and Deploy**. Cloudflare instala, construye y publica; al terminar te da una dirección `https://<proyecto>.pages.dev`.
+6. Cada `git push` a la rama de producción publica de nuevo. Las demás ramas generan vistas previas.
+
+Los enlaces directos como `/demos/calzado` funcionan porque la construcción copia `index.html` en cada ruta (con el título y la descripción de esa demo) y genera `404.html`. Además, [`public/_redirects`](public/_redirects) manda cualquier otra dirección a `index.html`; React muestra "Esta página no existe", pero el código HTTP es 200, no 404. Si prefieres el 404 real, borra ese archivo.
+
+### Conectar un dominio propio
+
+1. En el proyecto de Pages: **Custom domains** → **Set up a custom domain**.
+2. Escribe el dominio (`tudominio.com` o `www.tudominio.com`).
+3. Si el dominio ya está en Cloudflare, acepta el registro DNS que propone. Si está en otro proveedor, crea el registro CNAME que Cloudflare indica (hacia `<proyecto>.pages.dev`) o pasa los servidores de nombres a Cloudflare.
+4. Espera a que el certificado HTTPS quede activo (minutos, a veces más).
+5. Define `VITE_URL_SITIO=https://tudominio.com` y vuelve a desplegar.
+
+### Después de publicar
+
+Prueba en el celular, con datos móviles y no solo con el wifi:
+
+- [ ] Abre la dirección principal y cada demo **pegando el enlace directo** (`/demos/calzado`, `/demos/ropa`, `/demos/pasteleria`, `/demos/restaurante`, `/demos/clinica-dental`, `/demos/barberia-gimnasio`, `/demos/eventos-hospedaje`). Ninguno debe dar 404 ni quedar en blanco.
+- [ ] Recarga la página estando dentro de una demo: debe seguir ahí.
+- [ ] Toca el botón de WhatsApp (flotante, barra inferior y los de cada sección): abre WhatsApp con el número correcto y el mensaje escrito. Si ves "WhatsApp aún no está configurado", falta la variable o hay que volver a desplegar.
+- [ ] Revisa que carguen las imágenes en calzado, ropa, pastelería y restaurante, y que no se vean dibujos donde debería haber fotos.
+- [ ] Gira el celular y confirma que no aparece desplazamiento horizontal.
+- [ ] Comparte un enlace por WhatsApp y mira el título y la descripción de la vista previa. Aún no hay imagen de vista previa (`og:image`).
+- [ ] Abre `/robots.txt` y `/favicon.svg`.
+
+### Otro hosting estático
+
+Netlify, Vercel o GitHub Pages en la raíz de un dominio: carpeta del proyecto `portafolio-demos`, comando `npm run build` y carpeta de salida `dist`. Se incluyen `public/_redirects` (Netlify y Cloudflare) y `vercel.json` (Vercel). Publicarlo dentro de una subcarpeta (por ejemplo, un sitio de proyecto en GitHub Pages) no está preparado: las rutas empiezan en `/`.
 
 ## Límites
 
 - No hay pagos, cuentas ni base de datos: pedidos, reservas y cotizaciones se confirman por WhatsApp.
 - El mapa se carga desde Google.
-- El contenido se dibuja con JavaScript; no hay páginas pregeneradas para buscadores.
+- El contenido se dibuja con JavaScript; no hay páginas pregeneradas para buscadores, solo el título, la descripción y las etiquetas Open Graph de cada ruta.
+- No hay `sitemap.xml` ni imagen de vista previa (`og:image`): ambos necesitan la dirección definitiva.
 
-## Letras
+## Letras y créditos
 
-Barlow Condensed, Bodoni Moda, Shrikhand, Young Serif, Lexend, Archivo Black y Marcellus, con licencia OFL-1.1, instaladas con paquetes `@fontsource` y servidas desde el propio sitio. La página principal y los textos corridos usan la letra del sistema.
+Todo lo que no es propio (letras y fotos de ejemplo) está en [`CREDITOS.md`](CREDITOS.md), con su fuente y licencia, y lo que sigue pendiente.
+
+Barlow Condensed, Bodoni Moda, Shrikhand, Alfa Slab One, Lexend, Archivo Black y Marcellus, con licencia OFL-1.1, instaladas con paquetes `@fontsource` y servidas desde el propio sitio. La página principal y los textos corridos usan la letra del sistema.
