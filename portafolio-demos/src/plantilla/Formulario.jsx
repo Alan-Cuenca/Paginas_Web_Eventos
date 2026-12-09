@@ -1,6 +1,8 @@
 import BotonWhatsApp from './BotonWhatsApp';
 import Opcion from './Opcion';
+import SelectorFranjas from './SelectorFranjas';
 import { estaCerrado, fechaLarga, fechaMinima } from './utils/fechas';
+import { lecturaFranja } from './utils/franjas';
 import { formatoPrecio } from './utils/formato';
 import { opcionesDeCampo } from './utils/useFormulario';
 
@@ -29,6 +31,7 @@ function lectura(campo, valores) {
     const vale = valor && valor >= fechaMinima(campo.anticipacion) && !estaCerrado(campo.semana, valor);
     return vale ? fechaLarga(valor) : '';
   }
+  if (campo.tipo === 'franjas') return lecturaFranja(campo, valor);
   if (campo.tipo === 'numero') return esNumeroValido(campo, valor) ? String(Number(valor)) : '';
   return valor.trim();
 }
@@ -36,6 +39,7 @@ function lectura(campo, valores) {
 function ayudaDeError(campo, valor) {
   if (campo.tipo === 'fecha' && estaCerrado(campo.semana, valor)) return `${campo.etiqueta} (ese día está cerrado, elige otro)`;
   if (campo.tipo === 'fecha') return `${campo.etiqueta} (desde el ${fechaLarga(fechaMinima(campo.anticipacion))})`;
+  if (campo.tipo === 'franjas' && valor) return `${campo.etiqueta} (${valor.includes('T') ? 'esa hora ya no está libre' : 'elige una hora'})`;
   if (campo.tipo === 'numero') return `${campo.etiqueta} (entre ${campo.min} y ${campo.max})`;
   return campo.etiqueta;
 }
@@ -82,6 +86,10 @@ function Campo({ campo, formulario, prefijo }) {
         {campo.ayuda && <p className="mt-1 text-sm text-tinta-suave">{campo.ayuda}</p>}
       </fieldset>
     );
+  }
+
+  if (campo.tipo === 'franjas') {
+    return <SelectorFranjas campo={campo} valor={valor} cambiar={(v) => cambiar(campo.id, v)} nombre={nombre} />;
   }
 
   const comunes = { id: nombre, name: campo.id, value: valor, onChange: (e) => cambiar(campo.id, e.target.value) };
@@ -140,6 +148,7 @@ function Campo({ campo, formulario, prefijo }) {
 // Formulario definido por datos que arma un mensaje de WhatsApp.
 // "precio" es función(valores) y muestra un estimado.
 // Un campo de fecha con "semana" (franjas por día) no acepta los días sin atención.
+// Un campo "franjas" elige día y hora juntos a partir de "semana" (ver SelectorFranjas).
 export default function Formulario({ formulario, prefijo, saludo, cierre, boton, precio, notaPrecio, nota, className = '' }) {
   const { campos, valores } = formulario;
   const visibles = campos.filter((c) => !c.siVale || c.siVale(valores));
@@ -147,7 +156,7 @@ export default function Formulario({ formulario, prefijo, saludo, cierre, boton,
   // Falta lo obligatorio, y también una fecha o un número escritos que no valen.
   const faltan = leidos
     .filter(({ campo, texto }) => {
-      const mal = (campo.tipo === 'fecha' || campo.tipo === 'numero') && valores[campo.id] !== '';
+      const mal = ['fecha', 'numero', 'franjas'].includes(campo.tipo) && valores[campo.id] !== '';
       return !texto && (campo.requerido || mal);
     })
     .map(({ campo }) => ayudaDeError(campo, valores[campo.id]));

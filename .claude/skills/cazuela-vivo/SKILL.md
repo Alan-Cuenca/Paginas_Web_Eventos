@@ -23,6 +23,7 @@ Skill propia de Alan Puruncajas. Prioridad: lo que Alan pida, luego `diseno-demo
 | Llega la portada | La última palabra del título se desliza como un plato por la mesa y se asienta; sobre la cazuela suben tres hilos de vapor, una sola vez | `@keyframes` con `translate` y `opacity` |
 | Elige en "Arma tu almuerzo" | La pieza elegida se sirve: baja sobre el plato y se asienta; la anterior ya no está | `@keyframes`; React vuelve a montar la pieza al cambiar la opción |
 | Cambia el número de personas | Las sillas aparecen alrededor de la mesa, una tras otra; en terraza se abre la sombrilla | `@keyframes` con retraso por silla |
+| Elige un día para reservar | Sus horas llegan de lado, como la bandeja de la carta; el resto del selector queda quieto | `@keyframes` con `translate` y `opacity`; React vuelve a montar las horas al cambiar el día |
 | Baja por la carta | Cada momento del día entra de lado, como una bandeja que se desliza | `animation-timeline: view()`; sin soporte, ya está en su lugar |
 | Apunta o toca la foto de un plato | El plato gira un poco, como cuando lo acomodan en la mesa | `rotate` y `scale`; solo con puntero fino |
 | Presiona un botón | Se hunde como una cuchara en la sopa | `scale` |

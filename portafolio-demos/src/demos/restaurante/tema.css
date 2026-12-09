@@ -92,6 +92,11 @@ html[data-tema='restaurante'] .titulo-portada {
     animation: abrir 420ms var(--salida) both;
   }
 
+  /* Las horas del día elegido llegan de lado, como la bandeja de la carta. */
+  .franjas-horas {
+    animation: deslizar-bandeja 320ms var(--salida) both;
+  }
+
   /* El plato de la foto gira un poco al apuntarlo. */
   .plato-foto img {
     transition:

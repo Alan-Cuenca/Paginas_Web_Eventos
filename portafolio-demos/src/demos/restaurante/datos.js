@@ -142,20 +142,6 @@ export const ambientes = [
 
 export const MAXIMO_PERSONAS = 12;
 
-const minutos = (hora) => Number(hora.slice(0, 2)) * 60 + Number(hora.slice(3));
-const reloj = (total) => `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
-
-// Horas cada 30 minutos, hasta una hora antes del cierre del día elegido.
-// Sin fecha, se muestran las de un sábado.
-export function horasDe(fecha) {
-  const dia = fecha ? new Date(`${fecha}T12:00`).getDay() : 6;
-  return (negocio.semana[dia] ?? []).flatMap(([abre, cierra]) => {
-    const horas = [];
-    for (let t = minutos(abre); t <= minutos(cierra) - 60; t += 30) horas.push({ id: reloj(t), nombre: reloj(t) });
-    return horas;
-  });
-}
-
 // Cuántas sillas dibujar: lo que escribió la persona si es válido, y si no, una mesa para dos.
 export function sillasDe(valores) {
   const n = Number(valores.personas);
@@ -163,8 +149,20 @@ export function sillasDe(valores) {
 }
 
 export const camposReserva = [
-  { id: 'fecha', etiqueta: 'Día', tipo: 'fecha', requerido: true, anticipacion: 0, semana: negocio.semana, ayuda: 'Los lunes está cerrado.' },
-  { id: 'hora', etiqueta: 'Hora', tipo: 'lista', requerido: true, opciones: (valores) => horasDe(valores.fecha) },
+  // Día y hora en una sola pieza: las horas salen de negocio.semana, cada 30 minutos y hasta una hora antes de cerrar.
+  {
+    id: 'cuando',
+    etiqueta: 'Día y hora',
+    tipo: 'franjas',
+    requerido: true,
+    semana: negocio.semana,
+    paso: 30,
+    margen: 60,
+    aviso: 30,
+    semanas: 3,
+    elegido: 'Tu mesa',
+    ayuda: 'Los lunes está cerrado. Para hoy, con al menos media hora de anticipación.',
+  },
   {
     id: 'personas',
     etiqueta: 'Personas',
