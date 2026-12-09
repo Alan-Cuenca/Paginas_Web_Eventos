@@ -1,4 +1,4 @@
-// Textos de la página principal. Las tarjetas salen solas de src/demos/<rubro>/ficha.js.
+// Textos de la página principal. Las láminas de las demos salen solas de src/demos/<rubro>/ficha.js.
 export const portafolio = {
   nombre: 'Alan Puruncajas',
   oficio: 'desarrollador full-stack en Ambato',
@@ -17,8 +17,10 @@ export const portafolio = {
   },
   demos: {
     titulo: 'Demos por rubro',
-    intro: 'Las marcas, productos, precios y direcciones de las demos son ficticios.',
+    intro: 'Baja para verlas una por una o salta con los números. Las marcas, productos, precios y direcciones son ficticios.',
     boton: 'Ver demo',
+    ejemplo: 'Ejemplo de mensaje',
+    indice: 'Índice de demos',
   },
   servicio: {
     titulo: 'Qué incluye mi servicio',
@@ -35,7 +37,7 @@ export const portafolio = {
   },
 };
 
-// Opciones del filtro. El "grupo" de cada ficha debe estar en esta lista.
+// Grupos del índice de demos. El "grupo" de cada ficha debe estar en esta lista.
 export const grupos = [
   { id: 'tiendas', nombre: 'Tiendas' },
   { id: 'comida', nombre: 'Comida' },

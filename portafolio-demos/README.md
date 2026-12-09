@@ -46,7 +46,7 @@ src/estilos.css            nombres comunes de colores, letras y radios
 src/plantilla/             componentes comunes, tienda y utilidades
 src/portafolio/            página principal (textos en datos.js)
 src/demos/<rubro>/
-  ficha.js, Miniatura.jsx  tarjeta en la página principal
+  ficha.js, Miniatura.jsx  lámina en la vitrina de la página principal
   datos.js                 negocio, productos o servicios, horario, campos
   textos.js                textos de cada sección, enlaces y barra del celular
   tema.css                 paleta, tipografía y radios
@@ -73,7 +73,7 @@ Cada demo se descarga solo cuando alguien la abre. La página principal carga ú
 ## Agregar una demo nueva
 
 1. Copia la carpeta de la demo más parecida a `src/demos/<rubro>/` (el nombre será la dirección: `/demos/<rubro>`).
-2. En `ficha.js` cambia `orden`, `rubro`, `grupo` y `descripcion`; dibuja `Miniatura.jsx`. Si el grupo es nuevo, agrégalo en `grupos` de [`src/portafolio/datos.js`](src/portafolio/datos.js).
+2. En `ficha.js` cambia `orden`, `marca`, `rubro`, `grupo`, `descripcion`, `mensaje` (ejemplo ficticio de lo que llega por WhatsApp) y `colores` (los mismos de `tema.css`: fondo, tinta, suave, acción, acción al pasar y texto sobre acción); dibuja `Miniatura.jsx`. La lámina debe caber en una pantalla de 375 × 812: si la descripción o el mensaje son muy largos, la siguiente lámina la tapa antes de leerla. Si el grupo es nuevo, agrégalo en `grupos` de [`src/portafolio/datos.js`](src/portafolio/datos.js).
 3. En `tema.css` cambia el selector a `html[data-tema='<rubro>']` y define colores, letra y radios.
 4. En `secciones.jsx` cambia `tema="<rubro>"`, elige las secciones y la forma del encabezado y la portada.
 5. Reemplaza `datos.js` y `textos.js` (incluye `pagina.titulo`, `descripcion` y `color`).

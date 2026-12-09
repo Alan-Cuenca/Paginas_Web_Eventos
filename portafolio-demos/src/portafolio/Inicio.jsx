@@ -1,24 +1,11 @@
 import { useEffect } from 'react';
 import { demos } from '../demos/registro';
 import BotonWhatsApp from '../plantilla/BotonWhatsApp';
-import Filtros from '../plantilla/Filtros';
 import Seccion from '../plantilla/Seccion';
 import { claseAccion } from '../plantilla/utils/clases';
-import { useFiltros } from '../plantilla/utils/useFiltros';
 import { enlaceWhatsApp, numeroWhatsApp } from '../plantilla/utils/whatsapp';
 import { grupos, portafolio as textos } from './datos';
-import TarjetaDemo from './TarjetaDemo';
-
-const filtrosDemos = [
-  {
-    id: 'rubro',
-    etiqueta: 'Filtrar por rubro',
-    tipo: 'chips',
-    porDefecto: 'todos',
-    opciones: [{ id: 'todos', nombre: 'Todos' }, ...grupos.filter((g) => demos.some((d) => d.grupo === g.id))],
-    coincide: (demo, grupo) => demo.grupo === grupo,
-  },
-];
+import VitrinaDemos from './VitrinaDemos';
 
 const anio = new Date().getFullYear();
 
@@ -29,9 +16,6 @@ const enlaces = [
 ];
 
 export default function Inicio() {
-  const filtros = useFiltros(filtrosDemos, demos);
-  const total = filtros.visibles.length;
-
   // La página se dibuja después de cargar: aquí se atiende el enlace con #sección.
   useEffect(() => {
     const id = window.location.hash.slice(1);
@@ -111,17 +95,7 @@ export default function Inicio() {
         </section>
 
         <Seccion id="demos" titulo={textos.demos.titulo} intro={textos.demos.intro} tono="superficie">
-          <Filtros filtros={filtros} />
-          <p role="status" className="mt-4 text-sm text-tinta-suave">
-            {total === 1 ? '1 demo' : `${total} demos`}
-          </p>
-          <ul className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {filtros.visibles.map((d) => (
-              <li key={d.slug}>
-                <TarjetaDemo demo={d} boton={textos.demos.boton} />
-              </li>
-            ))}
-          </ul>
+          <VitrinaDemos demos={demos} grupos={grupos.filter((g) => demos.some((d) => d.grupo === g.id))} textos={textos.demos} />
         </Seccion>
 
         <Seccion id="servicio" titulo={textos.servicio.titulo}>
