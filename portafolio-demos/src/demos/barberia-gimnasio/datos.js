@@ -1,8 +1,6 @@
 // DATOS DE LA DEMO DE BARBERÍA Y GIMNASIO: negocio, precios, planes, clases y reservas.
 // Los textos están en textos.js. Todo es ficticio: reemplázalo por los datos del cliente.
 
-import { diaDeFecha } from '../../plantilla/utils/fechas';
-
 export const negocio = {
   nombre: 'Hierro y Navaja',
   logo: '/barberia-gimnasio/favicon.svg',
@@ -22,6 +20,18 @@ export const negocio = {
   correo: 'hola@hierroynavaja.example',
   // Texto que busca el mapa de Google. Es una ubicación de ejemplo.
   mapaBusqueda: 'Ambato, Ecuador',
+};
+
+// La barbería abre menos horas que el gimnasio (negocio.semana es la del gimnasio).
+// De aquí salen las horas del turno. 0 es domingo.
+export const semanaBarberia = {
+  0: [],
+  1: [['09:00', '19:00']],
+  2: [['09:00', '19:00']],
+  3: [['09:00', '19:00']],
+  4: [['09:00', '19:00']],
+  5: [['09:00', '19:00']],
+  6: [['09:00', '16:00']],
 };
 
 export const areas = [
@@ -61,14 +71,6 @@ export const barberos = [
   { id: 'rafa', nombre: 'Rafa Molde', rol: 'Barba y navaja', descripcion: 'Perfil de ejemplo. De lunes a viernes.' },
 ];
 
-const horas = ['09:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00', '18:00', '19:00'];
-
-// Solo las horas dentro de la atención del día elegido. Sin fecha, se muestran todas.
-function horasDe(fecha) {
-  const franjas = fecha ? (negocio.semana[diaDeFecha(fecha)] ?? []) : [['00:00', '24:00']];
-  return horas.filter((h) => franjas.some(([abre, cierra]) => h >= abre && h < cierra)).map((h) => ({ id: h, nombre: h }));
-}
-
 export const camposTurno = [
   {
     id: 'servicio',
@@ -86,8 +88,21 @@ export const camposTurno = [
     porDefecto: 'cualquiera',
     opciones: [{ id: 'cualquiera', nombre: 'Cualquiera' }, ...barberos.map((b) => ({ id: b.id, nombre: b.nombre }))],
   },
-  { id: 'dia', etiqueta: 'Día', tipo: 'fecha', requerido: true, anticipacion: 0, semana: negocio.semana, ayuda: 'Los domingos está cerrado.' },
-  { id: 'hora', etiqueta: 'Hora', tipo: 'lista', requerido: true, opciones: (valores) => horasDe(valores.dia) },
+  // Día y hora juntos: las horas salen de semanaBarberia, cada 30 minutos, desde ahora y hasta
+  // una hora antes de cerrar (lo que dura el servicio completo, más o menos).
+  {
+    id: 'cuando',
+    etiqueta: 'Día y hora',
+    tipo: 'franjas',
+    requerido: true,
+    semana: semanaBarberia,
+    paso: 30,
+    margen: 60,
+    aviso: 30,
+    semanas: 3,
+    elegido: 'Tu turno',
+    ayuda: 'Los domingos está cerrado. Te confirmamos por WhatsApp.',
+  },
   { id: 'nombre', etiqueta: 'Tu nombre', resumen: 'Nombre', tipo: 'texto', requerido: true, autoComplete: 'name', maximo: 40 },
 ];
 

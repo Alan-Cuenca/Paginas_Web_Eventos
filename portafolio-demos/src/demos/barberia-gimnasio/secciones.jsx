@@ -12,9 +12,10 @@ import { claseAccion } from '../../plantilla/utils/clases';
 import { useFormulario } from '../../plantilla/utils/useFormulario';
 import { useParametro } from '../../plantilla/utils/useParametro';
 import Clases from './componentes/Clases';
+import Discos from './componentes/Discos';
 import Mitades from './componentes/Mitades';
 import Pizarra from './componentes/Pizarra';
-import { areas, barberos, camposGimnasio, camposTurno, negocio, planes } from './datos';
+import { areas, barberos, camposGimnasio, camposTurno, negocio, planes, semanaBarberia } from './datos';
 import * as textos from './textos';
 import './tema.css';
 
@@ -77,6 +78,7 @@ export default function BarberiaGimnasio() {
               <Tarjeta
                 variante="plan"
                 item={p}
+                media={<Discos cantidad={planes.indexOf(p) + 1} />}
                 etiqueta={p.destacado && textos.gimnasio.planes.destacado}
                 accion={
                   <button
@@ -98,7 +100,7 @@ export default function BarberiaGimnasio() {
 
       <Resenas resenas={textos.resenas} />
       <Preguntas intro={textos.preguntas.intro} preguntas={textos.preguntas.lista} />
-      <Contacto negocio={negocio} semana={negocio.semana} mensaje={textos.consulta} llamar />
+      <Contacto negocio={negocio} semana={area === 'barberia' ? semanaBarberia : negocio.semana} mensaje={textos.consulta} llamar />
     </DemoLayout>
   );
 }
