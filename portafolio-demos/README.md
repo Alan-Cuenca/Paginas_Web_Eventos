@@ -138,6 +138,8 @@ Cloudflare sirve el sitio como archivos estáticos: no hay servidor que mantener
 
 Los enlaces directos como `/demos/calzado` funcionan porque la construcción copia `index.html` en cada ruta (con el título y la descripción de esa demo) y porque `wrangler.jsonc` activa `single-page-application`: cualquier otra dirección muestra `index.html` y React dice "Esta página no existe". **No agregues un `public/_redirects` con `/* /index.html 200`:** Cloudflare lo rechaza ("bucle infinito") y el despliegue falla.
 
+Las ramas y los pull requests se publican como vista previa con `npx wrangler preview`, que exige el bloque `"previews": {}` de `wrangler.jsonc`. Sin él, la vista previa falla con "Your Wrangler configuration is missing a `previews` block" aunque la producción funcione. Déjalo aunque esté vacío.
+
 ### Conectar un dominio propio
 
 1. En el proyecto: **Settings → Domains & Routes → Add → Custom domain**.
