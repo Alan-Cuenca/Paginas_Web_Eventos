@@ -13,6 +13,7 @@ import { useFormulario } from '../../plantilla/utils/useFormulario';
 import { useParametro } from '../../plantilla/utils/useParametro';
 import Clases from './componentes/Clases';
 import Discos from './componentes/Discos';
+import Local from './componentes/Local';
 import Mitades from './componentes/Mitades';
 import Pizarra from './componentes/Pizarra';
 import { areas, barberos, camposGimnasio, camposTurno, negocio, planes, semanaBarberia } from './datos';
@@ -55,6 +56,7 @@ export default function BarberiaGimnasio() {
       {area === 'barberia' ? (
         <>
           <Pizarra {...textos.barberia.precios} />
+          <Local area="barberia" {...textos.local.barberia} />
           <Seccion id="equipo" {...textos.barberia.equipo}>
             <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
               {barberos.map((b) => (
@@ -94,6 +96,7 @@ export default function BarberiaGimnasio() {
             )}
           />
           <Clases {...textos.gimnasio.clases} />
+          <Local area="gimnasio" {...textos.local.gimnasio} />
           <Reserva formulario={inscripcion} prefijo="gimnasio" {...textos.gimnasio.reserva} />
         </>
       )}

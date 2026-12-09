@@ -66,6 +66,19 @@ export const lista = [
   },
 ];
 
+// Fotos del local (sin personas) en public/barberia-gimnasio/fotos/<id>.webp, dos por área.
+// Sin ninguna foto de un área, su sección «local» no se muestra.
+export const local = {
+  barberia: [
+    { id: 'barberia-puesto', nombre: 'El puesto', descripcion: 'Sillón, espejo y todo a la mano. Un turno, un puesto.' },
+    { id: 'barberia-herramientas', nombre: 'Las herramientas', descripcion: 'Tijeras, peine y máquina, limpios y en su lugar.' },
+  ],
+  gimnasio: [
+    { id: 'gimnasio-pesas', nombre: 'Peso libre', descripcion: 'Mancuernas y bancos, cada cosa en su sitio.' },
+    { id: 'gimnasio-barra', nombre: 'La barra', descripcion: 'Barra, discos y jaula. Pide ayuda si es tu primera vez.' },
+  ],
+};
+
 export const barberos = [
   { id: 'ivan', nombre: 'Iván Cobre', rol: 'Degradados', descripcion: 'Perfil de ejemplo. De martes a sábado.' },
   { id: 'rafa', nombre: 'Rafa Molde', rol: 'Barba y navaja', descripcion: 'Perfil de ejemplo. De lunes a viernes.' },
