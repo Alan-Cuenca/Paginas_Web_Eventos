@@ -14,7 +14,7 @@ Skill propia de Alan Puruncajas. Prioridad: lo que Alan pida, luego `diseno-demo
 - **Elemento protagonista:** la portada del valle, que pasa una sola vez de tarde a noche: baja el sol, se encienden las ventanas de la casona y los focos del valle. Después queda todo encendido.
 - **Colores:** índigo, lila y ámbar de atardecer andino. Esquinas de 1,25 rem en las tarjetas.
 - **Letra:** Marcellus para títulos; texto con la fuente del sistema.
-- **Fotos:** los lugares son dibujos hasta que el cliente entregue fotos propias (ver README).
+- **Fotos:** cada lugar de la galería muestra su foto de ejemplo si existe y, si no, su dibujo. Con un cliente real, fotos propias (ver README).
 - **Sin invenciones:** tarifas, condiciones y reseñas son "de ejemplo".
 
 ## Catálogo de movimientos

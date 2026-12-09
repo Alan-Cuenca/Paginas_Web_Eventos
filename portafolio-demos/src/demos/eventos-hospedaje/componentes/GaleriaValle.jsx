@@ -1,6 +1,7 @@
 import { useId, useState } from 'react';
 import Seccion from '../../../plantilla/Seccion';
 import Escena from './Escena';
+import { rutaFoto } from '../../../plantilla/utils/fotos';
 import { altEjemplo } from '../../../plantilla/utils/texto';
 
 // Luciérnagas del lugar abierto, en porcentajes del panel (x, y).
@@ -11,7 +12,8 @@ const luciernagas = [
 // Galería del valle de noche: los lugares están en penumbra y, al tocar uno, se abre y se
 // encienden sus luces. En celular se apilan; desde 768 px se ponen uno al lado del otro.
 // Cada ítem de datos.js: { id, titulo, detalle, dato, dibujo } y, si hay foto propia,
-// foto: { src, ancho, alto, alt }.
+// foto: { src, ancho, alto, alt }. Si no la trae pero existe public/eventos-hospedaje/fotos/<id>.webp
+// (960 × 720), se usa esa; sin foto, queda el dibujo.
 export default function GaleriaValle({ id = 'galeria', titulo, intro, items }) {
   const [abierto, setAbierto] = useState(items[0].id);
   const base = useId();
@@ -23,14 +25,16 @@ export default function GaleriaValle({ id = 'galeria', titulo, intro, items }) {
           const esAbierto = item.id === abierto;
           const idDetalle = `${base}-${item.id}`;
           const numero = String(i + 1).padStart(2, '0');
+          const archivo = rutaFoto('eventos-hospedaje', item.id);
+          const foto = item.foto ?? (archivo && { src: archivo, ancho: 960, alto: 720, alt: `${item.titulo}: ${item.detalle}` });
           return (
             <li key={item.id} className="valle-lugar" data-abierto={esAbierto || undefined}>
-              {item.foto ? (
+              {foto ? (
                 <img
-                  src={item.foto.src}
-                  width={item.foto.ancho}
-                  height={item.foto.alto}
-                  alt={altEjemplo(item.foto.alt)}
+                  src={foto.src}
+                  width={foto.ancho}
+                  height={foto.alto}
+                  alt={altEjemplo(foto.alt)}
                   loading="lazy"
                   decoding="async"
                   className="absolute inset-0 size-full object-cover"
