@@ -1,4 +1,5 @@
 import { rutaFoto } from '../../../plantilla/utils/fotos';
+import { altEjemplo } from '../../../plantilla/utils/texto';
 
 const hilos = ['M-24 60q-14-16 0-32t0-28', 'M0 60q14-18 0-34t0-26', 'M24 60q-12-14 0-30t0-26'];
 
@@ -24,7 +25,7 @@ export default function Cazuela({ descripcion }) {
   return (
     <div className="relative mx-auto aspect-square w-full max-w-md overflow-hidden rounded-tarjeta bg-superficie md:max-w-none">
       {foto ? (
-        <img src={foto} alt={descripcion} width="960" height="960" fetchPriority="high" className="size-full object-cover" />
+        <img src={foto} alt={altEjemplo(descripcion)} width="960" height="960" fetchPriority="high" className="size-full object-cover" />
       ) : (
         <div role="img" aria-label={descripcion} className="size-full">
           <Dibujo />
