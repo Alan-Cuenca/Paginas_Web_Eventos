@@ -1,0 +1,97 @@
+/* Paleta y tipografía de la barbería y gimnasio: cemento, negro y naranja de señal (con texto negro). */
+html[data-tema='barberia-gimnasio'] {
+  --color-fondo: #d9d8d2;
+  --color-superficie: #e9e8e3;
+  --color-campo: #ffffff;
+  --color-tinta: #141414;
+  --color-tinta-suave: #3d3c38;
+  --color-borde: #5c5b56;
+  --color-accion: #ff5a1f;
+  --color-accion-hover: #ff7a47;
+  --color-sobre-accion: #141414;
+  --color-acento: #ff5a1f;
+  --color-sobre-acento: #141414;
+  --color-franja: #ff5a1f;
+  --color-sobre-franja: #141414;
+  --color-pie: #141414;
+  --color-error: #8a1500;
+
+  --font-display: 'Archivo Black', 'Arial Black', Impact, sans-serif;
+  --font-weight-titulo: 400;
+  --text-portada: 2.125rem;
+  --text-portada-grande: 3.75rem;
+  --text-seccion: 2rem;
+
+  --radius-control: 0.25rem;
+  --radius-tarjeta: 0.25rem;
+
+  /* Seco y firme: arranca y frena rápido, sin rebote. */
+  --firme: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Los discos de un plan: el dibujo está completo y, con movimiento, se arma al llegar a la pantalla. */
+.disco {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Todo el movimiento va aquí: solo si la persona no pidió reducirlo. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Al elegir Barbería, la tijera se cierra dos veces. */
+  .tijera-a,
+  .tijera-b {
+    transform-origin: 60px 50px;
+  }
+  .mitad-radio:checked + span .tijera-a {
+    animation: cerrar-tijera-a 700ms var(--firme) both;
+  }
+  .mitad-radio:checked + span .tijera-b {
+    animation: cerrar-tijera-b 700ms var(--firme) both;
+  }
+
+  /* Al elegir Gimnasio, la pesa sube, se sostiene un instante y baja. */
+  .mitad-radio:checked + span .pesa {
+    animation: levantar-pesa 800ms var(--firme) both;
+  }
+
+  /* Los horarios del día elegido asoman de golpe, sin rebote. */
+  .franjas-horas {
+    animation: asomar-hora 240ms var(--firme) both;
+  }
+
+  /* Los discos se suman uno tras otro mientras la tarjeta entra por abajo. */
+  @supports (animation-timeline: view()) {
+    .discos {
+      view-timeline: --discos block;
+    }
+    .disco {
+      animation: sumar-disco linear both;
+      animation-timeline: --discos;
+      animation-range: entry calc(var(--i) * 14%) entry calc(36% + var(--i) * 14%);
+    }
+  }
+}
+
+@keyframes cerrar-tijera-a {
+  0% { rotate: 16deg; }
+  35% { rotate: 0deg; }
+  55% { rotate: 10deg; }
+  80%, 100% { rotate: 0deg; }
+}
+@keyframes cerrar-tijera-b {
+  0% { rotate: -16deg; }
+  35% { rotate: 0deg; }
+  55% { rotate: -10deg; }
+  80%, 100% { rotate: 0deg; }
+}
+@keyframes levantar-pesa {
+  0% { translate: 0 0; }
+  40%, 60% { translate: 0 -12px; }
+  100% { translate: 0 0; }
+}
+@keyframes asomar-hora {
+  from { opacity: 0; translate: 0 0.5rem; }
+}
+@keyframes sumar-disco {
+  from { scale: 1 0; opacity: 0; }
+}

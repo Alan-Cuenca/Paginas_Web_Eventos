@@ -1,0 +1,47 @@
+/* Vitrina de la página principal: cada demo es una lámina que se apila sobre la anterior.
+   Solo si no se pide reducir el movimiento y si la pantalla es alta: en pantallas bajas
+   una lámina no cabe entera y la siguiente la taparía antes de leerla. */
+.lamina {
+  /* Al saltar desde el índice, la lámina queda bajo el encabezado y la fila de números. */
+  scroll-margin-top: calc(var(--alto-encabezado) + 4.75rem);
+}
+
+@media (min-width: 64rem) {
+  .lamina {
+    scroll-margin-top: calc(var(--alto-encabezado) + 1.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 44rem) {
+  .lamina {
+    position: sticky;
+    top: calc(var(--alto-encabezado) + 4.75rem + (var(--n) - 1) * 0.5rem);
+  }
+
+  @media (min-width: 64rem) {
+    .lamina {
+      top: calc(var(--alto-encabezado) + 1.5rem + (var(--n) - 1) * 0.5rem);
+    }
+  }
+
+  /* La lámina que queda debajo se aleja un poco mientras la siguiente la cubre. */
+  @supports (animation-timeline: view()) {
+    .laminas {
+      view-timeline: --vitrina block;
+      view-timeline-inset: var(--alto-encabezado) 0;
+    }
+
+    .lamina-contenido {
+      transform-origin: 50% 0;
+      animation: alejar-lamina linear both;
+      animation-timeline: --vitrina;
+      animation-range: exit-crossing calc((var(--n) - 1) / var(--total) * 100%) exit-crossing calc(var(--n) / var(--total) * 100%);
+    }
+  }
+}
+
+@keyframes alejar-lamina {
+  to {
+    scale: calc(1 - (var(--total) - var(--n)) * 0.025);
+  }
+}

@@ -1,0 +1,280 @@
+/* Paleta y tipografía de la boutique: rosa polvo, vino, cereza y latón, con esquinas rectas. */
+html[data-tema='ropa'] {
+  --color-fondo: #f6dde2;
+  --color-superficie: #fcf1f3;
+  --color-campo: #ffffff;
+  --color-tinta: #3d0f26;
+  --color-tinta-suave: #6d3a52;
+  --color-borde: #8c5a72;
+  --color-accion: #9e0e39;
+  --color-accion-hover: #7a0a2b;
+  --color-sobre-accion: #ffffff;
+  --color-acento: #3d0f26;
+  --color-sobre-acento: #f6dde2;
+  --color-franja: #3d0f26;
+  --color-sobre-franja: #f6dde2;
+  --color-pie: #3d0f26;
+  --color-error: #8f0d12;
+  /* Solo de esta demo: tubo del perchero y costuras de los dibujos. */
+  --color-laton: #94722f;
+  --color-hilo: #f1d9b8;
+
+  --font-display: 'Bodoni Moda', Didot, 'Bodoni MT', Georgia, serif;
+  --font-weight-titulo: 500;
+  --text-portada: 3rem;
+  --text-portada-grande: 4.5rem;
+  --text-seccion: 2.75rem;
+
+  --radius-control: 0px;
+  --radius-tarjeta: 0px;
+
+  /* El encabezado centrado ocupa dos filas en cualquier ancho. */
+  --alto-encabezado: 6.5rem;
+
+  /* Curvas del movimiento (ver .claude/skills/vaiven-vivo). */
+  --salida: cubic-bezier(0.23, 1, 0.32, 1);
+  --cajon: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.palabra-vaiven {
+  display: inline-block;
+  color: var(--color-accion);
+  transform-origin: 50% 0;
+}
+
+/* El vaivén: el ángulo lo escribe utils/movimiento.js al deslizar el perchero. */
+.pendulo {
+  transform-origin: 50% 0.5rem;
+  rotate: calc(var(--vaiven, 0deg) * var(--peso, 1));
+}
+.etiqueta {
+  transform-origin: 50% -1rem;
+  rotate: calc(var(--vaiven, 0deg) * var(--peso, 1) * -0.7);
+}
+
+/* Cortina del probador y telón: abiertos en reposo, cerrados solo mientras se animan. */
+.cortina,
+.telon {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 51%;
+  pointer-events: none;
+}
+.cortina {
+  background: repeating-linear-gradient(90deg, var(--color-accion) 0, var(--color-accion-hover) 1.25rem, var(--color-accion) 2.5rem);
+}
+.telon {
+  background: repeating-linear-gradient(90deg, var(--color-tinta) 0, var(--color-accion-hover) 2rem, var(--color-tinta) 4rem);
+}
+.cortina-izquierda,
+.telon-izquierdo {
+  left: 0;
+  translate: -101% 0;
+}
+.cortina-derecha,
+.telon-derecho {
+  right: 0;
+  translate: 101% 0;
+}
+/* Con el teclado, el telón nunca tapa lo que tiene el foco. */
+.cabina:focus-within .telon {
+  display: none;
+}
+
+/* La sombra de la prenda apuntada en la colección. Va en una capa aparte, detrás
+   de la foto, para animar solo su opacidad. */
+.prenda article > :first-child {
+  position: relative;
+}
+.prenda article::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  aspect-ratio: 3 / 4;
+  box-shadow: 0 1.25rem 2rem -0.5rem color-mix(in srgb, var(--color-tinta) 45%, transparent);
+  opacity: 0;
+}
+/* Al apuntar, la foto puesta da paso a la prenda en su percha. Solo con mouse:
+   en pantallas táctiles esta capa no se dibuja. */
+.al-apuntar {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .prenda article:hover::before {
+    opacity: 1;
+  }
+  .al-apuntar {
+    display: block;
+    opacity: 0;
+  }
+  .prenda article:hover .al-apuntar {
+    opacity: 1;
+  }
+  /* Ya cubierta, la foto de abajo se oculta para que no asome un hilo en el borde. */
+  .prenda article:hover .foto-puesta {
+    opacity: 0;
+  }
+}
+
+/* ───────── Movimiento. Nada de esto corre si se pide reducirlo. ───────── */
+@media (prefers-reduced-motion: no-preference) {
+  /* Portada: las prendas caen sobre el tubo y la última palabra se mece. */
+  .colgado {
+    animation: colgar 600ms var(--salida) both;
+    animation-delay: calc(var(--i) * 60ms);
+  }
+  .palabra-vaiven {
+    animation: mecer-palabra 1200ms ease-in-out 150ms;
+  }
+
+  /* Al tocar o apuntar, la prenda se mece desde el gancho. */
+  .colgado:active .pendulo,
+  .colgado:active .etiqueta {
+    animation: mecer 900ms ease-in-out;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .colgado:hover .pendulo {
+      animation: mecer 900ms ease-in-out;
+    }
+    .colgado:hover .etiqueta {
+      animation: mecer 900ms ease-in-out 90ms;
+    }
+  }
+
+  /* Colección: la foto sobresale, sin mecerse. */
+  .prenda article > :first-child,
+  .prenda article::before {
+    transition:
+      translate 220ms var(--salida),
+      scale 220ms var(--salida),
+      opacity 220ms var(--salida);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .prenda article:hover > :first-child,
+    .prenda article:hover::before {
+      translate: 0 -0.5rem;
+      scale: 1.03;
+    }
+  }
+  .prenda article:active > :first-child,
+  .prenda article:active::before {
+    scale: 0.98;
+  }
+  .al-apuntar {
+    transition: opacity 300ms var(--salida);
+  }
+  /* Una breve espera, para que no parpadee al pasar el mouse de largo. */
+  .prenda article:hover .al-apuntar {
+    transition-delay: 120ms;
+  }
+  /* Espera a que la percha termine de aparecer: 120 ms más 300 ms. */
+  .prenda article:hover .foto-puesta {
+    transition: opacity 0s 420ms;
+  }
+
+  .cortina-izquierda {
+    animation: abrir-izquierda 750ms var(--cajon) 150ms both;
+  }
+  .cortina-derecha {
+    animation: abrir-derecha 750ms var(--cajon) 150ms both;
+  }
+
+  /* Botones: respuesta al presionar. */
+  html[data-tema='ropa'] :is(main, dialog) :is(a, button)[class*='min-h-1'] {
+    transition: scale 130ms var(--salida);
+  }
+  html[data-tema='ropa'] :is(main, dialog) :is(a, button)[class*='min-h-1']:active {
+    scale: 0.97;
+  }
+
+  /* Ventanas: suben desde abajo en el celular y se acercan en escritorio. */
+  html[data-tema='ropa'] dialog[open] {
+    transition:
+      translate 380ms var(--cajon),
+      opacity 220ms var(--salida);
+    @starting-style {
+      translate: 0 100%;
+    }
+  }
+  @media (min-width: 48rem) {
+    html[data-tema='ropa'] dialog[open] {
+      @starting-style {
+        translate: 0 24px;
+        opacity: 0;
+      }
+    }
+  }
+
+  /* Al filtrar, las prendas viajan a su nuevo lugar. */
+  html[data-tema='ropa'] header {
+    view-transition-name: encabezado;
+  }
+  html[data-tema='ropa']::view-transition-group(*) {
+    animation-duration: 320ms;
+    animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+}
+
+/* El telón se corre con el desplazamiento. Sin soporte, no hay telón. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .cabina {
+      view-timeline-name: --cabina;
+    }
+    .telon {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --cabina;
+      animation-range: entry 15% cover 42%;
+    }
+    .telon-izquierdo {
+      animation-name: abrir-izquierda;
+    }
+    .telon-derecho {
+      animation-name: abrir-derecha;
+    }
+  }
+}
+
+@keyframes colgar {
+  /* Sin partir transparente: estas fotos son lo primero que se ve. */
+  from {
+    translate: 0 -1.25rem;
+  }
+}
+@keyframes mecer {
+  20% {
+    transform: rotate(3.5deg);
+  }
+  45% {
+    transform: rotate(-2.5deg);
+  }
+  70% {
+    transform: rotate(1.2deg);
+  }
+}
+@keyframes mecer-palabra {
+  0% {
+    rotate: -7deg;
+  }
+  30% {
+    rotate: 5deg;
+  }
+  55% {
+    rotate: -3deg;
+  }
+  80% {
+    rotate: 1deg;
+  }
+}
+@keyframes abrir-izquierda {
+  from {
+    translate: 0 0;
+  }
+}
+@keyframes abrir-derecha {
+  from {
+    translate: 0 0;
+  }
+}

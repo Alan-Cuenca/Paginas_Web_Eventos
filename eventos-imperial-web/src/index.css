@@ -39,6 +39,149 @@
   transition: all 500ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* ------------------------------------------------------------
+   Programa de boda (ProgramaBoda.jsx)
+   Celular: [marca | texto], con la hora sobre el título.
+   Desde 640 px: [hora | marca | texto], la hora a la izquierda del hilo.
+   El hilo une el centro de cada marca con el de la siguiente.
+   ------------------------------------------------------------ */
+.programa-momento {
+  --marca: 2.75rem;
+  --hilo-x: calc(var(--marca) / 2);
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--marca) 1fr;
+  column-gap: 1rem;
+  padding-bottom: 2.5rem;
+}
+
+.programa-momento:last-child {
+  padding-bottom: 0;
+}
+
+.programa-hora {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  font-size: 1.5rem;
+  line-height: 1;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--color-ciruela-dark);
+}
+
+.programa-marca {
+  grid-column: 1;
+  grid-row: 1;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--marca);
+  height: var(--marca);
+  border-radius: 9999px;
+  border: 1px solid var(--color-ciruela);
+  background-color: var(--color-ciruela);
+  color: var(--color-white);
+}
+
+.programa-texto {
+  grid-column: 2;
+  grid-row: 2;
+  padding-top: 0.25rem;
+}
+
+/* Hilo base y hilo que se llena, entre esta marca y la siguiente */
+.programa-momento:not(:last-child)::before,
+.programa-momento:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--marca) / 2);
+  left: calc(var(--hilo-x) - 1px);
+  width: 2px;
+  height: 100%;
+  border-radius: 1px;
+}
+
+.programa-momento:not(:last-child)::before {
+  background-color: var(--color-malva-subtle);
+}
+
+.programa-momento:not(:last-child)::after {
+  background-color: var(--color-ciruela-light);
+  transform-origin: top;
+}
+
+@media (width >= 40rem) {
+  .programa-momento {
+    --hora: 5rem;
+    --hilo-x: calc(var(--hora) + 1.5rem + var(--marca) / 2);
+    grid-template-columns: var(--hora) var(--marca) 1fr;
+    column-gap: 1.5rem;
+  }
+
+  .programa-hora {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+    line-height: var(--marca);
+    text-align: right;
+    font-size: 1.875rem;
+  }
+
+  .programa-marca {
+    grid-column: 2;
+  }
+
+  .programa-texto {
+    grid-column: 3;
+    grid-row: 1;
+    padding-top: 0.375rem;
+  }
+}
+
+/* Movimiento: al bajar, cada marca se enciende y el hilo se llena hacia la
+   siguiente cuando el momento cruza una línea a 60 % de la pantalla.
+   Solo CSS (scroll-driven animations). Sin soporte o con movimiento reducido,
+   el programa se ve completo y quieto. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .programa-momento {
+      view-timeline: --momento block;
+      view-timeline-inset: 60% 40%;
+    }
+
+    .programa-marca {
+      animation: programa-marca linear both;
+      animation-timeline: --momento;
+      animation-range: entry-crossing 0% entry-crossing 12%;
+    }
+
+    .programa-momento:not(:last-child)::after {
+      animation: programa-hilo linear both;
+      animation-timeline: --momento;
+      animation-range: entry-crossing 0% entry-crossing 100%;
+    }
+  }
+}
+
+@keyframes programa-marca {
+  from {
+    background-color: var(--color-white);
+    border-color: var(--color-malva);
+    color: var(--color-malva-muted);
+  }
+}
+
+@keyframes programa-hilo {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
 /* Subtle liquid glass helper */
 .liquid-glass {
   background: rgba(255, 255, 255, 0.65);

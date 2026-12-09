@@ -1,0 +1,212 @@
+/* Paleta y tipografía de Hornada: pistacho, cacao, frambuesa y mantequilla, con formas redondas. */
+html[data-tema='pasteleria'] {
+  --color-fondo: #dcecd0;
+  --color-superficie: #eef6e8;
+  --color-campo: #ffffff;
+  --color-tinta: #3b1f16;
+  --color-tinta-suave: #62443a;
+  --color-borde: #80655a;
+  --color-accion: #ad124c;
+  --color-accion-hover: #8a0d3c;
+  --color-sobre-accion: #ffffff;
+  --color-acento: #ffe08f;
+  --color-sobre-acento: #3b1f16;
+  --color-franja: #ad124c;
+  --color-sobre-franja: #ffffff;
+  --color-pie: #3b1f16;
+  --color-error: #9b0f33;
+  /* Solo de esta demo: la masa clara de los dibujos. */
+  --color-crema: #fff6df;
+
+  --font-display: 'Shrikhand', 'Cooper Black', Georgia, serif;
+  --font-weight-titulo: 400;
+  --text-portada: 2.25rem;
+  --text-portada-grande: 3.75rem;
+  --text-seccion: 2.25rem;
+
+  --radius-control: 9999px;
+  --radius-tarjeta: 1.5rem;
+
+  /* Curvas del movimiento (ver .claude/skills/hornada-vivo). */
+  --salida: cubic-bezier(0.23, 1, 0.32, 1);
+  --cuchillo: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* El encabezado flotante es un poco más alto. */
+  --alto-encabezado: 7.5rem;
+}
+
+@media (min-width: 48rem) {
+  html[data-tema='pasteleria'] {
+    --alto-encabezado: 4.75rem;
+  }
+}
+
+/* ───────── Vitrina: el corte que descubre lo de adentro ───────── */
+
+/* La sombra de la tarjeta apuntada va en una capa aparte, para animar solo su opacidad. */
+.dulce::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-tarjeta);
+  box-shadow: 0 1.25rem 2rem -0.75rem color-mix(in srgb, var(--color-tinta) 45%, transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* La capa entra por la izquierda mientras su foto se mueve al revés: la foto se
+   queda quieta y solo avanza el filo. */
+.corte {
+  translate: -101% 0;
+}
+.corte-foto {
+  translate: 101% 0;
+}
+.corte::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 0.25rem;
+  background: var(--color-campo);
+}
+.foto-dulce[data-dentro='true'] .corte,
+.foto-dulce[data-dentro='true'] .corte-foto {
+  translate: 0 0;
+}
+.foto-dulce[data-dentro='true'] .corte::after {
+  opacity: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dulce:hover::before {
+    opacity: 1;
+  }
+}
+
+.palabra-leuda {
+  display: inline-block;
+  color: var(--color-accion);
+  transform-origin: 50% 100%;
+}
+.letra {
+  display: inline-block;
+  white-space: pre;
+}
+/* En el dibujo, cada pieza se aplasta desde su base y la cobertura cuelga de arriba. */
+.piso {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.chorreo {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+}
+
+/* ───────── Movimiento. Nada de esto corre si se pide reducirlo. ───────── */
+@media (prefers-reduced-motion: no-preference) {
+  .palabra-leuda {
+    animation: leudar-palabra 900ms ease-in-out 200ms backwards;
+  }
+
+  /* Los pisos caen uno sobre otro; la cobertura chorrea cuando ya asentaron. */
+  .piso {
+    animation: caer 520ms both;
+    animation-delay: calc(var(--i) * 170ms);
+  }
+  .chorreo {
+    animation: chorrear 560ms var(--salida) both;
+    animation-delay: calc(var(--i) * 120ms + 260ms);
+  }
+
+  .letra {
+    animation: escribir 260ms var(--salida) both;
+  }
+  .dedicatoria-ejemplo .letra {
+    animation-delay: calc(var(--n) * 40ms + 800ms);
+  }
+
+  /* La tarjeta sobresale. */
+  .dulce {
+    transition: translate 220ms var(--salida);
+  }
+  .dulce::before {
+    transition: opacity 220ms var(--salida);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .dulce:hover {
+      translate: 0 -0.5rem;
+    }
+  }
+
+  /* El corte. */
+  .corte,
+  .corte-foto {
+    transition: translate 480ms var(--cuchillo);
+  }
+  .foto-dulce[data-dentro='true'] .corte::after {
+    transition: opacity 160ms linear 440ms;
+  }
+
+  /* Botones: se aplastan como masa. */
+  html[data-tema='pasteleria'] main :is(a, button)[class*='min-h-1'] {
+    transition: scale 150ms var(--salida);
+  }
+  html[data-tema='pasteleria'] main :is(a, button)[class*='min-h-1']:active {
+    scale: 1.03 0.93;
+  }
+}
+
+/* La vitrina sale del horno al bajar. Sin soporte, ya está en su lugar. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .bandeja {
+      animation: hornear linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+      transform-origin: 50% 100%;
+    }
+  }
+}
+
+@keyframes leudar-palabra {
+  0% {
+    scale: 1 0.55;
+  }
+  45% {
+    scale: 0.97 1.2;
+  }
+  70% {
+    scale: 1.02 0.94;
+  }
+}
+@keyframes caer {
+  0% {
+    translate: 0 -280px;
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+  }
+  62% {
+    translate: 0 0;
+    scale: 1;
+  }
+  78% {
+    scale: 1.05 0.9;
+  }
+}
+@keyframes chorrear {
+  from {
+    scale: 1 0.25;
+  }
+}
+@keyframes escribir {
+  from {
+    opacity: 0;
+    translate: 0 -0.4em;
+    scale: 1.5;
+  }
+}
+@keyframes hornear {
+  from {
+    translate: 0 3rem;
+    scale: 0.92 0.86;
+  }
+}

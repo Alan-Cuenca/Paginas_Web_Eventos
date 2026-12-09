@@ -57,4 +57,4 @@ npm --prefix helados-la-catedral-web run build
 |---|---|---|
 | Eventos Imperial | `eventos-imperial-web` | |
 | Helados La Catedral | `helados-la-catedral-web` | |
-| Calzado Demo | `demo-catalogo-calzado` | |
+| Portafolio de demos (siete rubros) | `portafolio-demos` | |

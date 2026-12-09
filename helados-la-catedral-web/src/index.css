@@ -34,3 +34,38 @@ body {
 .shadow-catedral {
   box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.05);
 }
+
+/* Trayectoria de El Marinero (TrayectoriaMarinero.jsx).
+   Sin animación, el riel se ve lleno y las bolas en su tamaño final.
+   Si el navegador soporta animaciones ligadas al scroll y no se pidió
+   movimiento reducido, el riel morado se llena al bajar y cada bola
+   crece como una porción servida. Solo CSS, sin JavaScript. */
+.trayectoria-relleno {
+  transform-origin: top;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .trayectoria-relleno {
+      animation: trayectoria-llenar linear both;
+      animation-timeline: view();
+      animation-range: cover 10% cover 75%;
+    }
+
+    .trayectoria-bola {
+      animation: trayectoria-servir cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+@keyframes trayectoria-llenar {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes trayectoria-servir {
+  from { scale: 0.6; opacity: 0.4; }
+  to { scale: 1; opacity: 1; }
+}

@@ -1,0 +1,187 @@
+/* Paleta y tipografía de Cazuela: crema de maíz, barro cocido, azafrán, verde ají y carbón. */
+html[data-tema='restaurante'] {
+  --color-fondo: #f6ecd6;
+  --color-superficie: #ecdcb8;
+  --color-campo: #ffffff;
+  --color-tinta: #2a1d17;
+  --color-tinta-suave: #5b4638;
+  --color-borde: #8a7058;
+  --color-accion: #a93d1a;
+  --color-accion-hover: #8a2f12;
+  --color-sobre-accion: #ffffff;
+  --color-acento: #f3b63c;
+  --color-sobre-acento: #2a1d17;
+  --color-franja: #2f5d34;
+  --color-sobre-franja: #ffffff;
+  --color-pie: #2a1d17;
+  --color-error: #9b2a14;
+  /* Solo de esta demo: colores de los dibujos. */
+  --color-barro: #c9623a;
+  --color-aji: #4f7f3a;
+  --color-cafe: #6b4126;
+  --color-mantel: #e9d5a6;
+
+  --font-display: 'Alfa Slab One', 'Rockwell', 'Georgia', serif;
+  --font-weight-titulo: 400;
+  --text-portada: 2.25rem;
+  --text-portada-grande: 3.5rem;
+  --text-seccion: 2rem;
+
+  --radius-control: 0.5rem;
+  --radius-tarjeta: 0.75rem;
+
+  /* Curvas del movimiento (ver .claude/skills/cazuela-vivo). */
+  --salida: cubic-bezier(0.23, 1, 0.32, 1);
+  --asiento: cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+
+/* Doble filo, como una carta impresa. */
+.hoja-carta {
+  border: 1px solid var(--color-tinta);
+  outline: 1px solid var(--color-tinta);
+  outline-offset: -7px;
+}
+
+/* ───────── Piezas con origen propio ───────── */
+
+html[data-tema='restaurante'] .titulo-portada {
+  overflow-x: clip;
+}
+.palabra-servida {
+  display: inline-block;
+  color: var(--color-accion);
+}
+/* En los dibujos, cada pieza se asienta desde su base. */
+.servido,
+.silla,
+.sombrilla {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.silla {
+  transform-origin: 50% 50%;
+}
+.vapor {
+  opacity: 0;
+}
+
+/* ───────── Movimiento. Nada de esto corre si se pide reducirlo. ───────── */
+@media (prefers-reduced-motion: no-preference) {
+  /* La palabra llega deslizada, como un plato por la mesa. */
+  .palabra-servida {
+    animation: deslizar-palabra 720ms var(--salida) 150ms backwards;
+  }
+
+  /* El vapor sube una sola vez sobre la cazuela. */
+  .vapor {
+    animation: subir-vapor 2600ms ease-out both;
+    animation-delay: calc(500ms + var(--i) * 360ms);
+  }
+
+  /* Lo elegido se sirve sobre el plato. */
+  .servido {
+    animation: servir 480ms var(--salida) both;
+  }
+
+  /* Las sillas se acomodan alrededor de la mesa; la sombrilla se abre. */
+  .silla {
+    animation: sentar 360ms var(--asiento) both;
+    animation-delay: calc(var(--i) * 55ms);
+  }
+  .sombrilla {
+    animation: abrir 420ms var(--salida) both;
+  }
+
+  /* Las horas del día elegido llegan de lado, como la bandeja de la carta. */
+  .franjas-horas {
+    animation: deslizar-bandeja 320ms var(--salida) both;
+  }
+
+  /* El plato de la foto gira un poco al apuntarlo. */
+  .plato-foto img {
+    transition:
+      rotate 260ms var(--salida),
+      scale 260ms var(--salida);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .plato-foto:hover img {
+      rotate: 3deg;
+      scale: 1.06;
+    }
+  }
+
+  /* Botones: se hunden como una cuchara en la sopa. */
+  html[data-tema='restaurante'] main :is(a, button)[class*='min-h-1'] {
+    transition: scale 140ms var(--salida);
+  }
+  html[data-tema='restaurante'] main :is(a, button)[class*='min-h-1']:active {
+    scale: 0.97;
+  }
+}
+
+/* Cada momento de la carta entra de lado, como una bandeja. Sin soporte, ya está en su lugar. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .bandeja-carta {
+      animation: deslizar-bandeja linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+
+@keyframes deslizar-palabra {
+  from {
+    translate: 1.1em 0;
+    rotate: 5deg;
+  }
+  70% {
+    translate: -0.06em 0;
+    rotate: -1deg;
+  }
+}
+@keyframes subir-vapor {
+  0% {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+  30% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 -1.75rem;
+  }
+}
+@keyframes servir {
+  0% {
+    opacity: 0;
+    translate: 0 -2.25rem;
+    scale: 1.12;
+  }
+  55% {
+    opacity: 1;
+  }
+  75% {
+    translate: 0 0.15rem;
+    scale: 0.97;
+  }
+}
+@keyframes sentar {
+  from {
+    opacity: 0;
+    scale: 0.3;
+  }
+}
+@keyframes abrir {
+  from {
+    scale: 0.2 0.1;
+    opacity: 0;
+  }
+}
+@keyframes deslizar-bandeja {
+  from {
+    translate: 2rem 0;
+    opacity: 0.25;
+  }
+}
