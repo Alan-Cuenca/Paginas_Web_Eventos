@@ -20,18 +20,21 @@ export default function FotoDulce({ producto }) {
   if (!entera || !dentro) return <Dulce producto={producto} />;
 
   const abierta = eleccion ?? encima;
-  // Corto, para tapar poca foto en las tarjetas angostas del celular.
-  const accion = abierta ? 'Entero' : 'Por dentro';
+  // Con el verbo: sin él, la etiqueta se lee como el nombre de la foto que se ve.
+  const accion = abierta ? 'Ver entero' : 'Ver por dentro';
 
   return (
     <div className="foto-dulce relative overflow-hidden" data-dentro={abierta && lista}>
       <img src={entera} alt={producto.nombre} loading="lazy" {...medidas} />
       <span className="corte absolute inset-0 overflow-hidden" aria-hidden={!abierta}>
-        {pedida && <img src={dentro} alt={`${producto.nombre}, por dentro`} onLoad={() => setLista(true)} {...medidas} />}
+        {/* Esta capa existe desde el principio: si la foto carga al instante, igual hay de dónde animar. */}
+        <span className="corte-foto block">
+          {pedida && <img src={dentro} alt={`${producto.nombre}, por dentro`} onLoad={() => setLista(true)} {...medidas} />}
+        </span>
       </span>
       <button
         type="button"
-        aria-label={`Ver ${accion.toLowerCase()}: ${producto.nombre}`}
+        aria-label={`${accion}: ${producto.nombre}`}
         onPointerEnter={(e) => {
           setPedida(true);
           if (e.pointerType === 'mouse') setEncima(true);
@@ -49,7 +52,7 @@ export default function FotoDulce({ producto }) {
         }}
         className="absolute inset-0 flex w-full cursor-pointer items-end justify-end rounded-t-tarjeta p-2 focus-visible:-outline-offset-4"
       >
-        <span className="rounded-full bg-campo px-3 py-1.5 text-sm font-bold text-tinta">{accion}</span>
+        <span className="rounded-full bg-campo px-2.5 py-1 text-sm font-bold text-tinta">{accion}</span>
       </button>
     </div>
   );

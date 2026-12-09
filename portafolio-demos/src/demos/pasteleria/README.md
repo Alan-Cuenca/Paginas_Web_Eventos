@@ -8,7 +8,7 @@ La investigación en la que se basa está en [`docs/investigacion-pasteleria.md`
 
 - **Negocio, tamaños, sabores, precios, campos del encargo y vitrina:** [`datos.js`](datos.js).
 - **Textos, anticipo, horneadas y preguntas:** [`textos.js`](textos.js). Las condiciones y lo dicho sobre alérgenos son de ejemplo: el negocio debe escribir lo suyo.
-- **Fotos de la vitrina:** `public/pasteleria/fotos/<id>.webp` y `<id>-dentro.webp`, cuadradas. Con las dos aparece el botón "Por dentro"; con una sola se ve la foto sin botón. Las actuales son de IA: ver [`docs/guia-fotos-pasteleria.md`](../../../docs/guia-fotos-pasteleria.md).
+- **Fotos de la vitrina:** `public/pasteleria/fotos/<id>.webp` y `<id>-dentro.webp`, cuadradas. Con las dos aparece el botón "Ver por dentro"; con una sola se ve la foto sin botón. Las actuales son de IA: ver [`docs/guia-fotos-pasteleria.md`](../../../docs/guia-fotos-pasteleria.md).
 - **Movimiento:** qué se mueve y por qué está en [`.claude/skills/hornada-vivo`](../../../../.claude/skills/hornada-vivo/SKILL.md). Los estilos están en [`tema.css`](tema.css).
 - **Colores y letra:** [`tema.css`](tema.css). La letra se importa en [`secciones.jsx`](secciones.jsx).
 - **Ícono:** `public/pasteleria/favicon.svg`.

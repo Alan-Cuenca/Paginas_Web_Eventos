@@ -59,7 +59,7 @@ html[data-tema='pasteleria'] {
 .corte {
   translate: -101% 0;
 }
-.corte > img {
+.corte-foto {
   translate: 101% 0;
 }
 .corte::after {
@@ -70,7 +70,7 @@ html[data-tema='pasteleria'] {
   background: var(--color-campo);
 }
 .foto-dulce[data-dentro='true'] .corte,
-.foto-dulce[data-dentro='true'] .corte > img {
+.foto-dulce[data-dentro='true'] .corte-foto {
   translate: 0 0;
 }
 .foto-dulce[data-dentro='true'] .corte::after {
@@ -140,7 +140,7 @@ html[data-tema='pasteleria'] {
 
   /* El corte. */
   .corte,
-  .corte > img {
+  .corte-foto {
     transition: translate 480ms var(--cuchillo);
   }
   .foto-dulce[data-dentro='true'] .corte::after {
