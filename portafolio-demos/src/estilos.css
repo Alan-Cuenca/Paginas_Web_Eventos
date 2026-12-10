@@ -81,6 +81,27 @@
     outline-offset: 2px;
   }
 
+  /* En iPhone y iPad, el campo de fecha trae un ancho propio, ignora el 100 % y se sale de su
+     caja. Sin la apariencia nativa respeta el ancho; el calendario se sigue abriendo al tocarlo.
+     La condición solo se cumple en iOS: en los demás navegadores el campo no cambia. */
+  @supports (-webkit-touch-callout: none) {
+    input[type='date'] {
+      -webkit-appearance: none;
+      appearance: none;
+      display: block;
+      min-width: 0;
+      max-width: 100%;
+      /* Centra la fecha en el alto de 3rem del campo (1.5rem de texto más 2px de borde). */
+      padding-block: 0.6875rem;
+    }
+
+    /* Sin fecha elegida el campo no se aplasta, y el texto queda a la izquierda. */
+    input[type='date']::-webkit-date-and-time-value {
+      min-height: 1.5rem;
+      text-align: left;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
